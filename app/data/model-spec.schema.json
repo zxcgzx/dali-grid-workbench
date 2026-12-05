@@ -1,0 +1,406 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "运行方式智能调整平台 V1.0 905模型规格",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "data_sha256",
+    "level",
+    "omega",
+    "delta_pi",
+    "s",
+    "R",
+    "conditions",
+    "missing_information",
+    "inference_chain",
+    "prompt"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "case_id": {
+      "const": "DALI905"
+    },
+    "data_sha256": {
+      "type": "string"
+    },
+    "level": {
+      "title": "建模类型",
+      "description": "根据调度需求自动识别：L-Bas 为显式参数修改，L-Pro 为结构扩展与显式参数建模。",
+      "enum": [
+        "L-Bas",
+        "L-Pro"
+      ]
+    },
+    "omega": {
+      "type": "object",
+      "required": [
+        "base_model",
+        "snapshot"
+      ],
+      "properties": {
+        "base_model": {
+          "enum": [
+            "AC-OPF",
+            "DC-OPF"
+          ]
+        },
+        "snapshot": {
+          "type": "string"
+        }
+      }
+    },
+    "delta_pi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "entity_id",
+          "field",
+          "operation",
+          "value",
+          "unit",
+          "time_from",
+          "time_to",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": "string",
+            "pattern": "^[BLG][0-9]+$"
+          },
+          "field": {
+            "enum": [
+              "PD",
+              "QD",
+              "VMIN",
+              "VMAX",
+              "PG",
+              "QG",
+              "PMIN",
+              "PMAX",
+              "QMIN",
+              "QMAX",
+              "GEN_STATUS",
+              "RATE_A",
+              "BR_R",
+              "BR_X",
+              "BR_STATUS"
+            ]
+          },
+          "operation": {
+            "enum": [
+              "set",
+              "scale",
+              "offset",
+              "direction"
+            ]
+          },
+          "direction": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "time_from": {
+            "type": "integer"
+          },
+          "time_to": {
+            "type": "integer"
+          },
+          "source": {
+            "type": "string"
+          },
+          "requirement_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "s": {
+      "type": "object",
+      "required": [
+        "types",
+        "objectives",
+        "constraints",
+        "security",
+        "protected_branches"
+      ],
+      "properties": {
+        "types": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "OPF",
+              "OTS",
+              "DISPATCH",
+              "UC"
+            ]
+          }
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "weight"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "redispatch",
+                  "voltage_deviation",
+                  "economy",
+                  "renewable",
+                  "line_loading",
+                  "reliability",
+                  "loss_proxy",
+                  "voltage_slack",
+                  "switching"
+                ]
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "value"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "max_open",
+                  "switch_budget",
+                  "ramp",
+                  "min_hold",
+                  "connected_network",
+                  "full_supply",
+                  "renewable_bounds",
+                  "generator_fixed",
+                  "line_active_limit",
+                  "maintenance",
+                  "group_cap",
+                  "section_cap"
+                ]
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "security": {
+          "enum": [
+            "N0",
+            "N-1"
+          ]
+        },
+        "protected_branches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "R": {
+      "type": "object",
+      "required": [
+        "solver",
+        "periods",
+        "step_minutes",
+        "series_mode",
+        "candidate_scope",
+        "rate_zero_policy",
+        "b_convention",
+        "tolerance"
+      ],
+      "properties": {
+        "solver": {
+          "enum": [
+            "COPT",
+            "Gurobi",
+            "自动选择"
+          ]
+        },
+        "periods": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 96
+        },
+        "step_minutes": {
+          "enum": [
+            5,
+            10,
+            15,
+            30,
+            60
+          ]
+        },
+        "series_mode": {
+          "const": "single_snapshot"
+        },
+        "candidate_scope": {
+          "enum": [
+            "all",
+            "mesh",
+            "mesh110",
+            "file16"
+          ]
+        },
+        "rate_zero_policy": {
+          "enum": [
+            "pending",
+            "unlimited",
+            "blocked"
+          ]
+        },
+        "b_convention": {
+          "enum": [
+            "pending",
+            "total",
+            "per_end"
+          ]
+        },
+        "tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "candidate_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^L[0-9]+$"
+          }
+        }
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "objects",
+          "category"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string"
+          },
+          "confirmed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "missing_information": {
+      "type": "array"
+    },
+    "inference_chain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string"
+          },
+          "mechanism": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "clarifications": {
+      "type": "string"
+    },
+    "benchmark": {
+      "type": "object",
+      "required": [
+        "id",
+        "schema_version",
+        "source_sha256",
+        "kind",
+        "frozen"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "BAS-LOAD",
+            "BAS-VOLTAGE",
+            "BAS-RATING"
+          ]
+        },
+        "schema_version": {
+          "const": "file16-benchmark.1"
+        },
+        "source_sha256": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "verified_task",
+            "parameter_example"
+          ]
+        },
+        "frozen": {
+          "const": true
+        }
+      }
+    }
+  }
+}

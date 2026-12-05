@@ -1,0 +1,72 @@
+{
+  "task_id": "TASK-MX6JQRM1",
+  "model_version": "V1",
+  "case_id": "DALI905",
+  "data_sha256": "85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c",
+  "spec": {
+    "schema_version": "2.0",
+    "case_id": "DALI905",
+    "data_sha256": "85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c",
+    "level": "L-Bas",
+    "omega": {
+      "base_model": "AC-OPF",
+      "snapshot": "pasExp_20261004_153500_1.txt"
+    },
+    "delta_pi": [
+      {
+        "id": "P1",
+        "entity_id": "B3",
+        "field": "PD",
+        "operation": "scale",
+        "value": 1.12,
+        "direction": null,
+        "unit": "MW",
+        "time_from": 1,
+        "time_to": 1,
+        "source": "将母线B3的有功负荷上调12%，保持现有模型结构不变",
+        "requirement_id": "C1"
+      }
+    ],
+    "s": {
+      "types": [
+        "OPF",
+        "DISPATCH"
+      ],
+      "objectives": [
+        {
+          "kind": "redispatch",
+          "weight": 1
+        }
+      ],
+      "constraints": [],
+      "security": "N0",
+      "protected_branches": []
+    },
+    "R": {
+      "solver": "COPT",
+      "periods": 1,
+      "step_minutes": 15,
+      "series_mode": "single_snapshot",
+      "candidate_scope": "mesh",
+      "rate_zero_policy": "unlimited",
+      "b_convention": "per_end",
+      "tolerance": 0.000001
+    },
+    "conditions": [
+      {
+        "id": "C1",
+        "text": "将母线B3的有功负荷上调12%，保持现有模型结构不变",
+        "objects": [
+          "B3"
+        ],
+        "category": "参数",
+        "confirmed": true
+      }
+    ],
+    "missing_information": [],
+    "inference_chain": [],
+    "prompt": "将母线B3的有功负荷上调12%，保持现有模型结构不变。"
+  },
+  "spec_hash": "26ecb33f9de6aff24002710b3f5e6e9e91c0cd1a9ccd9357505f515f7341ca5d",
+  "solver": "COPT"
+}

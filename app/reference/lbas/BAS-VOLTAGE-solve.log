@@ -1,0 +1,79 @@
+This is Ipopt version 3.14.19, running with linear solver MUMPS 5.8.2.
+
+Number of nonzeros in equality constraint Jacobian...:    11239
+Number of nonzeros in inequality constraint Jacobian.:    11504
+Number of nonzeros in Lagrangian Hessian.............:     6378
+
+Total number of variables............................:     3845
+                     variables with only lower bounds:     2706
+                variables with lower and upper bounds:      235
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:     1810
+Total number of inequality constraints...............:     3792
+        inequality constraints with only lower bounds:        0
+   inequality constraints with lower and upper bounds:        0
+        inequality constraints with only upper bounds:     3792
+
+iter    objective    inf_pr   inf_du lg(mu)  ||d||  lg(rg) alpha_du alpha_pr  ls
+   0  1.9596877e+03 8.62e-03 1.00e+02   0.0 0.00e+00    -  0.00e+00 0.00e+00   0
+   1  1.9329929e+03 8.62e-03 9.99e+01  -1.4 2.38e+00    -  2.56e-01 5.71e-04f  1
+   2  7.6009150e+02 6.96e-03 8.11e+01  -1.6 3.43e-01    -  9.70e-01 1.89e-01f  1
+   3  4.1606284e+02 1.49e-03 1.52e+01  -1.5 1.32e-01    -  6.89e-01 8.12e-01f  1
+   4  3.4125732e+02 8.71e-04 1.45e+01  -2.0 2.92e-02    -  1.00e+00 4.42e-01f  1
+   5  3.3956800e+02 8.69e-04 6.01e+02  -7.8 9.21e-02    -  2.03e-01 1.10e-02f  1
+   6  2.4610081e+02 1.99e-04 5.12e+01  -2.1 3.79e-02    -  1.00e+00 9.11e-01f  1
+   7  2.8037078e+02 1.30e-04 5.32e+01  -1.8 7.02e-02    -  9.02e-01 1.00e+00f  1
+   8  2.4363446e+02 6.43e-05 3.09e+01  -2.2 6.96e-02    -  1.00e+00 7.04e-01f  1
+   9  2.2669768e+02 1.15e-04 1.28e+01  -2.3 7.02e-02    -  1.00e+00 6.46e-01f  1
+iter    objective    inf_pr   inf_du lg(mu)  ||d||  lg(rg) alpha_du alpha_pr  ls
+  10  2.4397091e+02 8.60e-05 4.23e-01  -2.0 3.41e-02    -  1.00e+00 1.00e+00f  1
+  11  2.2283434e+02 2.30e-05 5.69e+00  -2.3 3.98e-02    -  9.70e-01 7.82e-01f  1
+  12  2.4219808e+02 1.83e-05 1.81e-01  -2.0 3.30e-02    -  1.00e+00 1.00e+00f  1
+  13  2.2151963e+02 2.37e-05 4.38e+00  -2.3 3.99e-02    -  9.98e-01 8.40e-01f  1
+  14  2.4127439e+02 1.88e-05 1.89e-01  -2.1 3.05e-02    -  1.00e+00 1.00e+00f  1
+  15  2.2226213e+02 2.18e-05 6.55e+00  -2.3 3.94e-02    -  1.00e+00 7.65e-01f  1
+  16  2.4011454e+02 1.50e-05 1.55e-01  -2.1 2.87e-02    -  1.00e+00 1.00e+00f  1
+  17  2.2198134e+02 1.95e-05 6.81e+00  -2.4 3.88e-02    -  9.97e-01 7.47e-01f  1
+  18  2.3930021e+02 1.43e-05 1.45e-01  -2.1 2.74e-02    -  1.00e+00 1.00e+00f  1
+  19  2.2189456e+02 1.85e-05 7.44e+00  -2.4 3.86e-02    -  9.90e-01 7.18e-01f  1
+iter    objective    inf_pr   inf_du lg(mu)  ||d||  lg(rg) alpha_du alpha_pr  ls
+  20  2.3840420e+02 1.29e-05 1.32e-01  -2.1 2.63e-02    -  1.00e+00 1.00e+00f  1
+  21  2.2176030e+02 1.70e-05 8.03e+00  -2.4 3.79e-02    -  9.99e-01 6.99e-01f  1
+  22  2.3431378e+02 1.69e-05 3.54e+00  -2.1 2.48e-02    -  1.00e+00 7.99e-01f  1
+  23  2.2074700e+02 1.25e-05 9.01e+00  -2.4 3.40e-02    -  1.00e+00 6.29e-01f  1
+  24  2.1282526e+02 2.92e-05 5.39e-02  -2.4 1.97e-02    -  1.00e+00 1.00e+00f  1
+  25  2.0048666e+02 3.22e-05 1.16e-01  -4.5 5.90e-02    -  5.59e-01 5.56e-01f  1
+  26  2.0020962e+02 4.85e-06 2.23e+00  -2.8 4.25e-03    -  9.23e-01 1.00e+00h  1
+  27  1.9420533e+02 4.51e-05 7.87e-02  -3.2 2.29e-02    -  9.98e-01 1.00e+00f  1
+  28  1.9294490e+02 1.83e-05 2.26e-01  -3.3 9.59e-03    -  9.44e-01 1.00e+00f  1
+  29  1.9162461e+02 1.36e-05 9.02e-01  -4.1 1.06e-02    -  1.00e+00 6.15e-01f  1
+iter    objective    inf_pr   inf_du lg(mu)  ||d||  lg(rg) alpha_du alpha_pr  ls
+  30  1.9086392e+02 1.30e-05 6.20e-01  -4.5 6.82e-03    -  1.00e+00 6.40e-01f  1
+  31  1.9031009e+02 2.24e-05 3.69e-03  -5.1 6.20e-03    -  1.00e+00 1.00e+00f  1
+  32  1.9027580e+02 2.39e-05 1.12e-04  -5.8 6.13e-03    -  1.00e+00 1.00e+00h  1
+  33  1.9026786e+02 1.71e-06 1.99e-03  -7.4 1.16e-03    -  9.97e-01 9.62e-01h  1
+  34  1.9026739e+02 1.60e-07 8.92e-02  -8.6 5.18e-05    -  1.00e+00 9.07e-01h  1
+  35  1.9026734e+02 2.53e-08 2.73e+00  -9.4 1.01e-04    -  1.00e+00 8.42e-01h  1
+  36  1.9026733e+02 5.87e-12 1.52e-09  -9.6 3.94e-04    -  1.00e+00 1.00e+00h  1
+
+Number of Iterations....: 36
+
+                                   (scaled)                 (unscaled)
+Objective...............:   6.4200588438542695e+01    1.9026732582992724e+02
+Dual infeasibility......:   1.5247441067805582e-09    4.5187901050126747e-09
+Constraint violation....:   1.9836216003099594e-13    5.8658509907022491e-12
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   9.4372082031772344e-10    2.7968472124482971e-09
+Overall NLP error.......:   1.5247441067805582e-09    4.5187901050126747e-09
+
+
+Number of objective function evaluations             = 37
+Number of objective gradient evaluations             = 37
+Number of equality constraint evaluations            = 37
+Number of inequality constraint evaluations          = 37
+Number of equality constraint Jacobian evaluations   = 37
+Number of inequality constraint Jacobian evaluations = 37
+Number of Lagrangian Hessian evaluations             = 36
+Total seconds in IPOPT                               = 0.256
+
+EXIT: Optimal Solution Found.

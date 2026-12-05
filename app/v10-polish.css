@@ -1,0 +1,135 @@
+/* Shared, readable hierarchy for the V1.0 workbench and supporting pages. */
+:root{--type-body:1rem;--type-control:.875rem;--type-meta:.8125rem;--type-section:1.125rem}
+body{font-size:var(--type-body);line-height:1.6}
+.content{max-width:none;padding:18px 20px 24px}
+.ad-platform-title{font-size:1.0625rem}.ad-version-tag{font-size:var(--type-meta)}
+.nav-item{font-size:.9375rem;min-height:44px;padding-block:11px}
+.nav-label,.ad-aux-toggle,.sidebar-bottom,.ad-task-label,.ad-task-data,.ad-task-version,.case-chip,.breadcrumb{font-size:var(--type-meta)}
+.taskbar strong{font-size:.9375rem}.taskbar .btn.small,.btn,.btn.small,.tab,.period-btn,.pagination{font-size:var(--type-control)}
+.steps .step b{font-size:var(--type-control)}.step>span:first-child{font-size:var(--type-meta)}
+.section-head{margin-bottom:16px}.section-head h2{font-size:1.5rem}.section-head p{font-size:var(--type-body)}
+.card{padding:18px}.card-head h3,.card-head h4,.dw-panel-head h3{font-size:var(--type-section)}
+.field label,.check-label,.type-options label,.table,.table th,.badge,.review-buttons button{font-size:var(--type-control)}
+.small,.note,.card-head p,.metric small,.scenario small,.level-option small,.service-card small,.eyebrow{font-size:var(--type-meta)}
+.condition-text,.service-card input,.prompt-box,.object-details dd{font-size:var(--type-body)}
+.object-details dt,.chart-label,.map-legend{font-size:var(--type-control)}
+.metric strong{font-size:1.875rem}.metric span{font-size:var(--type-control)}
+.dw-workspace{gap:10px}.dw-panel-head h3{line-height:1.4}
+.dw-summary dd{font-size:var(--type-body)}.dw-summary dt,.dw-subheading-row h4,.dw-subheading,.dw-message-label strong,.dw-condition h4,.dw-equation h4{font-size:var(--type-control)}
+.dw-message>p,.dw-condition p,.dw-intro p,.dw-composer textarea{font-size:var(--type-body);line-height:1.75}
+.dw-button,.dw-home-tabs button,.dw-section-tabs>button,.dw-template-grid>button>span,.dw-example-list>button{font-size:var(--type-control)}
+.dw-composer-label label{font-size:var(--type-control)}.dw-composer-label>span,.dw-composer-options>span,.dw-examples-title,.dw-object-chips>span,.dw-template-grid small,.dw-home-map-heading,.dw-pill{font-size:var(--type-meta)}
+.dw-object-table table,.dw-object-table th,.dw-object-table td{font-size:var(--type-control)}
+.dw-empty h3{font-size:var(--type-section)}.dw-empty p,.dw-edit-intro p{font-size:var(--type-control);color:#76869a}
+.dw-equation .ad-math{font-size:1.125rem}.dw-equation{padding:12px 14px}.dw-equation-grid{gap:10px}
+.dw-message.is-assistant>p,.dw-condition p{color:#53657c}
+.dw-summary dt,.dw-subheading-row>span,.dw-object-table th,.dw-composer-label label,.dw-examples-title,.dw-template-grid small{color:#708096}
+body[data-dispatch-layout="true"] #view.content{padding:12px 18px 14px}
+.dr-panel-footer>span,.dr-run-kind,.dr-voltage-warning,.dr-result-empty p{font-size:var(--type-control)}
+.dr-result-empty p{color:#748399}.dr-stage-title>span{font-size:var(--type-meta)}
+.dr-data-table td,.dr-data-table th{font-size:var(--type-control)}
+@media(min-width:1600px){body[data-dispatch-layout="true"] #view.content{padding:12px 20px 16px}.dw-split{gap:16px}.dw-panel-body{padding:18px}.content{padding-inline:22px}}
+@media(max-width:860px){.ad-platform-title{font-size:1rem}.content{padding:16px}.taskbar strong{font-size:var(--type-control)}}
+@media(max-width:680px){body[data-dispatch-layout="true"] #view.content{padding:10px 12px 18px}.content{padding:14px 12px 20px}.card{padding:16px}.dw-split{gap:10px}.dw-summary dd{font-size:var(--type-control)}.dw-composer-label{gap:8px}.dw-composer-label>span{display:none}.ad-platform-title{font-size:.9375rem}.ad-version-tag{font-size:var(--type-meta)}}
+
+/* The four working pages share one viewport. Only their content panes scroll. */
+:root{--type-title:1.5rem;--type-formula:1.125rem;--workflow-gutter:14px}
+.dw-workspace .dw-panel-head h3{font-size:var(--type-section);line-height:1.4}
+.dw-workspace .dw-intro h2{font-size:var(--type-title);line-height:1.45}
+.dw-workspace .ds-source p,.dw-workspace .ds-condition p{font-size:var(--type-body);line-height:1.65}
+.dw-workspace .ds-status>strong,.dw-workspace .ds-condition h4,.dw-workspace .ds-stop{font-size:var(--type-control)}
+.dw-workspace .ds-source>span,.dw-workspace .ds-progress-value,.dw-workspace .ds-object-chips span,.dw-workspace .ds-ready{font-size:var(--type-meta)}
+.dw-workspace .dw-equation .ad-math,.dw-workspace .ds-model-card .ad-math,.dw-workspace .dw-symbol-heading .ad-math{font-size:var(--type-formula);line-height:1.65}
+.dw-workspace .dw-symbol-heading h4{font-size:var(--type-body)}
+.dw-workspace .dw-symbol-card p,.dw-workspace .dw-symbol-meta,.dw-workspace .dw-symbol-meta dt{font-size:var(--type-control)}
+
+@media screen{
+  body[data-dispatch-layout="true"]{height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
+  body[data-dispatch-layout="true"] .app-shell{height:100%;min-height:0;overflow:hidden;padding-bottom:0}
+  body[data-dispatch-layout="true"] .app-shell>main{display:flex;flex-direction:column;height:100dvh;min-height:0;max-height:100dvh;overflow:hidden}
+  body[data-dispatch-layout="true"] .topbar{height:52px;min-height:52px;flex:none;padding-inline:var(--workflow-gutter)}
+  body[data-dispatch-layout="true"] .taskbar{height:42px;min-height:42px;flex:none;flex-wrap:nowrap;padding:4px var(--workflow-gutter)}
+  body[data-dispatch-layout="true"] .ad-task-summary{flex-wrap:nowrap;overflow:hidden}
+  body[data-dispatch-layout="true"] .taskbar-actions{flex-wrap:nowrap}
+  body[data-dispatch-layout="true"] .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:40px;min-height:40px;flex:none;margin:0 var(--workflow-gutter);overflow-x:auto;overflow-y:hidden}
+  body[data-dispatch-layout="true"] .step{min-width:0;padding:6px;gap:7px}
+  body[data-dispatch-layout="true"] .step:after{top:10px}
+  body[data-dispatch-layout="true"] .step>span:first-child{width:22px;height:22px;font-size:var(--type-meta)}
+  body[data-dispatch-layout="true"] #view.content{display:flex;flex-direction:column;flex:1 1 0;min-width:0;min-height:0;max-width:none;overflow:hidden;padding:10px var(--workflow-gutter) max(10px,env(safe-area-inset-bottom))}
+  body[data-dispatch-layout="true"] .dw-workspace{display:flex;flex-direction:column;flex:1 1 0;min-width:0;min-height:0;gap:8px;overflow:hidden}
+  body[data-dispatch-layout="true"] .dw-split{flex:1 1 0;min-width:0;min-height:0;max-height:none;gap:12px;overflow:hidden;align-items:stretch}
+  body[data-dispatch-layout="true"] .dw-panel{min-width:0;min-height:0;overflow:hidden}
+  body[data-dispatch-layout="true"] .dw-panel-head{flex:none;min-height:46px;padding:9px 14px}
+  body[data-dispatch-layout="true"] .dw-panel-body{flex:1 1 0;min-width:0;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:14px}
+  body[data-dispatch-layout="true"] .dw-panel-footer{flex:none;min-height:52px;padding:8px 14px!important;font-size:var(--type-control)}
+  body[data-dispatch-layout="true"] .dw-composer-wrap{position:relative;bottom:auto;flex:0 0 auto;min-width:0;min-height:0;z-index:12}
+  body[data-dispatch-layout="true"] .dw-composer{padding:8px 12px 9px;border-radius:11px}
+  body[data-dispatch-layout="true"] .dw-composer-label{margin-bottom:3px}
+  body[data-dispatch-layout="true"] .dw-composer-input{gap:12px}
+  body[data-dispatch-layout="true"] .dw-composer textarea{height:44px;min-height:44px;max-height:80px;padding:3px 0;font-size:var(--type-body);line-height:1.55;overflow-y:auto}
+  body[data-dispatch-layout="true"] .dw-composer-actions{align-self:flex-end}
+  body[data-dispatch-layout="true"] .dw-composer-actions .dw-send,body[data-dispatch-layout="true"] .dw-auto{margin-bottom:0;min-height:38px}
+  body[data-dispatch-layout="true"] .dw-workbench-tools{margin-bottom:6px;gap:7px}
+  body[data-dispatch-layout="true"] .dw-tool-button{min-height:32px;padding:4px 10px}
+  body[data-dispatch-layout="true"] .dw-error{max-height:64px;margin-bottom:6px;padding:7px 10px}
+  body[data-dispatch-layout="true"] .dw-summary-panel.is-map-view>.dw-panel-body{min-height:0;max-height:none;overflow:hidden;padding:0;scrollbar-gutter:auto}
+  body[data-dispatch-layout="true"] .dw-home-map{min-height:0;padding:10px 12px 6px}
+  body[data-dispatch-layout="true"] .dw-home-map-canvas{height:auto;min-height:0;flex:1 1 0;padding:2px 0}
+  body[data-dispatch-layout="true"] .dw-home-map svg{min-height:0;max-height:none;overflow:hidden}
+  body[data-dispatch-layout="true"] .dw-conversation-panel .dw-intro{min-height:0;height:auto;padding:8px 2px 12px}
+  body[data-dispatch-layout="true"] .dw-intro-icon{width:36px;height:36px;margin-bottom:10px}
+  body[data-dispatch-layout="true"] .dw-intro h2{margin-bottom:8px}
+  body[data-dispatch-layout="true"] .dw-workspace .dw-empty{min-height:0;height:100%;padding:16px}
+  body[data-dispatch-layout="true"] .dw-examples{margin-top:12px;padding-top:10px}
+  body[data-dispatch-layout="true"] .dw-examples-title{margin-bottom:7px}
+  body[data-dispatch-layout="true"] .dw-example-list{gap:6px}
+  body[data-dispatch-layout="true"] .dw-example-list>button{padding:5px 9px;font-size:var(--type-control)}
+  body[data-dispatch-layout="true"] .dw-section-tabs{position:sticky;top:-14px;z-index:2;margin-bottom:12px;background:#f7f8fa}
+  body[data-dispatch-layout="true"] .dw-message{margin-bottom:14px}
+  body[data-dispatch-layout="true"] .dw-message>p{line-height:1.65}
+  body[data-dispatch-layout="true"] .dw-summary{margin-bottom:12px;padding-bottom:12px}
+  body[data-dispatch-layout="true"] .dw-summary dt{margin-bottom:5px}
+  body[data-dispatch-layout="true"] .dw-object-table th,body[data-dispatch-layout="true"] .dw-object-table td{padding:8px 10px}
+}
+
+/* Keep the same two-column work area on tablets and short desktop windows. */
+@media screen and (min-width:681px){
+  body[data-dispatch-layout="true"] .dw-split{grid-template-columns:var(--workflow-columns,repeat(2,minmax(0,1fr)));grid-template-rows:minmax(0,1fr)}
+  body[data-dispatch-layout="true"] .dw-composer-input{flex-wrap:nowrap}
+  body[data-dispatch-layout="true"] .dw-composer textarea{flex:1 1 0}
+}
+@media screen and (max-height:720px){
+  body[data-dispatch-layout="true"] .topbar{height:48px;min-height:48px}
+  body[data-dispatch-layout="true"] .taskbar{height:38px;min-height:38px;padding-block:2px}
+  body[data-dispatch-layout="true"] .steps{height:38px;min-height:38px}
+  body[data-dispatch-layout="true"] #view.content{padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  body[data-dispatch-layout="true"] .dw-panel-head{min-height:42px;padding-block:7px}
+  body[data-dispatch-layout="true"] .dw-panel-body{padding:10px 12px}
+  body[data-dispatch-layout="true"] .dw-panel-footer{min-height:48px;padding:6px 12px!important}
+  body[data-dispatch-layout="true"] .dw-composer{padding-block:6px}
+  body[data-dispatch-layout="true"] .dw-composer textarea{height:40px;min-height:40px}
+  body[data-dispatch-layout="true"] .dw-section-tabs{top:-10px;margin-bottom:9px}
+  body[data-dispatch-layout="true"] .dw-intro-icon{margin-bottom:6px}
+}
+
+/* On phones the central stack scrolls, never the document or input dock. */
+@media screen and (max-width:680px){
+  body[data-dispatch-layout="true"]{--workflow-gutter:10px}
+  body[data-dispatch-layout="true"] .dw-split{display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
+  body[data-dispatch-layout="true"] .dw-split>.dw-panel{flex:0 0 clamp(250px,48dvh,400px);min-height:0;max-height:none}
+  body[data-dispatch-layout="true"] .dw-panel-body{min-height:0;max-height:none}
+  body[data-dispatch-layout="true"] .dw-composer{padding:7px 10px 8px}
+  body[data-dispatch-layout="true"] .dw-composer-input{gap:5px;flex-wrap:wrap}
+  body[data-dispatch-layout="true"] .dw-composer textarea{height:40px;min-height:40px;flex:1 0 100%;max-height:64px}
+  body[data-dispatch-layout="true"] .dw-composer-actions{width:100%;justify-content:flex-end;gap:7px}
+  body[data-dispatch-layout="true"] .dw-composer-actions .dw-send,body[data-dispatch-layout="true"] .dw-auto{min-height:36px;min-width:96px;padding:6px 10px}
+  body[data-dispatch-layout="true"] .dw-range>button{min-height:26px;padding:3px 8px;font-size:var(--type-control)}
+  body[data-dispatch-layout="true"] .dw-workbench-tools{gap:6px;margin-bottom:5px}
+  body[data-dispatch-layout="true"] .dw-workbench-tools .dw-tool-button{min-height:30px;padding:4px 8px}
+  body[data-dispatch-layout="true"] .step{gap:4px;padding-inline:3px}
+  body[data-dispatch-layout="true"] .step b{font-size:var(--type-control)}
+  body[data-dispatch-layout="true"] .step>span:first-child{width:18px;height:18px;font-size:var(--type-meta)}
+  body[data-dispatch-layout="true"] .taskbar .btn.small{font-size:var(--type-control);padding:4px 7px}
+  body[data-dispatch-layout="true"] .taskbar strong{font-size:var(--type-control);max-width:130px}
+  body[data-dispatch-layout="true"] .ad-task-version{font-size:var(--type-meta)}
+}

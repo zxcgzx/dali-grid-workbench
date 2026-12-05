@@ -1,0 +1,10 @@
+{
+  "model_match": true,
+  "status_match": true,
+  "objective_match": true,
+  "decisions_match": true,
+  "reported_match": true,
+  "pass": true,
+  "detail": "",
+  "max_reference_violation": 2.16139548694132E-9
+}

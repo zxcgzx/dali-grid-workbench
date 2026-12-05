@@ -1,0 +1,14 @@
+{
+  "name": "dali-ad-modeling-workbench",
+  "version": "1.19.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/dispatch-presentation.test.mjs tests/dispatch-diagnostics.test.mjs tests/dispatch-recovery.test.mjs tests/dispatch-stream-incremental.test.mjs tests/dispatch-ui-acceptance.test.mjs tests/dispatch-request-compact.test.mjs tests/dispatch-result-presentation.test.mjs tests/dispatch-settings.test.mjs tests/dispatch-symbols.test.mjs tests/dispatch-automation.test.mjs tests/release-download.test.mjs tests/dispatch-home-map.test.mjs tests/dispatch-solver-request.test.mjs tests/dispatch-stream.test.mjs tests/dispatch-horizon.test.mjs tests/dispatch-v10-integration.test.mjs tests/dispatch-export-range.test.mjs tests/dispatch-flow.test.mjs tests/dispatch-constraints.test.mjs tests/worker-model-engine.test.mjs tests/worker.test.mjs tests/review-api.test.mjs tests/review-ui.test.mjs tests/math-renderer.test.mjs tests/service-client.test.mjs tests/benchmark-ui.test.mjs tests/file16-agent-ui.test.mjs tests/operating-workflow.test.mjs tests/operating-ui.test.mjs tests/operating-entrypoints.test.mjs tests/portable-build.test.mjs tests/uploaded-result.test.mjs tests/lbas-operating.test.mjs tests/result-scope.test.mjs && node app/tests/test_dynamic_modeling.mjs",
+    "test:local": "python3 app/tests/test_dynamic_modeling.py && python3 app/tests/test_engine.py && python3 app/tests/test_file16_agent.py && python3 tests/file16-evidence.test.py && python3 tests/horizon-evidence.test.py",
+    "test:review": "node --test tests/review-api.test.mjs tests/review-ui.test.mjs",
+    "test:downloads": "node --test tests/release-download.test.mjs"
+  }
+}

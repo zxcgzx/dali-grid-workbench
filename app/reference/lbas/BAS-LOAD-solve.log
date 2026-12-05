@@ -1,0 +1,75 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+This is Ipopt version 3.14.19, running with linear solver MUMPS 5.8.2.
+
+Number of nonzeros in equality constraint Jacobian...:    11239
+Number of nonzeros in inequality constraint Jacobian.:    11504
+Number of nonzeros in Lagrangian Hessian.............:     6378
+
+Total number of variables............................:     3845
+                     variables with only lower bounds:     2706
+                variables with lower and upper bounds:      235
+                     variables with only upper bounds:        0
+Total number of equality constraints.................:     1810
+Total number of inequality constraints...............:     3792
+        inequality constraints with only lower bounds:        0
+   inequality constraints with lower and upper bounds:        0
+        inequality constraints with only upper bounds:     3792
+
+iter    objective    inf_pr   inf_du lg(mu)  ||d||  lg(rg) alpha_du alpha_pr  ls
+   0  1.9596877e+03 8.62e-03 1.00e+02   0.0 0.00e+00    -  0.00e+00 0.00e+00   0
+   1  1.9329933e+03 8.62e-03 9.99e+01  -1.4 2.38e+00    -  2.56e-01 5.71e-04f  1
+   2  7.5999316e+02 6.95e-03 8.11e+01  -1.6 3.47e-01    -  9.70e-01 1.89e-01f  1
+   3  4.0873277e+02 2.57e-03 2.60e+01  -1.8 5.36e-02    -  7.17e-01 6.79e-01f  1
+   4  3.0205546e+02 8.34e-04 8.25e+00  -1.9 3.96e-02    -  1.00e+00 6.83e-01f  1
+   5  2.9976453e+02 8.32e-04 6.21e+02  -2.7 4.85e-02    -  7.56e-01 2.28e-02f  1
+   6  2.2096937e+02 2.36e-04 4.68e+01  -2.3 2.76e-02    -  1.00e+00 1.00e+00f  1
+   7  2.0874393e+02 4.28e-05 4.98e+01  -2.6 2.27e-02    -  1.00e+00 8.69e-01f  1
+   8  2.0131235e+02 6.74e-05 2.38e+01  -2.9 3.56e-02    -  1.00e+00 7.75e-01f  1
+   9  2.0626278e+02 9.01e-05 3.20e-02  -2.6 1.48e-02    -  1.00e+00 1.00e+00f  1
+iter    objective    inf_pr   inf_du lg(mu)  ||d||  lg(rg) alpha_du alpha_pr  ls
+  10  2.0234518e+02 5.11e-05 5.02e+00  -3.0 2.69e-02    -  9.98e-01 4.63e-01f  1
+  11  2.0509941e+02 9.41e-05 1.52e-02  -2.6 1.47e-02    -  1.00e+00 1.00e+00f  1
+  12  1.9925407e+02 4.69e-05 2.61e+00  -3.1 2.67e-02    -  9.92e-01 7.08e-01f  1
+  13  2.0225071e+02 2.71e-04 7.46e-03  -2.7 2.71e-02    -  1.00e+00 1.00e+00f  1
+  14  1.9908852e+02 9.31e-05 4.83e+00  -3.0 1.38e-02    -  9.96e-01 7.51e-01f  1
+  15  1.9400151e+02 5.81e-05 8.15e-02  -3.4 2.20e-02    -  1.00e+00 1.00e+00f  1
+  16  1.9321724e+02 8.14e-06 1.30e-01  -3.6 6.02e-03    -  9.58e-01 1.00e+00h  1
+  17  1.9228249e+02 6.78e-06 4.24e-01  -4.2 6.57e-03    -  1.00e+00 7.36e-01f  1
+  18  1.9170370e+02 1.36e-05 3.91e-03  -4.8 4.88e-03    -  1.00e+00 1.00e+00f  1
+  19  1.9162405e+02 2.23e-05 9.29e-04  -5.4 5.95e-03    -  9.93e-01 1.00e+00h  1
+iter    objective    inf_pr   inf_du lg(mu)  ||d||  lg(rg) alpha_du alpha_pr  ls
+  20  1.9160346e+02 6.70e-06 5.58e-05  -6.8 3.24e-03    -  1.00e+00 1.00e+00h  1
+  21  1.9160259e+02 6.96e-07 2.60e-02  -8.5 1.02e-03    -  1.00e+00 9.51e-01h  1
+  22  1.9160254e+02 1.89e-07 1.60e-01  -8.7 6.32e-04    -  1.00e+00 9.91e-01h  1
+  23  1.9160253e+02 4.65e-08 6.94e-02  -9.3 2.64e-04    -  1.00e+00 9.74e-01h  1
+  24  1.9160253e+02 1.17e-08 2.39e-08 -10.3 1.37e-04    -  1.00e+00 1.00e+00h  1
+  25  1.9160253e+02 2.78e-09 5.67e-09 -11.0 6.65e-05    -  1.00e+00 1.00e+00h  1
+  26  1.9160253e+02 6.77e-10 1.38e-09 -11.0 1.53e-04    -  1.00e+00 1.00e+00h  1
+
+Number of Iterations....: 26
+
+                                   (scaled)                 (unscaled)
+Objective...............:   6.4651116541377462e+01    1.9160252819212459e+02
+Dual infeasibility......:   1.3810626686455115e-09    4.0929702851285750e-09
+Constraint violation....:   6.7685421156760128e-10    6.7685421156760128e-10
+Variable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00
+Complementarity.........:   6.5746884216657866e-10    1.9484998729456035e-09
+Overall NLP error.......:   1.3810626686455115e-09    4.0929702851285750e-09
+
+
+Number of objective function evaluations             = 27
+Number of objective gradient evaluations             = 27
+Number of equality constraint evaluations            = 27
+Number of inequality constraint evaluations          = 27
+Number of equality constraint Jacobian evaluations   = 27
+Number of inequality constraint Jacobian evaluations = 27
+Number of Lagrangian Hessian evaluations             = 26
+Total seconds in IPOPT                               = 0.214
+
+EXIT: Optimal Solution Found.

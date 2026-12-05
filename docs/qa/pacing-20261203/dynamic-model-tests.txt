@@ -1,0 +1,41 @@
+✔ shipped script order includes the four-step overlay while internal compiler views remain testable (132.233773ms)
+✔ real local generation reveals model sections while leaving the applied state untouched (154.860346ms)
+✔ apply requires reviewed conditions, recompiles their hash, inherits the parent, and is idempotent (245.122804ms)
+✔ applied models remain subject to existing formula review and solve gates (127.131524ms)
+✔ superseded conditions are excluded from review while all effective conditions remain required (163.523316ms)
+✔ stale candidates cannot apply after a task or revision change (362.855731ms)
+✔ revision changes during final application reject the late compile response (205.226294ms)
+✔ an applied preview becomes visibly stale after editing or selecting another model (221.383934ms)
+✔ stop rejects late stream events and does not overwrite a subsequent successful generation (149.813478ms)
+✔ reset creates a new run identity and late old completions cannot unlock or overwrite it (20.150316ms)
+✔ a revision change during generation produces an error without changing applied state (70.236938ms)
+✔ new-task and workspace restore clear ephemeral candidates while preserving the saved schema (187.378793ms)
+✔ missing provider configuration never sends an API request or falls back silently (67.511696ms)
+✔ malformed analysis and remote API structures fail safely without applying data (131.594155ms)
+✔ unsupported modeling types are rejected at analysis, compilation and final application (264.640904ms)
+✔ uncertain L-Bas and L-Pro inputs retain unresolved values instead of invented defaults (159.961781ms)
+✔ natural-language edits carry the actual base model and create a child version (181.120366ms)
+✔ model, message, formula, attribute and code content is HTML-escaped (75.990854ms)
+✔ NDJSON decoding survives byte-split Chinese/emoji and an unterminated final line (21.745586ms)
+✔ NDJSON rejects disconnects, malformed JSON, error events, wrong HTTP status and oversized responses (26.291977ms)
+✔ streamed legacy model-type errors use current types while preserving branch IDs (76.227933ms)
+✔ an early disconnect or mismatched completion hash does not leave an applicable candidate (138.50365ms)
+✔ model replay progresses and completes without backend calls or any model/review mutation (127.146863ms)
+✔ new generation and reset cancel replay so old visual timers cannot affect a later candidate (120.365543ms)
+✔ turning motion off stops replay immediately and reduced-motion replay leaves no timers (125.93052ms)
+✔ node details use the current model and rendered math without changing model or review state (129.898374ms)
+✔ node inspection closes with Escape, clears on new generation and rejects stale or invalid targets (222.672254ms)
+✔ rate-limited generation retains the request and applied model while blocking early manual retries (133.51983ms)
+✔ stopping while waiting for a session cancels cleanly without introducing a service cooldown (66.954511ms)
+✔ importing an edit request preloads its actual base without applying or retaining an old applicable candidate (189.985568ms)
+✔ invalid and late request imports cannot replace current input or task state (65.248495ms)
+✔ request export after service failure includes the latest edit and its base without network access (69.675558ms)
+✔ editing the request after generation makes that candidate inapplicable until the request matches again (198.744867ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4644.41366

@@ -1,0 +1,9 @@
+{
+  "name": "dali-ad-modeling-workbench-local",
+  "private": true,
+  "version": "1.14.0",
+  "description": "V1.0 905-node dynamic modeling workspace",
+  "scripts": {
+    "dev": "python3 tools/preview_server.py"
+  }
+}

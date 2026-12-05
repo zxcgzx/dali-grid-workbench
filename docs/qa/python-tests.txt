@@ -1,0 +1,80 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> dali-ad-modeling-workbench@1.18.0 test:local
+> python3 app/tests/test_dynamic_modeling.py && python3 app/tests/test_engine.py && python3 tests/file16-evidence.test.py && python3 tests/horizon-evidence.test.py
+
+test_bad_requests_are_rejected_before_stream_headers (__main__.DynamicModelingTests.test_bad_requests_are_rejected_before_stream_headers) ... ok
+test_bas_examples_have_their_own_parameter_answers_and_ratings_use_amperes (__main__.DynamicModelingTests.test_bas_examples_have_their_own_parameter_answers_and_ratings_use_amperes) ... ok
+test_bas_packages_contain_the_matching_ac_record_and_no_other_questions_matrix (__main__.DynamicModelingTests.test_bas_packages_contain_the_matching_ac_record_and_no_other_questions_matrix) ... ok
+test_changed_question_or_coefficients_cannot_reuse_frozen_answer (__main__.DynamicModelingTests.test_changed_question_or_coefficients_cannot_reuse_frozen_answer) ... ok
+test_confirmation_and_supplied_alias_keep_mathematical_hash (__main__.DynamicModelingTests.test_confirmation_and_supplied_alias_keep_mathematical_hash) ... ok
+test_file16_package_contains_reproducible_entry_and_original_answer (__main__.DynamicModelingTests.test_file16_package_contains_reproducible_entry_and_original_answer) ... ok
+test_file16_questions_compile_from_provided_scope_without_solving (__main__.DynamicModelingTests.test_file16_questions_compile_from_provided_scope_without_solving) ... ok
+test_invalid_spec_is_a_terminal_stream_error (__main__.DynamicModelingTests.test_invalid_spec_is_a_terminal_stream_error) ... ok
+test_missing_values_are_preserved_as_questions (__main__.DynamicModelingTests.test_missing_values_are_preserved_as_questions) ... ok
+test_q1_reduction_and_both_end_active_limits_are_exact (__main__.DynamicModelingTests.test_q1_reduction_and_both_end_active_limits_are_exact) ... ok
+test_q2_maintenance_is_not_optional_open_or_curtailment (__main__.DynamicModelingTests.test_q2_maintenance_is_not_optional_open_or_curtailment) ... ok
+test_q3_and_q4_do_not_share_unrequested_constraints (__main__.DynamicModelingTests.test_q3_and_q4_do_not_share_unrequested_constraints) ... ok
+test_revision_adds_objective_without_resetting_existing_weight (__main__.DynamicModelingTests.test_revision_adds_objective_without_resetting_existing_weight) ... ok
+test_revision_can_explicitly_enable_ots_before_adding_limit (__main__.DynamicModelingTests.test_revision_can_explicitly_enable_ots_before_adding_limit) ... ok
+test_revision_changes_only_explicit_constraint (__main__.DynamicModelingTests.test_revision_changes_only_explicit_constraint) ... ok
+test_revision_is_atomic_for_unknown_or_partially_supported_requests (__main__.DynamicModelingTests.test_revision_is_atomic_for_unknown_or_partially_supported_requests) ... ok
+test_revision_preserves_shared_requirement_and_clears_resolved_question (__main__.DynamicModelingTests.test_revision_preserves_shared_requirement_and_clears_resolved_question) ... ok
+test_revision_removes_only_requested_budget (__main__.DynamicModelingTests.test_revision_removes_only_requested_budget) ... ok
+test_revision_replaces_one_parameter_and_retains_other_settings (__main__.DynamicModelingTests.test_revision_replaces_one_parameter_and_retains_other_settings) ... ok
+test_revision_time_changes_preserve_full_horizon_patch_scope (__main__.DynamicModelingTests.test_revision_time_changes_preserve_full_horizon_patch_scope) ... ok
+test_rule_analysis_and_compilation_are_real (__main__.DynamicModelingTests.test_rule_analysis_and_compilation_are_real) ... ok
+test_started_is_flushed_and_disconnect_stops_compilation (__main__.DynamicModelingTests.test_started_is_flushed_and_disconnect_stops_compilation) ... ok
+test_supplied_spec_is_compiled_without_reparsing (__main__.DynamicModelingTests.test_supplied_spec_is_compiled_without_reparsing) ... ok
+test_token_and_origin_guards_are_unchanged (__main__.DynamicModelingTests.test_token_and_origin_guards_are_unchanged) ... ok
+test_two_model_classes_copt_and_single_snapshot_defaults (__main__.DynamicModelingTests.test_two_model_classes_copt_and_single_snapshot_defaults) ... ok
+test_unexpected_failure_is_one_sanitized_stream_error (__main__.DynamicModelingTests.test_unexpected_failure_is_one_sanitized_stream_error) ... ok
+test_unknown_object_keeps_analysis_and_ends_with_error (__main__.DynamicModelingTests.test_unknown_object_keeps_analysis_and_ends_with_error) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.595s
+
+OK
+PASS canonical counts
+PASS raw snapshot SHA
+PASS File16 reference source retained
+PASS source snapshot matches unified data
+PASS noncontiguous bus IDs
+PASS row branch IDs
+PASS parallel groups preserved
+PASS multi generator buses preserved
+PASS bridge candidate counts
+PASS quality unchanged
+PASS angle radians
+PASS no fabricated coordinates
+PASS Q1 level
+PASS Q2 level
+PASS Q3 level
+PASS Q4 level
+PASS BAS-LOAD level
+PASS BAS-VOLTAGE level
+PASS BAS-RATING level
+PASS inferred value not assigned
+PASS scenario inference asks for target line
+PASS semantic uncertainty preserves structural L-Pro classification
+PASS unknown kept in questions
+PASS unknown object rejected at compile
+PASS NaN rejected
+PASS overlapping patches rejected
+PASS unit mismatch rejected
+PASS combined bounds conflict
+PASS numeric semantic mismatch blocked
+PASS islanding detected
+PASS integer variable count
+PASS all line states 16000
+PASS high voltage mesh line states 1712
+PASS missing economy data blocked
+PASS reliability requires N-1
+PASS N-1 remains a black-box expansion
+Traceback (most recent call last):
+  File "/workspace/scratch/04c43a9af0fd/dali-v10-screen/.sites-checkout/app/tests/test_engine.py", line 59, in <module>
+    x=engine.default_spec();x['R'].update(rate_zero_policy='unlimited',b_convention='per_end');built=build_summary(case,x);check('AC model structure builds without solver',built['status']=='built' and built['constraints']>8000 and not built['solver_called'])
+                                                                                                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/04c43a9af0fd/dali-v10-screen/.sites-checkout/app/model_backend.py", line 107, in build_summary
+    import pyomo.environ as p
+ModuleNotFoundError: No module named 'pyomo'

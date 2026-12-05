@@ -1,0 +1,131 @@
+{
+  "title": "运行方式智能调整平台 V1.0",
+  "display_version": "V1.0",
+  "version": "1.19.0",
+  "source_commit": "2f153b53e47324ec21676fdeb478d2492d67f931",
+  "site": "https://dali-ad-modeling-workbench-20261130.muteddate64.chatgpt.site",
+  "python_minimum": "3.10",
+  "default_entry": "打开平台.html",
+  "default_entry_requires": "Chrome or Edge",
+  "local_entry": "app/server.py",
+  "default_port": 8770,
+  "solver_mode": "verified_recheck_and_external_solver",
+  "workflow_steps": 4,
+  "workflow_order": [
+    "request",
+    "model",
+    "solve",
+    "result"
+  ],
+  "default_view": "request",
+  "default_range": "single",
+  "calculation_ranges": [
+    {
+      "id": "single",
+      "label": "单断面",
+      "periods": 1
+    },
+    {
+      "id": "4h",
+      "label": "4小时",
+      "periods": 16,
+      "step_minutes": 15
+    }
+  ],
+  "streamed_model_output": true,
+  "editable_request_examples": true,
+  "one_click_dispatch": true,
+  "conversation_navigation": true,
+  "indicator_agent": {
+    "mode": "reserved_read_only_adapter",
+    "model_option": false
+  },
+  "file16_agent": {
+    "entry": "request",
+    "task_count": 7,
+    "runtime": "external_linux_mini_swe_agent",
+    "documentation": "docs/File16-Agent.md"
+  },
+  "viewport_workflow": true,
+  "fixed_conversation_input": true,
+  "compact_request_condition_groups": 4,
+  "incremental_model_output": true,
+  "result_display": "incremental_after_verified_result",
+  "presentation": {
+    "pacing": "content_length",
+    "manual_advance": true,
+    "automatic_advance": "when_ready",
+    "formula_reveal": "complete_equations",
+    "independent_of_computation": true,
+    "configuration": "app/dispatch-stream.js"
+  },
+  "local_dom_updates": true,
+  "symbolic_model_display": true,
+  "model_provider_options": [
+    "builtin",
+    "external"
+  ],
+  "test_model_enabled": false,
+  "system_data_import": {
+    "formats": [
+      "json",
+      "csv"
+    ],
+    "storage": "browser",
+    "realtime_method": "GET",
+    "documentation": "docs/SYSTEM_DATA.md"
+  },
+  "home_map": {
+    "default_before_request": true,
+    "views": [
+      "map",
+      "summary"
+    ],
+    "requires_external_tiles": false
+  },
+  "model_types": [
+    "L-Bas",
+    "L-Pro"
+  ],
+  "current_solver_request_export": true,
+  "solver_integration_checklist": "docs/计算服务接入清单.md",
+  "result_scopes": [
+    "model",
+    "operating"
+  ],
+  "parameter_result_default_scope": "model",
+  "operating_report_states": 48,
+  "online_review": {
+    "storage": "Cloudflare D1",
+    "binding": "REVIEW_DB",
+    "identity": "private review access link",
+    "statuses": [
+      "pending",
+      "resolved"
+    ],
+    "roles": [
+      "admin",
+      "reviewer",
+      "viewer"
+    ],
+    "requires_online_site": true,
+    "includes_private_comments_or_member_data": false
+  },
+  "default_result_id": null,
+  "result_periods": 1,
+  "result_scenarios": 1,
+  "archive_result_id": "OP-20261110-020824-F1015",
+  "archive_result_periods": 16,
+  "archive_result_scenarios": 3,
+  "result_sha256": "2bb36e4c5d87497756e29eab82aef33ba3fc02cbbfba56ade06d4e2bf3251477",
+  "parameter_result_ids": [
+    "BAS-LOAD",
+    "BAS-VOLTAGE",
+    "BAS-RATING"
+  ],
+  "parameter_result_kind": "parameter_recalculation",
+  "parameter_calculation_method": "fixed_topology_continuous_ac_adjustment",
+  "parameter_results_sha256": "2f110718d2270ec631696f9c81bca25ba502a9cace3cdd638592cc93e16fc441",
+  "build_sha256": "13e51b4b3b88bd51e8eb32918ad88f5a8a426d31ac224f6a67db057df81e5b4b",
+  "html_sha256": "efe6744e3d46e025d6401d9016e37fdefeea1edb5bd8914ef7f31fe1e9e8d4d7"
+}

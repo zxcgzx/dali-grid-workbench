@@ -1,0 +1,9 @@
+{
+  "model_match": false,
+  "status_match": false,
+  "objective_match": false,
+  "decisions_match": false,
+  "reported_match": false,
+  "pass": false,
+  "detail": "Matrix or objective differs; review equivalent formulations."
+}

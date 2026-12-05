@@ -1,0 +1,56 @@
+{
+  "release": "1.10.0",
+  "title": "运行方式智能调整平台 A+D",
+  "data": "DALI905",
+  "counts": {
+    "buses": 905,
+    "generators": 237,
+    "branches": 1000
+  },
+  "solver_mode": "verified_recheck_and_external_solver",
+  "default_port": 8770,
+  "interaction": "dynamic_modeling_workbench",
+  "generation_modes": [
+    "local-rules",
+    "configured-model-api"
+  ],
+  "variant": "A+D",
+  "base_release": "0.8.0",
+  "hosting": "ChatGPT Sites",
+  "modeling_service": "https://dali-grid-platform.onrender.com",
+  "ad_version": "1.10.0",
+  "modeling_levels": [
+    "L-Bas",
+    "L-Pro"
+  ],
+  "benchmark": "File16",
+  "benchmark_source_sha256": "85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c",
+  "workflow_steps": 6,
+  "default_view": "result",
+  "default_result": {
+    "id": "OP-20261110-020824-F1015",
+    "load_factor": 1.015,
+    "periods": 16,
+    "scenarios": 3,
+    "buses": 905,
+    "generators": 235,
+    "branches": 1000,
+    "sha256": "2bb36e4c5d87497756e29eab82aef33ba3fc02cbbfba56ade06d4e2bf3251477"
+  },
+  "parameter_results": {
+    "scenarios": [
+      "BAS-LOAD",
+      "BAS-VOLTAGE",
+      "BAS-RATING"
+    ],
+    "kind": "parameter_recalculation",
+    "nodes": 905,
+    "generators": 237,
+    "branches": 1000
+  },
+  "result_scopes": [
+    "operating",
+    "model"
+  ],
+  "parameter_result_default_scope": "operating"
+}

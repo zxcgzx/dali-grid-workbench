@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.sites-runtime/
+.sites-checkout/
+__pycache__/
+*.pyc
+*.log
+!app/reference/file16/benchmark/verified/*/solve.log
+!app/reference/lbas/*-solve.log
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

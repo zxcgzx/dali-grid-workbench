@@ -1,0 +1,44 @@
+/* Native MathML is self-contained: the downloaded build needs no CDN/fonts. */
+.ad-math { color:#26303c; min-width:0; max-width:100%; overflow-x:auto; padding:16px 6px; font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math,serif; font-size:1.16rem; line-height:1.8; scrollbar-width:thin; overscroll-behavior-x:contain; }
+.ad-math math { margin:0; min-width:max-content; text-align:left; }
+.ad-math mtable { margin:0; }
+.ad-math mtd { text-align:left; }
+.ad-math.is-inline { display:inline-block; vertical-align:middle; padding:0; font-size:1.04em; overflow:visible; }
+.ad-math.is-inline math { display:inline math; }
+.ad-math mtext { font-family:var(--font,system-ui),sans-serif; font-size:.82em; }
+.ad-math-unavailable,.ad-math-source { font:14px/1.6 var(--font,system-ui),sans-serif; color:#706077; }
+.ad-math-source { margin-top:8px; }
+.ad-math-source summary { cursor:pointer; }
+.ad-math-source pre { padding:12px; margin:8px 0 0; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; border:1px solid #e4e7eb; border-radius:6px; background:#f7f8fa; color:#424956; }
+.dm-formula-body .ad-math { padding:11px 2px; }
+.dm-formula-body { font-family:inherit; }
+.ad-equation-workspace { display:grid; gap:18px; min-width:0; }
+.ad-equation-workspace .card { min-width:0; }
+.ad-spec-ribbon { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; align-items:start; }
+.ad-spec-ribbon > div { display:grid; gap:7px; padding:0 18px 0 0; border-right:1px solid #e8ebf0; }
+.ad-spec-ribbon > div:last-child { border:0; padding:0; }
+.ad-spec-ribbon span { color:#717b89; font-size:14px; }
+.ad-spec-ribbon strong { color:#2c3745; font-size:16px; font-weight:600; overflow-wrap:anywhere; }
+.ad-spec-details { margin-top:18px; padding-top:16px; border-top:1px solid #e7eaf0; }
+.ad-spec-details summary { cursor:pointer; color:#536073; font-size:14px; }
+.ad-patch-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:14px; }
+.ad-patch-grid .spec-item { padding:12px 14px; border:1px solid #e5e9ef; border-radius:8px; }
+.ad-equation-objective { border:1px solid #e9dfe3; border-left:3px solid var(--brand,#94070a); border-radius:9px; background:linear-gradient(100deg,#fcf7f8,#fff); padding:16px 20px; margin-bottom:20px; }
+.ad-equation-label { color:#833b47; font-size:14px; font-weight:600; margin-bottom:4px; }
+.ad-equation-list { display:grid; gap:12px; }
+.ad-equation-list .model-element { margin:0; padding:16px 20px; border:1px solid #e2e7ee; border-radius:9px; background:#fff; }
+.ad-equation-list .model-element.selected { border-color:#b46673; box-shadow:0 0 0 3px #94070a0a; }
+.ad-equation-title { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.ad-equation-title b { font-size:16px; color:#344155; }
+.ad-equation-title .badge { flex:none; }
+.ad-equation-list .formula { margin:6px 0 8px; padding:6px 0; border:0; background:transparent; }
+.ad-equation-list .review-buttons { justify-content:flex-end; border-top:1px solid #f0f2f5; padding-top:11px; }
+.ad-equation-code > summary { display:flex; justify-content:space-between; gap:15px; align-items:center; padding:4px 0; cursor:pointer; font-size:16px; font-weight:600; color:#3d4b5d; }
+.ad-equation-code > summary span { color:#84909e; font-size:13px; font-weight:400; }
+.ad-equation-code[open] > summary { padding-bottom:18px; }
+.ad-equation-code pre.code { max-height:460px; overflow:auto; }
+.ad-equation-review { position:sticky; bottom:12px; z-index:5; margin-top:18px; box-shadow:0 8px 26px #17273c10; }
+.ad-equation-review .flex { gap:12px; }
+@media(min-width:1500px) { .ad-equation-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:850px) { .ad-spec-ribbon { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px; } .ad-spec-ribbon > div:nth-child(2) { border:0; } .ad-equation-review { position:static; } }
+@media(max-width:560px) { .ad-math { font-size:1.02rem; } .ad-equation-objective,.ad-equation-list .model-element { padding:14px; } .ad-equation-title { align-items:flex-start; } .ad-equation-code > summary { flex-wrap:wrap; gap:4px; } .ad-spec-ribbon strong { font-size:14px; } .ad-spec-ribbon span { font-size:13px; } }

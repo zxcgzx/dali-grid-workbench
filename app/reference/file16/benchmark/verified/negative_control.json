@@ -1,0 +1,9 @@
+{
+  "model_match": false,
+  "status_match": false,
+  "objective_match": false,
+  "decisions_match": false,
+  "reported_match": false,
+  "pass": false,
+  "detail": "Different variable IDs or model dimensions; review structure."
+}

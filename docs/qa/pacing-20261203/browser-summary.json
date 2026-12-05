@@ -1,0 +1,4411 @@
+{
+  "schema_version": "dali.browser-regression-summary.1",
+  "source_directory": "docs/qa/pacing-20261203",
+  "captures": {
+    "baseline_idle": {
+      "source_file": "baseline-idle.json",
+      "source_sha256": "3244ccec3c7d231adccda169bbc1df831d6bf1365175d1d0931b5982b803b421",
+      "capture_started_at": "2026-12-03T06:07:32.190Z",
+      "capture_ended_at": "2026-12-03T06:08:05.846Z",
+      "capture_duration_ms": 33656.4,
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "devicePixelRatio": 1
+      },
+      "mode": "idle",
+      "level": null,
+      "capture_variant": "before_final_header_and_control_width_css_polish",
+      "raw_counts": {
+        "renderCalls": 0,
+        "renderKinds": {},
+        "mutationBatches": 0,
+        "viewReplacements": 0,
+        "addedElements": 0,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "formulaReplacements": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 11,
+        "layoutShiftScore": 0.00012402222635639706,
+        "layoutShiftNoRecentInput": 7.621967946085207e-05,
+        "frameCount": 2019,
+        "frameTotalMs": 33642.568,
+        "frameMaxMs": 16.80000000000291,
+        "framesOver50Ms": 0,
+        "estimatedMissedFrames": 0,
+        "visibilityBreaks": 0,
+        "positionSamples": 66,
+        "positionChanges": 0,
+        "positionMaxDeltaPx": 0,
+        "mutationObserverMs": 0,
+        "positionMeasureMs": 12.399999999674037
+      },
+      "frame_statistics": {
+        "assumedRefreshHz": 60,
+        "meanIntervalMs": 16.66,
+        "p95IntervalMs": 16.7,
+        "retainedIntervalCount": 2019,
+        "truncatedIntervalCount": 0,
+        "maxIntervalMs": 16.8,
+        "estimatedMissedFrames": 0
+      },
+      "truncated": {
+        "longTasks": 0,
+        "layoutShifts": 0,
+        "frameIntervals": 0,
+        "mutations": 0,
+        "positions": 0,
+        "renders": 0
+      },
+      "long_tasks": [],
+      "input_rect_unchanged": true,
+      "input_rects": [
+        {
+          "x": 243,
+          "y": 872,
+          "width": 857,
+          "height": 44
+        }
+      ],
+      "position_changes": [],
+      "layout_shift_categories": {
+        "events_with_app_source": {
+          "events": 0,
+          "score_sum": 0,
+          "without_recent_input_sum": 0
+        },
+        "diagnostics_only": {
+          "events": 11,
+          "score_sum": 0.00012402222635639706,
+          "without_recent_input_sum": 7.621967946085207e-05
+        },
+        "other_or_unknown": {
+          "events": 0,
+          "score_sum": 0,
+          "without_recent_input_sum": 0
+        }
+      },
+      "phase_counts": {
+        "request:idle": {
+          "duration_ms": 33656.4,
+          "counts": {
+            "renderCalls": 0,
+            "renderKinds": {},
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 11,
+            "layoutShiftScore": 0.00012402222635639706,
+            "layoutShiftNoRecentInput": 7.621967946085207e-05,
+            "frameCount": 2019,
+            "frameTotalMs": 33642.568,
+            "frameMaxMs": 16.80000000000291,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 66,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 12.399999999674037
+          }
+        }
+      },
+      "last_app_render_at_ms": null,
+      "after_last_app_render_ms": 33656.4,
+      "last_childlist_mutation_at_ms": null
+    },
+    "lbas_manual": {
+      "source_file": "lbas-manual.json",
+      "source_sha256": "aa17103e166f6de3c3db7f364bcfd4ecfa3b99bc18bdf4053ad3bddf90183e30",
+      "capture_started_at": "2026-12-03T06:19:03.806Z",
+      "capture_ended_at": "2026-12-03T06:21:55.348Z",
+      "capture_duration_ms": 171542.4,
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "devicePixelRatio": 1
+      },
+      "mode": "manual",
+      "level": "L-Bas",
+      "capture_variant": "before_final_header_and_control_width_css_polish",
+      "raw_counts": {
+        "renderCalls": 168,
+        "renderKinds": {
+          "view": 10,
+          "stream": 136,
+          "partial": 22
+        },
+        "mutationBatches": 56,
+        "viewReplacements": 0,
+        "addedElements": 2187,
+        "removedElements": 2096,
+        "formulaAdded": 56,
+        "formulaRemoved": 56,
+        "formulaReplacements": 0,
+        "svgAdded": 19,
+        "svgRemoved": 16,
+        "svgReplacements": 6,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 188,
+        "layoutShiftScore": 0.09553212360545435,
+        "layoutShiftNoRecentInput": 0.020495200806953245,
+        "frameCount": 10267,
+        "frameTotalMs": 171528.93399999998,
+        "frameMaxMs": 66.59999999999127,
+        "framesOver50Ms": 3,
+        "estimatedMissedFrames": 27,
+        "visibilityBreaks": 0,
+        "positionSamples": 333,
+        "positionChanges": 5,
+        "positionMaxDeltaPx": 199.26999999999998,
+        "mutationObserverMs": 7.399999999906868,
+        "positionMeasureMs": 80.79999999795109
+      },
+      "frame_statistics": {
+        "assumedRefreshHz": 60,
+        "meanIntervalMs": 16.71,
+        "p95IntervalMs": 16.7,
+        "retainedIntervalCount": 10267,
+        "truncatedIntervalCount": 0,
+        "maxIntervalMs": 66.6,
+        "estimatedMissedFrames": 27
+      },
+      "truncated": {
+        "longTasks": 0,
+        "layoutShifts": 0,
+        "frameIntervals": 0,
+        "mutations": 0,
+        "positions": 0,
+        "renders": 0
+      },
+      "long_tasks": [],
+      "input_rect_unchanged": true,
+      "input_rects": [
+        {
+          "x": 243,
+          "y": 872,
+          "width": 857,
+          "height": 44
+        }
+      ],
+      "position_changes": [
+        {
+          "at_ms": 38148.3,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "composer",
+          "delta_css_px": {
+            "y": 38.0,
+            "height": -38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          },
+          "after": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          }
+        },
+        {
+          "at_ms": 38148.3,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 38148.3,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 110282.4,
+          "from_phase": "model:ready",
+          "to_phase": "solve:running",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "width": -199.27
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 354.23,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 110282.4,
+          "from_phase": "model:ready",
+          "to_phase": "solve:running",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "x": -199.27,
+            "width": 199.27
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 596.23,
+            "y": 144,
+            "width": 752.77,
+            "height": 670.41
+          }
+        }
+      ],
+      "layout_shift_categories": {
+        "events_with_app_source": {
+          "events": 124,
+          "score_sum": 0.09484314615228698,
+          "without_recent_input_sum": 0.019854025900681378
+        },
+        "diagnostics_only": {
+          "events": 64,
+          "score_sum": 0.0006889774531674154,
+          "without_recent_input_sum": 0.0006411749062718703
+        },
+        "other_or_unknown": {
+          "events": 0,
+          "score_sum": 0,
+          "without_recent_input_sum": 0
+        }
+      },
+      "phase_counts": {
+        "request:idle": {
+          "duration_ms": 4750.1,
+          "counts": {
+            "renderCalls": 0,
+            "renderKinds": {},
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 2,
+            "layoutShiftScore": 4.7802546895545005e-05,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 284,
+            "frameTotalMs": 4732.2339999999995,
+            "frameMaxMs": 16.80000000000109,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 10,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 1.7999999998137355
+          }
+        },
+        "request:analyzing": {
+          "duration_ms": 22022.9,
+          "counts": {
+            "renderCalls": 69,
+            "renderKinds": {
+              "view": 2,
+              "stream": 67
+            },
+            "mutationBatches": 16,
+            "viewReplacements": 0,
+            "addedElements": 58,
+            "removedElements": 35,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 1,
+            "svgRemoved": 2,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 71,
+            "layoutShiftScore": 0.004453504759166888,
+            "layoutShiftNoRecentInput": 0.004407480664270194,
+            "frameCount": 1318,
+            "frameTotalMs": 21995.2,
+            "frameMaxMs": 50,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 2,
+            "visibilityBreaks": 0,
+            "positionSamples": 42,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 1,
+            "positionMeasureMs": 12.69999999878928
+          }
+        },
+        "request:parsed": {
+          "duration_ms": 11315,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 1,
+            "viewReplacements": 0,
+            "addedElements": 124,
+            "removedElements": 82,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 4,
+            "svgRemoved": 1,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 9,
+            "layoutShiftScore": 0.00023426569097747816,
+            "layoutShiftNoRecentInput": 0.00023426569097747816,
+            "frameCount": 677,
+            "frameTotalMs": 11330.900000000001,
+            "frameMaxMs": 50,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 3,
+            "visibilityBreaks": 0,
+            "positionSamples": 22,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 1.3999999999068677,
+            "positionMeasureMs": 6.900000001769513
+          }
+        },
+        "model:parsed": {
+          "duration_ms": 10.3,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 0,
+            "layoutShiftScore": 0,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 0,
+            "frameTotalMs": 0,
+            "frameMaxMs": 0,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 0,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0
+          }
+        },
+        "model:building": {
+          "duration_ms": 45253.7,
+          "counts": {
+            "renderCalls": 69,
+            "renderKinds": {
+              "stream": 69
+            },
+            "mutationBatches": 27,
+            "viewReplacements": 0,
+            "addedElements": 1778,
+            "removedElements": 203,
+            "formulaAdded": 56,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 8,
+            "svgReplacements": 2,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 67,
+            "layoutShiftScore": 0.005311017873759466,
+            "layoutShiftNoRecentInput": 0.0007724538044491043,
+            "frameCount": 2709,
+            "frameTotalMs": 45256.6,
+            "frameMaxMs": 50.10000000000582,
+            "framesOver50Ms": 1,
+            "estimatedMissedFrames": 7,
+            "visibilityBreaks": 0,
+            "positionSamples": 88,
+            "positionChanges": 3,
+            "positionMaxDeltaPx": 38,
+            "mutationObserverMs": 3.1000000000931323,
+            "positionMeasureMs": 23.799999997019768
+          }
+        },
+        "model:ready": {
+          "duration_ms": 26826.4,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 1,
+            "viewReplacements": 0,
+            "addedElements": 32,
+            "removedElements": 31,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 14,
+            "layoutShiftScore": 0.0022538605411058857,
+            "layoutShiftNoRecentInput": 0.0022538605411058857,
+            "frameCount": 1606,
+            "frameTotalMs": 26827.5,
+            "frameMaxMs": 50.10000000000582,
+            "framesOver50Ms": 1,
+            "estimatedMissedFrames": 4,
+            "visibilityBreaks": 0,
+            "positionSamples": 52,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.09999999962747097,
+            "positionMeasureMs": 8.200000001583248
+          }
+        },
+        "solve:ready": {
+          "duration_ms": 3.5,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 0,
+            "layoutShiftScore": 0,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 0,
+            "frameTotalMs": 0,
+            "frameMaxMs": 0,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 0,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0
+          }
+        },
+        "solve:running": {
+          "duration_ms": 22015.4,
+          "counts": {
+            "renderCalls": 8,
+            "renderKinds": {
+              "view": 1,
+              "partial": 7
+            },
+            "mutationBatches": 7,
+            "viewReplacements": 0,
+            "addedElements": 80,
+            "removedElements": 1735,
+            "formulaAdded": 0,
+            "formulaRemoved": 56,
+            "formulaReplacements": 0,
+            "svgAdded": 6,
+            "svgRemoved": 4,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 16,
+            "layoutShiftScore": 0.0596475711388621,
+            "layoutShiftNoRecentInput": 0.00017058977707812417,
+            "frameCount": 1318,
+            "frameTotalMs": 22028.5,
+            "frameMaxMs": 66.59999999999127,
+            "framesOver50Ms": 1,
+            "estimatedMissedFrames": 4,
+            "visibilityBreaks": 0,
+            "positionSamples": 43,
+            "positionChanges": 2,
+            "positionMaxDeltaPx": 199.26999999999998,
+            "mutationObserverMs": 1.5000000004656613,
+            "positionMeasureMs": 12.000000000931323
+          }
+        },
+        "solve:complete": {
+          "duration_ms": 9377.6,
+          "counts": {
+            "renderCalls": 2,
+            "renderKinds": {
+              "partial": 1,
+              "view": 1
+            },
+            "mutationBatches": 2,
+            "viewReplacements": 0,
+            "addedElements": 8,
+            "removedElements": 2,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 3,
+            "layoutShiftScore": 0.012547624097855852,
+            "layoutShiftNoRecentInput": 0.012547624097855852,
+            "frameCount": 560,
+            "frameTotalMs": 9381.299999999988,
+            "frameMaxMs": 49.89999999999418,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 3,
+            "visibilityBreaks": 0,
+            "positionSamples": 18,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.10000000009313226,
+            "positionMeasureMs": 4.199999999254942
+          }
+        },
+        "result:complete": {
+          "duration_ms": 29967.5,
+          "counts": {
+            "renderCalls": 16,
+            "renderKinds": {
+              "view": 2,
+              "partial": 14
+            },
+            "mutationBatches": 2,
+            "viewReplacements": 0,
+            "addedElements": 107,
+            "removedElements": 8,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 1,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 6,
+            "layoutShiftScore": 0.011036476956831222,
+            "layoutShiftNoRecentInput": 0.0001089262312165967,
+            "frameCount": 1795,
+            "frameTotalMs": 29976.70000000001,
+            "frameMaxMs": 50,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 4,
+            "visibilityBreaks": 0,
+            "positionSamples": 58,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.19999999972060323,
+            "positionMeasureMs": 11.19999999878928
+          }
+        }
+      },
+      "last_app_render_at_ms": 163597,
+      "after_last_app_render_ms": 7945.4,
+      "last_childlist_mutation_at_ms": 163592.4,
+      "stage_generation": [
+        {
+          "stage": "request",
+          "start_at_ms": 4750.1,
+          "end_at_ms": 26773.0,
+          "wall_generation_ms": 22022.9,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22022.9
+        },
+        {
+          "stage": "model",
+          "start_at_ms": 38098.3,
+          "end_at_ms": 83352.0,
+          "wall_generation_ms": 45253.7,
+          "pause_excluded_ms": 23241.7,
+          "active_generation_ms": 22012.0
+        },
+        {
+          "stage": "solve",
+          "start_at_ms": 110181.9,
+          "end_at_ms": 132197.3,
+          "wall_generation_ms": 22015.4,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22015.4
+        },
+        {
+          "stage": "result",
+          "start_at_ms": 141574.9,
+          "end_at_ms": 163597,
+          "wall_generation_ms": 22022.1,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22022.1
+        }
+      ],
+      "pause_intervals": [
+        {
+          "stage": "model",
+          "start_at_ms": 50872.8,
+          "end_at_ms": 74114.5,
+          "duration_ms": 23241.7,
+          "measurement_basis": "Browser tester exercised pause/resume; endpoints are the corresponding renderer notifications. The interval contains no app render record. This is a wall-clock approximation, not an exported internal elapsed-clock sample."
+        }
+      ],
+      "manual_waits": [
+        {
+          "stage": "request",
+          "completion_at_ms": 26773,
+          "next_page_at_ms": 38088,
+          "observed_wait_ms": 11315
+        },
+        {
+          "stage": "model",
+          "completion_at_ms": 83352,
+          "next_page_at_ms": 110178.4,
+          "observed_wait_ms": 26826.4
+        },
+        {
+          "stage": "solve",
+          "completion_at_ms": 132197.3,
+          "next_page_at_ms": 141574.9,
+          "observed_wait_ms": 9377.6
+        }
+      ],
+      "final_result_idle_ms": 7945.4,
+      "manual_advance_evidence_note": "The tester operated the manual buttons. These raw timelines show stable completed-stage waits; the diagnostic format does not independently record click attribution.",
+      "result_timing_note": "Legacy business status remains result:complete during all result presentation. Generation is measured from the first result view render to the final completion view render, not from total phase duration."
+    },
+    "lpro_manual": {
+      "source_file": "lpro-manual.json",
+      "source_sha256": "265cfaaa3be5f95446ee4f02dff539f1dbb1409fe1c1ce031e0e02e650310ff3",
+      "capture_started_at": "2026-12-03T06:22:55.101Z",
+      "capture_ended_at": "2026-12-03T06:27:58.685Z",
+      "capture_duration_ms": 303584.1,
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "devicePixelRatio": 1
+      },
+      "mode": "manual",
+      "level": "L-Pro",
+      "capture_variant": "before_final_header_and_control_width_css_polish",
+      "raw_counts": {
+        "renderCalls": 198,
+        "renderKinds": {
+          "view": 10,
+          "stream": 166,
+          "partial": 22
+        },
+        "mutationBatches": 79,
+        "viewReplacements": 0,
+        "addedElements": 2847,
+        "removedElements": 2759,
+        "formulaAdded": 70,
+        "formulaRemoved": 70,
+        "formulaReplacements": 0,
+        "svgAdded": 19,
+        "svgRemoved": 16,
+        "svgReplacements": 6,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 1,
+        "longTaskMs": 52,
+        "longTaskMaxMs": 52,
+        "layoutShiftCount": 230,
+        "layoutShiftScore": 0.18005993087893737,
+        "layoutShiftNoRecentInput": 0.02078728759185787,
+        "frameCount": 18185,
+        "frameTotalMs": 303566.468,
+        "frameMaxMs": 66.69999999995343,
+        "framesOver50Ms": 2,
+        "estimatedMissedFrames": 33,
+        "visibilityBreaks": 0,
+        "positionSamples": 590,
+        "positionChanges": 5,
+        "positionMaxDeltaPx": 199.26999999999998,
+        "mutationObserverMs": 5.6000000005587935,
+        "positionMeasureMs": 149.39999998966232
+      },
+      "frame_statistics": {
+        "assumedRefreshHz": 60,
+        "meanIntervalMs": 16.69,
+        "p95IntervalMs": 16.7,
+        "retainedIntervalCount": 18185,
+        "truncatedIntervalCount": 0,
+        "maxIntervalMs": 66.7,
+        "estimatedMissedFrames": 33
+      },
+      "truncated": {
+        "longTasks": 0,
+        "layoutShifts": 0,
+        "frameIntervals": 0,
+        "mutations": 0,
+        "positions": 0,
+        "renders": 0
+      },
+      "long_tasks": [
+        {
+          "atMs": 22337.9,
+          "durationMs": 52,
+          "phase": "request:analyzing"
+        }
+      ],
+      "input_rect_unchanged": true,
+      "input_rects": [
+        {
+          "x": 243,
+          "y": 872,
+          "width": 857,
+          "height": 44
+        }
+      ],
+      "position_changes": [
+        {
+          "at_ms": 66378.8,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "composer",
+          "delta_css_px": {
+            "y": 38.0,
+            "height": -38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          },
+          "after": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          }
+        },
+        {
+          "at_ms": 66378.8,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 66378.8,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 115234.7,
+          "from_phase": "model:ready",
+          "to_phase": "solve:running",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "width": -199.27
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 354.23,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 115234.7,
+          "from_phase": "model:ready",
+          "to_phase": "solve:running",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "x": -199.27,
+            "width": 199.27
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 596.23,
+            "y": 144,
+            "width": 752.77,
+            "height": 670.41
+          }
+        }
+      ],
+      "layout_shift_categories": {
+        "events_with_app_source": {
+          "events": 114,
+          "score_sum": 0.09447184073370125,
+          "without_recent_input_sum": 0.01965928841702051
+        },
+        "diagnostics_only": {
+          "events": 116,
+          "score_sum": 0.08558809014523636,
+          "without_recent_input_sum": 0.0011279991748373774
+        },
+        "other_or_unknown": {
+          "events": 0,
+          "score_sum": 0,
+          "without_recent_input_sum": 0
+        }
+      },
+      "phase_counts": {
+        "request:idle": {
+          "duration_ms": 336.9,
+          "counts": {
+            "renderCalls": 0,
+            "renderKinds": {},
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 2,
+            "layoutShiftScore": 9.750118672349451e-05,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 19,
+            "frameTotalMs": 316.5679999999993,
+            "frameMaxMs": 16.70000000001164,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 1,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0.10000000009313226
+          }
+        },
+        "request:analyzing": {
+          "duration_ms": 22049,
+          "counts": {
+            "renderCalls": 85,
+            "renderKinds": {
+              "view": 2,
+              "stream": 83
+            },
+            "mutationBatches": 24,
+            "viewReplacements": 0,
+            "addedElements": 81,
+            "removedElements": 44,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 1,
+            "svgRemoved": 2,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 1,
+            "longTaskMs": 52,
+            "longTaskMaxMs": 52,
+            "layoutShiftCount": 67,
+            "layoutShiftScore": 0.004195167632324983,
+            "layoutShiftNoRecentInput": 0.004149143537428289,
+            "frameCount": 1317,
+            "frameTotalMs": 21995.20000000001,
+            "frameMaxMs": 50,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 3,
+            "visibilityBreaks": 0,
+            "positionSamples": 43,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 1.0000000009313226,
+            "positionMeasureMs": 12.099999999627471
+          }
+        },
+        "request:parsed": {
+          "duration_ms": 43670.7,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 1,
+            "viewReplacements": 0,
+            "addedElements": 187,
+            "removedElements": 96,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 4,
+            "svgRemoved": 1,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 23,
+            "layoutShiftScore": 0.00040257525393258103,
+            "layoutShiftNoRecentInput": 0.00040257525393258103,
+            "frameCount": 2620,
+            "frameTotalMs": 43707,
+            "frameMaxMs": 50,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 3,
+            "visibilityBreaks": 0,
+            "positionSamples": 85,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.3000000002793968,
+            "positionMeasureMs": 22.09999999869615
+          }
+        },
+        "model:parsed": {
+          "duration_ms": 8.2,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 0,
+            "layoutShiftScore": 0,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 0,
+            "frameTotalMs": 0,
+            "frameMaxMs": 0,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 0,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0
+          }
+        },
+        "model:building": {
+          "duration_ms": 22012.7,
+          "counts": {
+            "renderCalls": 83,
+            "renderKinds": {
+              "stream": 83
+            },
+            "mutationBatches": 42,
+            "viewReplacements": 0,
+            "addedElements": 2323,
+            "removedElements": 286,
+            "formulaAdded": 70,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 8,
+            "svgReplacements": 2,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 51,
+            "layoutShiftScore": 0.005087044587339736,
+            "layoutShiftNoRecentInput": 0.0007250484529542519,
+            "frameCount": 1315,
+            "frameTotalMs": 22028.400000000023,
+            "frameMaxMs": 50,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 7,
+            "visibilityBreaks": 0,
+            "positionSamples": 43,
+            "positionChanges": 3,
+            "positionMaxDeltaPx": 38,
+            "mutationObserverMs": 2.3999999994412065,
+            "positionMeasureMs": 15.000000000465661
+          }
+        },
+        "model:ready": {
+          "duration_ms": 27072.3,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 1,
+            "viewReplacements": 0,
+            "addedElements": 48,
+            "removedElements": 47,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 8,
+            "layoutShiftScore": 0.0022042450370797434,
+            "layoutShiftNoRecentInput": 0.0022042450370797434,
+            "frameCount": 1618,
+            "frameTotalMs": 27060.699999999953,
+            "frameMaxMs": 66.59999999997672,
+            "framesOver50Ms": 1,
+            "estimatedMissedFrames": 6,
+            "visibilityBreaks": 0,
+            "positionSamples": 52,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.09999999962747097,
+            "positionMeasureMs": 12.499999999534339
+          }
+        },
+        "solve:ready": {
+          "duration_ms": 4.9,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 0,
+            "layoutShiftScore": 0,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 0,
+            "frameTotalMs": 0,
+            "frameMaxMs": 0,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 0,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0
+          }
+        },
+        "solve:running": {
+          "duration_ms": 22013.1,
+          "counts": {
+            "renderCalls": 8,
+            "renderKinds": {
+              "view": 1,
+              "partial": 7
+            },
+            "mutationBatches": 7,
+            "viewReplacements": 0,
+            "addedElements": 84,
+            "removedElements": 2276,
+            "formulaAdded": 0,
+            "formulaRemoved": 70,
+            "formulaReplacements": 0,
+            "svgAdded": 6,
+            "svgRemoved": 4,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 14,
+            "layoutShiftScore": 0.05960280432470348,
+            "layoutShiftNoRecentInput": 0.0001258229629195018,
+            "frameCount": 1317,
+            "frameTotalMs": 22028.600000000035,
+            "frameMaxMs": 49.90000000002328,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 5,
+            "visibilityBreaks": 0,
+            "positionSamples": 43,
+            "positionChanges": 2,
+            "positionMaxDeltaPx": 199.26999999999998,
+            "mutationObserverMs": 1.400000000372529,
+            "positionMeasureMs": 13.69999999832362
+          }
+        },
+        "solve:complete": {
+          "duration_ms": 3939.3,
+          "counts": {
+            "renderCalls": 2,
+            "renderKinds": {
+              "partial": 1,
+              "view": 1
+            },
+            "mutationBatches": 2,
+            "viewReplacements": 0,
+            "addedElements": 8,
+            "removedElements": 2,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 3,
+            "layoutShiftScore": 0.012547624097855852,
+            "layoutShiftNoRecentInput": 0.012547624097855852,
+            "frameCount": 236,
+            "frameTotalMs": 3932.399999999965,
+            "frameMaxMs": 16.800000000046566,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 8,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.10000000009313226,
+            "positionMeasureMs": 1.2999999998137355
+          }
+        },
+        "result:complete": {
+          "duration_ms": 162477,
+          "counts": {
+            "renderCalls": 16,
+            "renderKinds": {
+              "view": 2,
+              "partial": 14
+            },
+            "mutationBatches": 2,
+            "viewReplacements": 0,
+            "addedElements": 116,
+            "removedElements": 8,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 1,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 62,
+            "layoutShiftScore": 0.09592296875897777,
+            "layoutShiftNoRecentInput": 0.0006328282496876717,
+            "frameCount": 9743,
+            "frameTotalMs": 162497.59999999998,
+            "frameMaxMs": 66.69999999995343,
+            "framesOver50Ms": 1,
+            "estimatedMissedFrames": 9,
+            "visibilityBreaks": 0,
+            "positionSamples": 315,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.2999999998137355,
+            "positionMeasureMs": 72.59999999310821
+          }
+        }
+      },
+      "last_app_render_at_ms": 163139,
+      "after_last_app_render_ms": 140445.1,
+      "last_childlist_mutation_at_ms": 163131.9,
+      "stage_generation": [
+        {
+          "stage": "request",
+          "start_at_ms": 336.9,
+          "end_at_ms": 22385.9,
+          "wall_generation_ms": 22049,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22049
+        },
+        {
+          "stage": "model",
+          "start_at_ms": 66064.8,
+          "end_at_ms": 88077.5,
+          "wall_generation_ms": 22012.7,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22012.7
+        },
+        {
+          "stage": "solve",
+          "start_at_ms": 115154.7,
+          "end_at_ms": 137167.8,
+          "wall_generation_ms": 22013.1,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22013.1
+        },
+        {
+          "stage": "result",
+          "start_at_ms": 141107.1,
+          "end_at_ms": 163139,
+          "wall_generation_ms": 22031.9,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22031.9
+        }
+      ],
+      "pause_intervals": [],
+      "manual_waits": [
+        {
+          "stage": "request",
+          "completion_at_ms": 22385.9,
+          "next_page_at_ms": 66056.6,
+          "observed_wait_ms": 43670.7
+        },
+        {
+          "stage": "model",
+          "completion_at_ms": 88077.5,
+          "next_page_at_ms": 115149.8,
+          "observed_wait_ms": 27072.3
+        },
+        {
+          "stage": "solve",
+          "completion_at_ms": 137167.8,
+          "next_page_at_ms": 141107.1,
+          "observed_wait_ms": 3939.3
+        }
+      ],
+      "final_result_idle_ms": 140445.1,
+      "manual_advance_evidence_note": "The tester operated the manual buttons. These raw timelines show stable completed-stage waits; the diagnostic format does not independently record click attribution.",
+      "result_timing_note": "Legacy business status remains result:complete during all result presentation. Generation is measured from the first result view render to the final completion view render, not from total phase duration."
+    },
+    "lbas_auto": {
+      "source_file": "lbas-auto.json",
+      "source_sha256": "3e93fa06a39e4589c08d2cdeee4ae03200236922b761109a220f4d8bc9b5003f",
+      "capture_started_at": "2026-12-03T06:30:09.404Z",
+      "capture_ended_at": "2026-12-03T06:32:10.479Z",
+      "capture_duration_ms": 121075.2,
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "devicePixelRatio": 1
+      },
+      "mode": "one-click",
+      "level": "L-Bas",
+      "capture_variant": "after_final_header_and_control_width_css_polish",
+      "raw_counts": {
+        "renderCalls": 174,
+        "renderKinds": {
+          "view": 16,
+          "stream": 134,
+          "partial": 24
+        },
+        "mutationBatches": 65,
+        "viewReplacements": 0,
+        "addedElements": 2199,
+        "removedElements": 2108,
+        "formulaAdded": 56,
+        "formulaRemoved": 56,
+        "formulaReplacements": 0,
+        "svgAdded": 19,
+        "svgRemoved": 16,
+        "svgReplacements": 6,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 161,
+        "layoutShiftScore": 0.07926450111006275,
+        "layoutShiftNoRecentInput": 0.07917067446827052,
+        "frameCount": 7254,
+        "frameTotalMs": 121056.59999999999,
+        "frameMaxMs": 50,
+        "framesOver50Ms": 0,
+        "estimatedMissedFrames": 11,
+        "visibilityBreaks": 0,
+        "positionSamples": 236,
+        "positionChanges": 5,
+        "positionMaxDeltaPx": 199.26999999999998,
+        "mutationObserverMs": 4.599999999627471,
+        "positionMeasureMs": 58.50000000372529
+      },
+      "frame_statistics": {
+        "assumedRefreshHz": 60,
+        "meanIntervalMs": 16.69,
+        "p95IntervalMs": 16.7,
+        "retainedIntervalCount": 7254,
+        "truncatedIntervalCount": 0,
+        "maxIntervalMs": 50,
+        "estimatedMissedFrames": 11
+      },
+      "truncated": {
+        "longTasks": 0,
+        "layoutShifts": 0,
+        "frameIntervals": 0,
+        "mutations": 0,
+        "positions": 0,
+        "renders": 0
+      },
+      "long_tasks": [],
+      "input_rect_unchanged": true,
+      "input_rects": [
+        {
+          "x": 243,
+          "y": 872,
+          "width": 857,
+          "height": 44
+        }
+      ],
+      "position_changes": [
+        {
+          "at_ms": 28355.3,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "composer",
+          "delta_css_px": {
+            "y": 38.0,
+            "height": -38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          },
+          "after": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          }
+        },
+        {
+          "at_ms": 28355.3,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 28355.3,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 56615.8,
+          "from_phase": "model:ready",
+          "to_phase": "solve:running",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "width": -199.27
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 354.23,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 56615.8,
+          "from_phase": "model:ready",
+          "to_phase": "solve:running",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "x": -199.27,
+            "width": 199.27
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 596.23,
+            "y": 144,
+            "width": 752.77,
+            "height": 670.41
+          }
+        }
+      ],
+      "layout_shift_categories": {
+        "events_with_app_source": {
+          "events": 122,
+          "score_sum": 0.07886383584995821,
+          "without_recent_input_sum": 0.07881781175506151
+        },
+        "diagnostics_only": {
+          "events": 39,
+          "score_sum": 0.0004006652601046518,
+          "without_recent_input_sum": 0.0003528627132091068
+        },
+        "other_or_unknown": {
+          "events": 0,
+          "score_sum": 0,
+          "without_recent_input_sum": 0
+        }
+      },
+      "phase_counts": {
+        "request:idle": {
+          "duration_ms": 344.3,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 2,
+            "layoutShiftScore": 4.7802546895545005e-05,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 19,
+            "frameTotalMs": 316.5,
+            "frameMaxMs": 16.700000000000728,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 1,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0.19999999972060323
+          }
+        },
+        "request:analyzing": {
+          "duration_ms": 22020.1,
+          "counts": {
+            "renderCalls": 69,
+            "renderKinds": {
+              "view": 2,
+              "stream": 67
+            },
+            "mutationBatches": 16,
+            "viewReplacements": 0,
+            "addedElements": 58,
+            "removedElements": 35,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 1,
+            "svgRemoved": 2,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 67,
+            "layoutShiftScore": 0.0044099963040317046,
+            "layoutShiftNoRecentInput": 0.00436397220913501,
+            "frameCount": 1321,
+            "frameTotalMs": 22011.899999999998,
+            "frameMaxMs": 16.80000000000291,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 43,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.6000000000931323,
+            "positionMeasureMs": 12.900000001303852
+          }
+        },
+        "request:parsed": {
+          "duration_ms": 5998,
+          "counts": {
+            "renderCalls": 3,
+            "renderKinds": {
+              "view": 3
+            },
+            "mutationBatches": 3,
+            "viewReplacements": 0,
+            "addedElements": 127,
+            "removedElements": 85,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 4,
+            "svgRemoved": 1,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 1,
+            "layoutShiftScore": 1.4331706471579622e-05,
+            "layoutShiftNoRecentInput": 1.4331706471579622e-05,
+            "frameCount": 359,
+            "frameTotalMs": 5998.600000000006,
+            "frameMaxMs": 33.299999999995634,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 1,
+            "visibilityBreaks": 0,
+            "positionSamples": 11,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.2999999998137355,
+            "positionMeasureMs": 1.8999999999068677
+          }
+        },
+        "model:parsed": {
+          "duration_ms": 5.4,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 0,
+            "layoutShiftScore": 0,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 0,
+            "frameTotalMs": 0,
+            "frameMaxMs": 0,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 0,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0
+          }
+        },
+        "model:building": {
+          "duration_ms": 22013.8,
+          "counts": {
+            "renderCalls": 67,
+            "renderKinds": {
+              "stream": 67
+            },
+            "mutationBatches": 27,
+            "viewReplacements": 0,
+            "addedElements": 1778,
+            "removedElements": 203,
+            "formulaAdded": 56,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 8,
+            "svgReplacements": 2,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 60,
+            "layoutShiftScore": 0.005004846794960708,
+            "layoutShiftNoRecentInput": 0.005004846794960708,
+            "frameCount": 1318,
+            "frameTotalMs": 22011.899999999994,
+            "frameMaxMs": 33.30000000000291,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 3,
+            "visibilityBreaks": 0,
+            "positionSamples": 43,
+            "positionChanges": 3,
+            "positionMaxDeltaPx": 38,
+            "mutationObserverMs": 2.299999999348074,
+            "positionMeasureMs": 13
+          }
+        },
+        "model:ready": {
+          "duration_ms": 6003.2,
+          "counts": {
+            "renderCalls": 3,
+            "renderKinds": {
+              "view": 3
+            },
+            "mutationBatches": 4,
+            "viewReplacements": 0,
+            "addedElements": 35,
+            "removedElements": 34,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 4,
+            "layoutShiftScore": 2.8365374867684898e-05,
+            "layoutShiftNoRecentInput": 2.8365374867684898e-05,
+            "frameCount": 357,
+            "frameTotalMs": 6015.199999999997,
+            "frameMaxMs": 50,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 4,
+            "visibilityBreaks": 0,
+            "positionSamples": 12,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.3000000002793968,
+            "positionMeasureMs": 1.800000000745058
+          }
+        },
+        "solve:ready": {
+          "duration_ms": 2.5,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 0,
+            "layoutShiftScore": 0,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 0,
+            "frameTotalMs": 0,
+            "frameMaxMs": 0,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 0,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0
+          }
+        },
+        "solve:running": {
+          "duration_ms": 22011.5,
+          "counts": {
+            "renderCalls": 8,
+            "renderKinds": {
+              "view": 1,
+              "partial": 7
+            },
+            "mutationBatches": 7,
+            "viewReplacements": 0,
+            "addedElements": 80,
+            "removedElements": 1735,
+            "formulaAdded": 0,
+            "formulaRemoved": 56,
+            "formulaReplacements": 0,
+            "svgAdded": 6,
+            "svgRemoved": 4,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 15,
+            "layoutShiftScore": 0.058657196580573195,
+            "layoutShiftNoRecentInput": 0.058657196580573195,
+            "frameCount": 1319,
+            "frameTotalMs": 22011.90000000001,
+            "frameMaxMs": 33.29999999998836,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 2,
+            "visibilityBreaks": 0,
+            "positionSamples": 43,
+            "positionChanges": 2,
+            "positionMaxDeltaPx": 199.26999999999998,
+            "mutationObserverMs": 0.8999999999068677,
+            "positionMeasureMs": 12.100000000558794
+          }
+        },
+        "solve:complete": {
+          "duration_ms": 6009.3,
+          "counts": {
+            "renderCalls": 4,
+            "renderKinds": {
+              "partial": 3,
+              "view": 1
+            },
+            "mutationBatches": 4,
+            "viewReplacements": 0,
+            "addedElements": 11,
+            "removedElements": 5,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 1,
+            "layoutShiftScore": 0.00027643786300002434,
+            "layoutShiftNoRecentInput": 0.00027643786300002434,
+            "frameCount": 361,
+            "frameTotalMs": 6015.300000000003,
+            "frameMaxMs": 16.80000000000291,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 11,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 1.5000000004656613
+          }
+        },
+        "result:complete": {
+          "duration_ms": 36667.1,
+          "counts": {
+            "renderCalls": 17,
+            "renderKinds": {
+              "view": 3,
+              "partial": 14
+            },
+            "mutationBatches": 4,
+            "viewReplacements": 0,
+            "addedElements": 110,
+            "removedElements": 11,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 1,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 11,
+            "layoutShiftScore": 0.010825523939262444,
+            "layoutShiftNoRecentInput": 0.010825523939262444,
+            "frameCount": 2200,
+            "frameTotalMs": 36675.29999999999,
+            "frameMaxMs": 33.30000000001746,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 1,
+            "visibilityBreaks": 0,
+            "positionSamples": 72,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.20000000018626451,
+            "positionMeasureMs": 15.100000001024455
+          }
+        }
+      },
+      "stage_generation": [
+        {
+          "stage": "request",
+          "start_at_ms": 344.3,
+          "end_at_ms": 22364.4,
+          "wall_generation_ms": 22020.1,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22020.1
+        },
+        {
+          "stage": "model",
+          "start_at_ms": 28367.8,
+          "end_at_ms": 50381.6,
+          "wall_generation_ms": 22013.8,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22013.8
+        },
+        {
+          "stage": "solve",
+          "start_at_ms": 56387.3,
+          "end_at_ms": 78398.8,
+          "wall_generation_ms": 22011.5,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22011.5
+        },
+        {
+          "stage": "result",
+          "start_at_ms": 84408.1,
+          "end_at_ms": 106433.8,
+          "wall_generation_ms": 22025.7,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22025.7
+        }
+      ],
+      "reading_holds": [
+        {
+          "stage": "request",
+          "start_at_ms": 22364.4,
+          "end_at_ms": 28362.4,
+          "reading_ms": 5998.0,
+          "stable_no_render_interval_ms": 5980.8,
+          "stable_interval_start_at_ms": 22372.8,
+          "stable_interval_end_at_ms": 28353.6
+        },
+        {
+          "stage": "model",
+          "start_at_ms": 50381.6,
+          "end_at_ms": 56384.8,
+          "reading_ms": 6003.2,
+          "stable_no_render_interval_ms": 5981.7,
+          "stable_interval_start_at_ms": 50390.6,
+          "stable_interval_end_at_ms": 56372.3
+        },
+        {
+          "stage": "solve",
+          "start_at_ms": 78398.8,
+          "end_at_ms": 84408.1,
+          "reading_ms": 6009.3,
+          "stable_no_render_interval_ms": 5988.6,
+          "stable_interval_start_at_ms": 78410.6,
+          "stable_interval_end_at_ms": 84399.2
+        },
+        {
+          "stage": "result",
+          "start_at_ms": 106433.8,
+          "end_at_ms": 112442.2,
+          "reading_ms": 6008.4,
+          "stable_no_render_interval_ms": 6008.4,
+          "stable_interval_start_at_ms": 106433.8,
+          "stable_interval_end_at_ms": 112442.2
+        }
+      ],
+      "pause_intervals": [],
+      "automatic_flow_start_at_ms": 344.3,
+      "automatic_flow_complete_at_ms": 112442.2,
+      "automatic_flow_total_ms": 112097.9,
+      "final_result_idle_ms": 8633.0,
+      "last_app_render_at_ms": 112442.2,
+      "after_last_app_render_ms": 8633.0,
+      "last_childlist_mutation_at_ms": 112434.9,
+      "relevant_body_or_control_shift_events": [
+        {
+          "at_ms": 84426.3,
+          "phase": "result:complete",
+          "id": "dispatch-result-content",
+          "class_name": "dw-panel-body dr-result-body is-overview",
+          "delta_css_px": {
+            "y": 40.59,
+            "height": -40.6
+          }
+        }
+      ],
+      "css_polish_observations": {
+        "model_completion_math_body_shift_observed": false,
+        "solve_completion_result_body_shift_observed": false,
+        "presentation_control_button_shift_observed": false,
+        "remaining_result_tab_bar_shift_px": 40.59,
+        "note": "The only result-content top shift is the intended page-entry result tabs (solve to result). No previous11.5px math or7.45px solve completion header jump appears. This auto run did not exercise pause/resume; it did exercise changing output/reading status text."
+      },
+      "result_timing_note": "Three result view renders mark entry, generation completion, then one-click reading completion. Partial updates between entry and completion reveal existing result groups."
+    },
+    "lpro_auto": {
+      "source_file": "lpro-auto.json",
+      "source_sha256": "1a3e2e8a167d347f8dc5d7f862929bea5768caae2f454c21b335c421a050f895",
+      "capture_started_at": "2026-12-03T06:32:16.276Z",
+      "capture_ended_at": "2026-12-03T06:34:08.889Z",
+      "capture_duration_ms": 112613,
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "devicePixelRatio": 1
+      },
+      "mode": "one-click",
+      "level": "L-Pro",
+      "capture_variant": "after_final_header_and_control_width_css_polish",
+      "raw_counts": {
+        "renderCalls": 206,
+        "renderKinds": {
+          "view": 16,
+          "stream": 166,
+          "partial": 24
+        },
+        "mutationBatches": 88,
+        "viewReplacements": 0,
+        "addedElements": 2859,
+        "removedElements": 2771,
+        "formulaAdded": 70,
+        "formulaRemoved": 70,
+        "formulaReplacements": 0,
+        "svgAdded": 19,
+        "svgRemoved": 16,
+        "svgReplacements": 6,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 150,
+        "layoutShiftScore": 0.07905810929351122,
+        "layoutShiftNoRecentInput": 0.07891458401189104,
+        "frameCount": 6743,
+        "frameTotalMs": 112591.86800000002,
+        "frameMaxMs": 66.70000000001164,
+        "framesOver50Ms": 1,
+        "estimatedMissedFrames": 14,
+        "visibilityBreaks": 0,
+        "positionSamples": 219,
+        "positionChanges": 5,
+        "positionMaxDeltaPx": 199.26999999999998,
+        "mutationObserverMs": 5.300000000279397,
+        "positionMeasureMs": 79.50000000279397
+      },
+      "frame_statistics": {
+        "assumedRefreshHz": 60,
+        "meanIntervalMs": 16.7,
+        "p95IntervalMs": 16.7,
+        "retainedIntervalCount": 6743,
+        "truncatedIntervalCount": 0,
+        "maxIntervalMs": 66.7,
+        "estimatedMissedFrames": 14
+      },
+      "truncated": {
+        "longTasks": 0,
+        "layoutShifts": 0,
+        "frameIntervals": 0,
+        "mutations": 0,
+        "positions": 0,
+        "renders": 0
+      },
+      "long_tasks": [],
+      "input_rect_unchanged": true,
+      "input_rects": [
+        {
+          "x": 243,
+          "y": 872,
+          "width": 857,
+          "height": 44
+        }
+      ],
+      "position_changes": [
+        {
+          "at_ms": 28838.6,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "composer",
+          "delta_css_px": {
+            "y": 38.0,
+            "height": -38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          },
+          "after": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          }
+        },
+        {
+          "at_ms": 28838.6,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 28838.6,
+          "from_phase": "request:parsed",
+          "to_phase": "model:building",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 56699.1,
+          "from_phase": "model:ready",
+          "to_phase": "solve:running",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "width": -199.27
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 354.23,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 56699.1,
+          "from_phase": "model:ready",
+          "to_phase": "solve:running",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "x": -199.27,
+            "width": 199.27
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 596.23,
+            "y": 144,
+            "width": 752.77,
+            "height": 670.41
+          }
+        }
+      ],
+      "layout_shift_categories": {
+        "events_with_app_source": {
+          "events": 114,
+          "score_sum": 0.07865180567922193,
+          "without_recent_input_sum": 0.07860578158432524
+        },
+        "diagnostics_only": {
+          "events": 36,
+          "score_sum": 0.0004063036142893675,
+          "without_recent_input_sum": 0.0003088024275658729
+        },
+        "other_or_unknown": {
+          "events": 0,
+          "score_sum": 0,
+          "without_recent_input_sum": 0
+        }
+      },
+      "phase_counts": {
+        "request:idle": {
+          "duration_ms": 325.4,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 2,
+            "layoutShiftScore": 9.750118672349451e-05,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 18,
+            "frameTotalMs": 299.86800000001676,
+            "frameMaxMs": 16.70000000001164,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 1,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0.20000000018626451
+          }
+        },
+        "request:analyzing": {
+          "duration_ms": 22022.6,
+          "counts": {
+            "renderCalls": 85,
+            "renderKinds": {
+              "view": 2,
+              "stream": 83
+            },
+            "mutationBatches": 24,
+            "viewReplacements": 0,
+            "addedElements": 81,
+            "removedElements": 44,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 1,
+            "svgRemoved": 2,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 71,
+            "layoutShiftScore": 0.004227254664208757,
+            "layoutShiftNoRecentInput": 0.004181230569312063,
+            "frameCount": 1320,
+            "frameTotalMs": 22011.899999999994,
+            "frameMaxMs": 33.39999999999418,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 1,
+            "visibilityBreaks": 0,
+            "positionSamples": 43,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.6999999997206032,
+            "positionMeasureMs": 20
+          }
+        },
+        "request:parsed": {
+          "duration_ms": 6004.3,
+          "counts": {
+            "renderCalls": 3,
+            "renderKinds": {
+              "view": 3
+            },
+            "mutationBatches": 3,
+            "viewReplacements": 0,
+            "addedElements": 190,
+            "removedElements": 99,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 4,
+            "svgRemoved": 1,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 1,
+            "layoutShiftScore": 1.4331706471579622e-05,
+            "layoutShiftNoRecentInput": 1.4331706471579622e-05,
+            "frameCount": 359,
+            "frameTotalMs": 5998.6999999999825,
+            "frameMaxMs": 33.30000000001746,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 1,
+            "visibilityBreaks": 0,
+            "positionSamples": 12,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.6000000005587935,
+            "positionMeasureMs": 3.100000001490116
+          }
+        },
+        "model:parsed": {
+          "duration_ms": 5.8,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 0,
+            "layoutShiftScore": 0,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 0,
+            "frameTotalMs": 0,
+            "frameMaxMs": 0,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 0,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0
+          }
+        },
+        "model:building": {
+          "duration_ms": 22015.6,
+          "counts": {
+            "renderCalls": 83,
+            "renderKinds": {
+              "stream": 83
+            },
+            "mutationBatches": 42,
+            "viewReplacements": 0,
+            "addedElements": 2323,
+            "removedElements": 286,
+            "formulaAdded": 70,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 8,
+            "svgReplacements": 2,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 53,
+            "layoutShiftScore": 0.005007408010250399,
+            "layoutShiftNoRecentInput": 0.005007408010250399,
+            "frameCount": 1320,
+            "frameTotalMs": 22028.5,
+            "frameMaxMs": 33.39999999999418,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 2,
+            "visibilityBreaks": 0,
+            "positionSamples": 42,
+            "positionChanges": 3,
+            "positionMaxDeltaPx": 38,
+            "mutationObserverMs": 2.299999999348074,
+            "positionMeasureMs": 23.00000000046566
+          }
+        },
+        "model:ready": {
+          "duration_ms": 6012.1,
+          "counts": {
+            "renderCalls": 3,
+            "renderKinds": {
+              "view": 3
+            },
+            "mutationBatches": 4,
+            "viewReplacements": 0,
+            "addedElements": 51,
+            "removedElements": 50,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 3,
+            "layoutShiftScore": 1.989652159425689e-05,
+            "layoutShiftNoRecentInput": 1.989652159425689e-05,
+            "frameCount": 354,
+            "frameTotalMs": 5998.600000000006,
+            "frameMaxMs": 66.70000000001164,
+            "framesOver50Ms": 1,
+            "estimatedMissedFrames": 6,
+            "visibilityBreaks": 0,
+            "positionSamples": 12,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.20000000018626451,
+            "positionMeasureMs": 2.8000000002793968
+          }
+        },
+        "solve:ready": {
+          "duration_ms": 3.9,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 0,
+            "layoutShiftScore": 0,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 0,
+            "frameTotalMs": 0,
+            "frameMaxMs": 0,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 0,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0
+          }
+        },
+        "solve:running": {
+          "duration_ms": 22011.1,
+          "counts": {
+            "renderCalls": 8,
+            "renderKinds": {
+              "view": 1,
+              "partial": 7
+            },
+            "mutationBatches": 7,
+            "viewReplacements": 0,
+            "addedElements": 84,
+            "removedElements": 2276,
+            "formulaAdded": 0,
+            "formulaRemoved": 70,
+            "formulaReplacements": 0,
+            "svgAdded": 6,
+            "svgRemoved": 4,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 15,
+            "layoutShiftScore": 0.058657196580573195,
+            "layoutShiftNoRecentInput": 0.058657196580573195,
+            "frameCount": 1322,
+            "frameTotalMs": 22045.20000000001,
+            "frameMaxMs": 33.39999999999418,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 1,
+            "visibilityBreaks": 0,
+            "positionSamples": 43,
+            "positionChanges": 2,
+            "positionMaxDeltaPx": 199.26999999999998,
+            "mutationObserverMs": 1.1000000000931323,
+            "positionMeasureMs": 13.300000000745058
+          }
+        },
+        "solve:complete": {
+          "duration_ms": 6018,
+          "counts": {
+            "renderCalls": 4,
+            "renderKinds": {
+              "partial": 3,
+              "view": 1
+            },
+            "mutationBatches": 4,
+            "viewReplacements": 0,
+            "addedElements": 11,
+            "removedElements": 5,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 2,
+            "layoutShiftScore": 0.00028490671627345236,
+            "layoutShiftNoRecentInput": 0.00028490671627345236,
+            "frameCount": 359,
+            "frameTotalMs": 5998.600000000006,
+            "frameMaxMs": 33.29999999998836,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 1,
+            "visibilityBreaks": 0,
+            "positionSamples": 11,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.10000000009313226,
+            "positionMeasureMs": 3.0999999986961484
+          }
+        },
+        "result:complete": {
+          "duration_ms": 28194.2,
+          "counts": {
+            "renderCalls": 17,
+            "renderKinds": {
+              "view": 3,
+              "partial": 14
+            },
+            "mutationBatches": 4,
+            "viewReplacements": 0,
+            "addedElements": 119,
+            "removedElements": 11,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 1,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 3,
+            "layoutShiftScore": 0.010749613907416189,
+            "layoutShiftNoRecentInput": 0.010749613907416189,
+            "frameCount": 1691,
+            "frameTotalMs": 28210.5,
+            "frameMaxMs": 50,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 2,
+            "visibilityBreaks": 0,
+            "positionSamples": 55,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.3000000002793968,
+            "positionMeasureMs": 14.000000000931323
+          }
+        }
+      },
+      "stage_generation": [
+        {
+          "stage": "request",
+          "start_at_ms": 325.4,
+          "end_at_ms": 22348.0,
+          "wall_generation_ms": 22022.6,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22022.6
+        },
+        {
+          "stage": "model",
+          "start_at_ms": 28358.1,
+          "end_at_ms": 50373.7,
+          "wall_generation_ms": 22015.6,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22015.6
+        },
+        {
+          "stage": "solve",
+          "start_at_ms": 56389.7,
+          "end_at_ms": 78400.8,
+          "wall_generation_ms": 22011.1,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22011.1
+        },
+        {
+          "stage": "result",
+          "start_at_ms": 84418.8,
+          "end_at_ms": 106447.2,
+          "wall_generation_ms": 22028.4,
+          "pause_excluded_ms": 0,
+          "active_generation_ms": 22028.4
+        }
+      ],
+      "reading_holds": [
+        {
+          "stage": "request",
+          "start_at_ms": 22348,
+          "end_at_ms": 28352.3,
+          "reading_ms": 6004.3,
+          "stable_no_render_interval_ms": 5984.1,
+          "stable_interval_start_at_ms": 22357.2,
+          "stable_interval_end_at_ms": 28341.3
+        },
+        {
+          "stage": "model",
+          "start_at_ms": 50373.7,
+          "end_at_ms": 56385.8,
+          "reading_ms": 6012.1,
+          "stable_no_render_interval_ms": 5982.4,
+          "stable_interval_start_at_ms": 50386.3,
+          "stable_interval_end_at_ms": 56368.7
+        },
+        {
+          "stage": "solve",
+          "start_at_ms": 78400.8,
+          "end_at_ms": 84418.8,
+          "reading_ms": 6018.0,
+          "stable_no_render_interval_ms": 5987.1,
+          "stable_interval_start_at_ms": 78415.9,
+          "stable_interval_end_at_ms": 84403
+        },
+        {
+          "stage": "result",
+          "start_at_ms": 106447.2,
+          "end_at_ms": 112452.1,
+          "reading_ms": 6004.9,
+          "stable_no_render_interval_ms": 6004.9,
+          "stable_interval_start_at_ms": 106447.2,
+          "stable_interval_end_at_ms": 112452.1
+        }
+      ],
+      "pause_intervals": [],
+      "automatic_flow_start_at_ms": 325.4,
+      "automatic_flow_complete_at_ms": 112452.1,
+      "automatic_flow_total_ms": 112126.7,
+      "final_result_idle_ms": 160.9,
+      "last_app_render_at_ms": 112452.1,
+      "after_last_app_render_ms": 160.9,
+      "last_childlist_mutation_at_ms": 112444.3,
+      "relevant_body_or_control_shift_events": [
+        {
+          "at_ms": 84441.6,
+          "phase": "result:complete",
+          "id": "dispatch-result-content",
+          "class_name": "dw-panel-body dr-result-body is-overview",
+          "delta_css_px": {
+            "y": 40.59,
+            "height": -40.6
+          }
+        }
+      ],
+      "css_polish_observations": {
+        "model_completion_math_body_shift_observed": false,
+        "solve_completion_result_body_shift_observed": false,
+        "presentation_control_button_shift_observed": false,
+        "remaining_result_tab_bar_shift_px": 40.59,
+        "note": "The only result-content top shift is the intended page-entry result tabs (solve to result). No previous11.5px math or7.45px solve completion header jump appears. This auto run did not exercise pause/resume; it did exercise changing output/reading status text."
+      },
+      "result_timing_note": "Three result view renders mark entry, generation completion, then one-click reading completion. Partial updates between entry and completion reveal existing result groups."
+    },
+    "controls_recovery": {
+      "source_file": "controls-recovery.json",
+      "source_sha256": "774b91aa4d938abd4c6aac6a5f9b3361f8f29e720d740c03fc6085add5268012",
+      "capture_started_at": "2026-12-03T06:35:00.125Z",
+      "capture_ended_at": "2026-12-03T06:37:06.697Z",
+      "capture_duration_ms": 126572.3,
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "devicePixelRatio": 1
+      },
+      "mode": "control-and-error-recovery-regression",
+      "level": "L-Bas",
+      "capture_variant": "after_final_header_and_control_width_css_polish",
+      "raw_counts": {
+        "renderCalls": 99,
+        "renderKinds": {
+          "view": 32,
+          "stream": 39,
+          "partial": 28
+        },
+        "mutationBatches": 50,
+        "viewReplacements": 0,
+        "addedElements": 3319,
+        "removedElements": 3234,
+        "formulaAdded": 60,
+        "formulaRemoved": 60,
+        "formulaReplacements": 0,
+        "svgAdded": 50,
+        "svgRemoved": 49,
+        "svgReplacements": 28,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 1,
+        "longTaskCount": 2,
+        "longTaskMs": 126,
+        "longTaskMaxMs": 69,
+        "layoutShiftCount": 82,
+        "layoutShiftScore": 0.11920858661300526,
+        "layoutShiftNoRecentInput": 0.000687220881375806,
+        "frameCount": 7574,
+        "frameTotalMs": 126555.468,
+        "frameMaxMs": 66.69999999995343,
+        "framesOver50Ms": 1,
+        "estimatedMissedFrames": 21,
+        "visibilityBreaks": 0,
+        "positionSamples": 246,
+        "positionChanges": 17,
+        "positionMaxDeltaPx": 199.26999999999998,
+        "mutationObserverMs": 7.8999999994412065,
+        "positionMeasureMs": 67.19999999925494
+      },
+      "frame_statistics": {
+        "assumedRefreshHz": 60,
+        "meanIntervalMs": 16.71,
+        "p95IntervalMs": 16.7,
+        "retainedIntervalCount": 7574,
+        "truncatedIntervalCount": 0,
+        "maxIntervalMs": 66.7,
+        "estimatedMissedFrames": 21
+      },
+      "truncated": {
+        "longTasks": 0,
+        "layoutShifts": 0,
+        "frameIntervals": 0,
+        "mutations": 0,
+        "positions": 0,
+        "renders": 0
+      },
+      "phase_timeline": [
+        {
+          "key": "request:idle",
+          "stage": "request",
+          "status": "idle",
+          "page": "request",
+          "label": "需求识别 / 待操作",
+          "atMs": 0
+        },
+        {
+          "key": "request:analyzing",
+          "stage": "request",
+          "status": "analyzing",
+          "page": "request",
+          "label": "需求识别 / 识别中",
+          "atMs": 341.4
+        },
+        {
+          "key": "request:parsed",
+          "stage": "request",
+          "status": "parsed",
+          "page": "request",
+          "label": "需求识别 / 已识别",
+          "atMs": 15330.4
+        },
+        {
+          "key": "model:parsed",
+          "stage": "model",
+          "status": "parsed",
+          "page": "model",
+          "label": "动态建模 / 已识别",
+          "atMs": 15346.9
+        },
+        {
+          "key": "model:building",
+          "stage": "model",
+          "status": "building",
+          "page": "model",
+          "label": "动态建模 / 建模中",
+          "atMs": 15351.7
+        },
+        {
+          "key": "model:parsed",
+          "stage": "model",
+          "status": "parsed",
+          "page": "model",
+          "label": "动态建模 / 已识别",
+          "atMs": 23168.2
+        },
+        {
+          "key": "request:parsed",
+          "stage": "request",
+          "status": "parsed",
+          "page": "request",
+          "label": "需求识别 / 已识别",
+          "atMs": 23489.9
+        },
+        {
+          "key": "model:parsed",
+          "stage": "model",
+          "status": "parsed",
+          "page": "model",
+          "label": "动态建模 / 已识别",
+          "atMs": 50452.8
+        },
+        {
+          "key": "request:idle",
+          "stage": "request",
+          "status": "idle",
+          "page": "request",
+          "label": "需求识别 / 待操作",
+          "atMs": 50459.9
+        },
+        {
+          "key": "request:analyzing",
+          "stage": "request",
+          "status": "analyzing",
+          "page": "request",
+          "label": "需求识别 / 识别中",
+          "atMs": 50613.1
+        },
+        {
+          "key": "request:error",
+          "stage": "request",
+          "status": "error",
+          "page": "request",
+          "label": "需求识别 / 需处理",
+          "atMs": 50818.9
+        },
+        {
+          "key": "request:idle",
+          "stage": "request",
+          "status": "idle",
+          "page": "request",
+          "label": "需求识别 / 待操作",
+          "atMs": 57377.7
+        },
+        {
+          "key": "request:analyzing",
+          "stage": "request",
+          "status": "analyzing",
+          "page": "request",
+          "label": "需求识别 / 识别中",
+          "atMs": 57689
+        },
+        {
+          "key": "request:parsed",
+          "stage": "request",
+          "status": "parsed",
+          "page": "request",
+          "label": "需求识别 / 已识别",
+          "atMs": 58023
+        },
+        {
+          "key": "model:parsed",
+          "stage": "model",
+          "status": "parsed",
+          "page": "model",
+          "label": "动态建模 / 已识别",
+          "atMs": 75194.3
+        },
+        {
+          "key": "model:building",
+          "stage": "model",
+          "status": "building",
+          "page": "model",
+          "label": "动态建模 / 建模中",
+          "atMs": 75202.1
+        },
+        {
+          "key": "model:ready",
+          "stage": "model",
+          "status": "ready",
+          "page": "model",
+          "label": "动态建模 / 模型就绪",
+          "atMs": 75593.2
+        },
+        {
+          "key": "solve:ready",
+          "stage": "solve",
+          "status": "ready",
+          "page": "solve",
+          "label": "方案计算 / 模型就绪",
+          "atMs": 76443.8
+        },
+        {
+          "key": "solve:running",
+          "stage": "solve",
+          "status": "running",
+          "page": "solve",
+          "label": "方案计算 / 计算中",
+          "atMs": 76450.1
+        },
+        {
+          "key": "solve:complete",
+          "stage": "solve",
+          "status": "complete",
+          "page": "solve",
+          "label": "方案计算 / 已完成",
+          "atMs": 76743.7
+        },
+        {
+          "key": "result:complete",
+          "stage": "result",
+          "status": "complete",
+          "page": "result",
+          "label": "结果分析 / 已完成",
+          "atMs": 87257.4
+        },
+        {
+          "key": "solve:complete",
+          "stage": "solve",
+          "status": "complete",
+          "page": "solve",
+          "label": "方案计算 / 已完成",
+          "atMs": 118801.6
+        },
+        {
+          "key": "result:complete",
+          "stage": "result",
+          "status": "complete",
+          "page": "result",
+          "label": "结果分析 / 已完成",
+          "atMs": 125900.1
+        }
+      ],
+      "phase_counts": {
+        "request:idle": {
+          "aggregate_duration_ms": 805.9,
+          "counts": {
+            "renderCalls": 3,
+            "renderKinds": {
+              "view": 3
+            },
+            "mutationBatches": 2,
+            "viewReplacements": 0,
+            "addedElements": 207,
+            "removedElements": 277,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 11,
+            "svgRemoved": 13,
+            "svgReplacements": 11,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 1,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 5,
+            "layoutShiftScore": 0.0064755921288213855,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 47,
+            "frameTotalMs": 799.76800000004,
+            "frameMaxMs": 33.29999999998836,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 1,
+            "visibilityBreaks": 0,
+            "positionSamples": 2,
+            "positionChanges": 3,
+            "positionMaxDeltaPx": 45.10000000000002,
+            "mutationObserverMs": 0.5000000004656613,
+            "positionMeasureMs": 0.3000000002793968
+          }
+        },
+        "request:analyzing": {
+          "aggregate_duration_ms": 15528.8,
+          "counts": {
+            "renderCalls": 20,
+            "renderKinds": {
+              "view": 7,
+              "stream": 13
+            },
+            "mutationBatches": 11,
+            "viewReplacements": 0,
+            "addedElements": 133,
+            "removedElements": 84,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 3,
+            "svgRemoved": 6,
+            "svgReplacements": 3,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 4,
+            "layoutShiftScore": 0.0001465411379635107,
+            "layoutShiftNoRecentInput": 8.468853273428008e-06,
+            "frameCount": 930,
+            "frameTotalMs": 15513.200000000012,
+            "frameMaxMs": 33.300000000046566,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 1,
+            "visibilityBreaks": 0,
+            "positionSamples": 29,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.6000000000931323,
+            "positionMeasureMs": 6.899999999906868
+          }
+        },
+        "request:parsed": {
+          "aggregate_duration_ms": 44150.7,
+          "counts": {
+            "renderCalls": 6,
+            "renderKinds": {
+              "view": 6
+            },
+            "mutationBatches": 5,
+            "viewReplacements": 0,
+            "addedElements": 393,
+            "removedElements": 242,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 14,
+            "svgRemoved": 6,
+            "svgReplacements": 6,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 24,
+            "layoutShiftScore": 0.004533058487997177,
+            "layoutShiftNoRecentInput": 0.0001863147720154162,
+            "frameCount": 2647,
+            "frameTotalMs": 44123.600000000035,
+            "frameMaxMs": 33.29999999998836,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 1,
+            "visibilityBreaks": 0,
+            "positionSamples": 87,
+            "positionChanges": 3,
+            "positionMaxDeltaPx": 38,
+            "mutationObserverMs": 0.39999999944120646,
+            "positionMeasureMs": 22.29999999841675
+          }
+        },
+        "model:parsed": {
+          "aggregate_duration_ms": 341.40000000000003,
+          "counts": {
+            "renderCalls": 4,
+            "renderKinds": {
+              "view": 4
+            },
+            "mutationBatches": 1,
+            "viewReplacements": 0,
+            "addedElements": 37,
+            "removedElements": 328,
+            "formulaAdded": 0,
+            "formulaRemoved": 4,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 1,
+            "layoutShiftScore": 4.6024094896694234e-05,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 19,
+            "frameTotalMs": 316.5999999999767,
+            "frameMaxMs": 16.70000000001164,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 1,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.19999999972060323,
+            "positionMeasureMs": 0.19999999972060323
+          }
+        },
+        "model:building": {
+          "aggregate_duration_ms": 8207.6,
+          "counts": {
+            "renderCalls": 26,
+            "renderKinds": {
+              "stream": 26
+            },
+            "mutationBatches": 15,
+            "viewReplacements": 0,
+            "addedElements": 2189,
+            "removedElements": 396,
+            "formulaAdded": 60,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 4,
+            "svgRemoved": 16,
+            "svgReplacements": 4,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 1,
+            "longTaskMs": 69,
+            "longTaskMaxMs": 69,
+            "layoutShiftCount": 21,
+            "layoutShiftScore": 0.008897993066822343,
+            "layoutShiftNoRecentInput": 0.0003043842880597343,
+            "frameCount": 489,
+            "frameTotalMs": 8198.299999999988,
+            "frameMaxMs": 33.40000000002328,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 3,
+            "visibilityBreaks": 0,
+            "positionSamples": 15,
+            "positionChanges": 3,
+            "positionMaxDeltaPx": 38,
+            "mutationObserverMs": 2.099999999627471,
+            "positionMeasureMs": 6.800000000279397
+          }
+        },
+        "request:error": {
+          "aggregate_duration_ms": 6558.8,
+          "counts": {
+            "renderCalls": 2,
+            "renderKinds": {
+              "view": 2
+            },
+            "mutationBatches": 1,
+            "viewReplacements": 0,
+            "addedElements": 21,
+            "removedElements": 19,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 1,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 4,
+            "layoutShiftScore": 0.00625209637006221,
+            "layoutShiftNoRecentInput": 2.5406559820284022e-05,
+            "frameCount": 392,
+            "frameTotalMs": 6565.199999999953,
+            "frameMaxMs": 50,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 2,
+            "visibilityBreaks": 0,
+            "positionSamples": 13,
+            "positionChanges": 3,
+            "positionMaxDeltaPx": 45.10000000000002,
+            "mutationObserverMs": 0.10000000009313226,
+            "positionMeasureMs": 3.2000000001862645
+          }
+        },
+        "model:ready": {
+          "aggregate_duration_ms": 850.6,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 1,
+            "viewReplacements": 0,
+            "addedElements": 32,
+            "removedElements": 31,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 2,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 1,
+            "longTaskMs": 57,
+            "longTaskMaxMs": 57,
+            "layoutShiftCount": 1,
+            "layoutShiftScore": 5.0013211612386485e-05,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 47,
+            "frameTotalMs": 883.2000000000116,
+            "frameMaxMs": 66.69999999995343,
+            "framesOver50Ms": 1,
+            "estimatedMissedFrames": 6,
+            "visibilityBreaks": 0,
+            "positionSamples": 2,
+            "positionChanges": 3,
+            "positionMaxDeltaPx": 38,
+            "mutationObserverMs": 2.1000000000931323,
+            "positionMeasureMs": 0.8000000002793968
+          }
+        },
+        "solve:ready": {
+          "aggregate_duration_ms": 6.3,
+          "counts": {
+            "renderCalls": 1,
+            "renderKinds": {
+              "view": 1
+            },
+            "mutationBatches": 0,
+            "viewReplacements": 0,
+            "addedElements": 0,
+            "removedElements": 0,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 0,
+            "svgRemoved": 0,
+            "svgReplacements": 0,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 0,
+            "layoutShiftScore": 0,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 0,
+            "frameTotalMs": 0,
+            "frameMaxMs": 0,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 0,
+            "visibilityBreaks": 0,
+            "positionSamples": 0,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0,
+            "positionMeasureMs": 0
+          }
+        },
+        "solve:running": {
+          "aggregate_duration_ms": 293.6,
+          "counts": {
+            "renderCalls": 9,
+            "renderKinds": {
+              "view": 1,
+              "partial": 8
+            },
+            "mutationBatches": 7,
+            "viewReplacements": 0,
+            "addedElements": 80,
+            "removedElements": 1735,
+            "formulaAdded": 0,
+            "formulaRemoved": 56,
+            "formulaReplacements": 0,
+            "svgAdded": 6,
+            "svgRemoved": 4,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 1,
+            "layoutShiftScore": 0.05947698136178394,
+            "layoutShiftNoRecentInput": 0,
+            "frameCount": 17,
+            "frameTotalMs": 316.5,
+            "frameMaxMs": 50,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 2,
+            "visibilityBreaks": 0,
+            "positionSamples": 1,
+            "positionChanges": 2,
+            "positionMaxDeltaPx": 199.26999999999998,
+            "mutationObserverMs": 1.5,
+            "positionMeasureMs": 0.20000000018626451
+          }
+        },
+        "solve:complete": {
+          "aggregate_duration_ms": 17612.2,
+          "counts": {
+            "renderCalls": 3,
+            "renderKinds": {
+              "partial": 1,
+              "view": 2
+            },
+            "mutationBatches": 3,
+            "viewReplacements": 0,
+            "addedElements": 13,
+            "removedElements": 106,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 3,
+            "svgRemoved": 2,
+            "svgReplacements": 1,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 6,
+            "layoutShiftScore": 0.011326889362246385,
+            "layoutShiftNoRecentInput": 3.6270644322560356e-05,
+            "frameCount": 1053,
+            "frameTotalMs": 17612.900000000023,
+            "frameMaxMs": 50,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 4,
+            "visibilityBreaks": 0,
+            "positionSamples": 34,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.19999999972060323,
+            "positionMeasureMs": 8.300000000279397
+          }
+        },
+        "result:complete": {
+          "aggregate_duration_ms": 32216.4,
+          "counts": {
+            "renderCalls": 24,
+            "renderKinds": {
+              "view": 5,
+              "partial": 19
+            },
+            "mutationBatches": 4,
+            "viewReplacements": 0,
+            "addedElements": 214,
+            "removedElements": 16,
+            "formulaAdded": 0,
+            "formulaRemoved": 0,
+            "formulaReplacements": 0,
+            "svgAdded": 4,
+            "svgRemoved": 2,
+            "svgReplacements": 2,
+            "mapSvgReplacements": 0,
+            "inputReplacements": 0,
+            "longTaskCount": 0,
+            "longTaskMs": 0,
+            "longTaskMaxMs": 0,
+            "layoutShiftCount": 15,
+            "layoutShiftScore": 0.02200339739079922,
+            "layoutShiftNoRecentInput": 0.00012637576388438307,
+            "frameCount": 1933,
+            "frameTotalMs": 32226.199999999953,
+            "frameMaxMs": 33.29999999998836,
+            "framesOver50Ms": 0,
+            "estimatedMissedFrames": 1,
+            "visibilityBreaks": 0,
+            "positionSamples": 62,
+            "positionChanges": 0,
+            "positionMaxDeltaPx": 0,
+            "mutationObserverMs": 0.20000000018626451,
+            "positionMeasureMs": 18.199999999720603
+          }
+        }
+      },
+      "long_tasks": [
+        {
+          "atMs": 75537.3,
+          "durationMs": 69,
+          "phase": "model:building",
+          "nearby_render_records": [
+            {
+              "atMs": 75539.2,
+              "phase": "model:building",
+              "kind": "stream",
+              "renderPhase": "model"
+            },
+            {
+              "atMs": 75545.9,
+              "phase": "model:building",
+              "kind": "stream",
+              "renderPhase": "model"
+            },
+            {
+              "atMs": 75577.4,
+              "phase": "model:building",
+              "kind": "stream",
+              "renderPhase": "model"
+            },
+            {
+              "atMs": 75584.8,
+              "phase": "model:building",
+              "kind": "stream",
+              "renderPhase": "model"
+            },
+            {
+              "atMs": 75593.2,
+              "phase": "model:ready",
+              "kind": "view",
+              "renderPhase": "model"
+            }
+          ],
+          "association": "Coincides with skipped model completion.",
+          "attribution_limit": "The PerformanceObserver trace has no task stack. Timing association is not proof of cause."
+        },
+        {
+          "atMs": 76424.4,
+          "durationMs": 57,
+          "phase": "model:ready",
+          "nearby_render_records": [
+            {
+              "atMs": 76443.8,
+              "phase": "solve:ready",
+              "kind": "view",
+              "renderPhase": "solve"
+            },
+            {
+              "atMs": 76450.1,
+              "phase": "solve:running",
+              "kind": "view",
+              "renderPhase": "solve"
+            },
+            {
+              "atMs": 76452.8,
+              "phase": "solve:running",
+              "kind": "partial",
+              "renderPhase": "solve"
+            }
+          ],
+          "association": "Coincides with explicit model-to-calculation navigation and initialization.",
+          "attribution_limit": "The PerformanceObserver trace has no task stack. Timing association is not proof of cause."
+        }
+      ],
+      "input_rect_unchanged": true,
+      "input_rects": [
+        {
+          "x": 243,
+          "y": 872,
+          "width": 857,
+          "height": 44
+        }
+      ],
+      "position_changes": [
+        {
+          "at_ms": 15440.3,
+          "from_phase": "request:analyzing",
+          "to_phase": "model:building",
+          "element": "composer",
+          "delta_css_px": {
+            "y": 38.0,
+            "height": -38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          },
+          "after": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          }
+        },
+        {
+          "at_ms": 15440.3,
+          "from_phase": "request:analyzing",
+          "to_phase": "model:building",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 15440.3,
+          "from_phase": "request:analyzing",
+          "to_phase": "model:building",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 23705.1,
+          "from_phase": "model:parsed",
+          "to_phase": "request:parsed",
+          "element": "composer",
+          "delta_css_px": {
+            "y": -38.0,
+            "height": 38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          },
+          "after": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          }
+        },
+        {
+          "at_ms": 23705.1,
+          "from_phase": "model:parsed",
+          "to_phase": "request:parsed",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "height": -38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          }
+        },
+        {
+          "at_ms": 23705.1,
+          "from_phase": "model:parsed",
+          "to_phase": "request:parsed",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "height": -38.0
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          }
+        },
+        {
+          "at_ms": 50932.5,
+          "from_phase": "request:parsed",
+          "to_phase": "request:error",
+          "element": "composer",
+          "delta_css_px": {
+            "y": -45.1,
+            "height": 45.1
+          },
+          "before": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          },
+          "after": {
+            "x": 230,
+            "y": 739.31,
+            "width": 1119,
+            "height": 186.69
+          }
+        },
+        {
+          "at_ms": 50932.5,
+          "from_phase": "request:parsed",
+          "to_phase": "request:error",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "height": -45.1
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 587.31
+          }
+        },
+        {
+          "at_ms": 50932.5,
+          "from_phase": "request:parsed",
+          "to_phase": "request:error",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "height": -45.1
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 587.31
+          }
+        },
+        {
+          "at_ms": 57614.4,
+          "from_phase": "request:error",
+          "to_phase": "request:idle",
+          "element": "composer",
+          "delta_css_px": {
+            "y": 45.1,
+            "height": -45.1
+          },
+          "before": {
+            "x": 230,
+            "y": 739.31,
+            "width": 1119,
+            "height": 186.69
+          },
+          "after": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          }
+        },
+        {
+          "at_ms": 57614.4,
+          "from_phase": "request:error",
+          "to_phase": "request:idle",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "height": 45.1
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 587.31
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          }
+        },
+        {
+          "at_ms": 57614.4,
+          "from_phase": "request:error",
+          "to_phase": "request:idle",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "height": 45.1
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 587.31
+          },
+          "after": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          }
+        },
+        {
+          "at_ms": 75660.4,
+          "from_phase": "request:parsed",
+          "to_phase": "model:ready",
+          "element": "composer",
+          "delta_css_px": {
+            "y": 38.0,
+            "height": -38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          },
+          "after": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          }
+        },
+        {
+          "at_ms": 75660.4,
+          "from_phase": "request:parsed",
+          "to_phase": "model:ready",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 75660.4,
+          "from_phase": "request:parsed",
+          "to_phase": "model:ready",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "height": 38.0
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "after": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 76693.5,
+          "from_phase": "model:ready",
+          "to_phase": "solve:running",
+          "element": "leftPanel",
+          "delta_css_px": {
+            "width": -199.27
+          },
+          "before": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 230,
+            "y": 144,
+            "width": 354.23,
+            "height": 670.41
+          }
+        },
+        {
+          "at_ms": 76693.5,
+          "from_phase": "model:ready",
+          "to_phase": "solve:running",
+          "element": "rightPanel",
+          "delta_css_px": {
+            "x": -199.27,
+            "width": 199.27
+          },
+          "before": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "after": {
+            "x": 596.23,
+            "y": 144,
+            "width": 752.77,
+            "height": 670.41
+          }
+        }
+      ],
+      "input_replacement_events": [
+        {
+          "atMs": 57383.1,
+          "phase": "request:idle",
+          "addedElements": 20,
+          "removedElements": 25,
+          "formulaAdded": 0,
+          "formulaRemoved": 0,
+          "svgAdded": 1,
+          "svgRemoved": 1,
+          "viewReplacements": 0,
+          "formulaReplacements": 0,
+          "svgReplacements": 1,
+          "mapSvgReplacements": 0,
+          "inputReplacements": 1
+        }
+      ],
+      "input_replacement_note": "One input removal/readdition estimate at57383.1ms coincides with request:error to request:idle after choosing a valid example and clearing the error UI. It is not at the earlier new-task event around50460ms. All246 rectangle samples remain identical, and root confirmed the controls work; this exception must not be reported as zero input replacements.",
+      "layout_shift_categories": {
+        "events_with_app_source": {
+          "events": 37,
+          "score_sum": 0.11871250984727577,
+          "without_recent_input_sum": 0.0003043842880597343
+        },
+        "diagnostics_only": {
+          "events": 45,
+          "score_sum": 0.0004960767657294967,
+          "without_recent_input_sum": 0.0003828365933160715
+        },
+        "other_or_unknown": {
+          "events": 0,
+          "score_sum": 0,
+          "without_recent_input_sum": 0
+        }
+      },
+      "observed_ui_checks": [
+        {
+          "id": "invalid-object-error",
+          "passed": true,
+          "observation": "B999999 returns 未找到对象 B999999; input, recognition and one-click buttons are enabled; pause controls are absent."
+        },
+        {
+          "id": "retry-after-error",
+          "passed": true,
+          "observation": "Selecting a valid L-Bas example, recognizing and skipping presentation returns to the manual demand page without automatic navigation."
+        },
+        {
+          "id": "next-ripple",
+          "passed": true,
+          "observation": "Next ripple appears only when the stage is ready and stops on click."
+        },
+        {
+          "id": "manual-model-boundary",
+          "passed": true,
+          "observation": "Skipping model presentation leaves the model ready, waiting for Run calculation."
+        },
+        {
+          "id": "manual-solve-boundary",
+          "passed": true,
+          "observation": "Skipping calculation presentation leaves the verified calculation complete, waiting for View results."
+        },
+        {
+          "id": "analysis-stop-preserves-result",
+          "passed": true,
+          "observation": "Pause then Stop in analysis retains100% completed calculation and the accepted verified result; analysis does not automatically restart."
+        },
+        {
+          "id": "analysis-reentry",
+          "passed": true,
+          "observation": "Returning to calculation and explicitly clicking View results restarts remaining result output; skip then exposes all six existing result groups."
+        }
+      ],
+      "ui_check_source": "Root live-browser tester observations supplied in task message; raw diagnostic data records timing/DOM/geometry, not text or disabled-button state.",
+      "timing_note": "This capture includes explicit pauses, skips, Stop, task resets, invalid input and repeated routes. Its aggregated phase durations are not normal22-second stage benchmarks. Use the uninterrupted manual/auto captures for normal timing."
+    },
+    "final_idle": {
+      "source_file": "final-idle.json",
+      "source_sha256": "6d3ed39c0bb0c7b893c690d2b84a0b6d5f142dc3599b31374844f6b2e5a180d3",
+      "capture_started_at": "2026-12-03T06:37:56.074Z",
+      "capture_ended_at": "2026-12-03T06:39:25.731Z",
+      "capture_duration_ms": 89657.9,
+      "viewport": {
+        "width": 1363,
+        "height": 936,
+        "devicePixelRatio": 1
+      },
+      "mode": "completed-result-topology-idle",
+      "capture_variant": "after_final_header_and_control_width_css_polish",
+      "raw_counts": {
+        "renderCalls": 0,
+        "renderKinds": {},
+        "mutationBatches": 0,
+        "viewReplacements": 0,
+        "addedElements": 0,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "formulaReplacements": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 33,
+        "layoutShiftScore": 0.0003901509713754722,
+        "layoutShiftNoRecentInput": 0.00029519176153358076,
+        "frameCount": 5374,
+        "frameTotalMs": 89646.85599999997,
+        "frameMaxMs": 50,
+        "framesOver50Ms": 0,
+        "estimatedMissedFrames": 6,
+        "visibilityBreaks": 0,
+        "positionSamples": 174,
+        "positionChanges": 0,
+        "positionMaxDeltaPx": 0,
+        "mutationObserverMs": 0,
+        "positionMeasureMs": 58.100000004284084
+      },
+      "frame_statistics": {
+        "assumedRefreshHz": 60,
+        "meanIntervalMs": 16.68,
+        "p95IntervalMs": 16.7,
+        "retainedIntervalCount": 5374,
+        "truncatedIntervalCount": 0,
+        "maxIntervalMs": 50,
+        "estimatedMissedFrames": 6
+      },
+      "truncated": {
+        "longTasks": 0,
+        "layoutShifts": 0,
+        "frameIntervals": 0,
+        "mutations": 0,
+        "positions": 0,
+        "renders": 0
+      },
+      "long_tasks": [],
+      "phase_timeline": [
+        {
+          "key": "result:complete",
+          "stage": "result",
+          "status": "complete",
+          "page": "result",
+          "label": "结果分析 / 已完成",
+          "atMs": 0
+        }
+      ],
+      "input_rect_unchanged": true,
+      "input_rects": [
+        {
+          "x": 243,
+          "y": 872,
+          "width": 857,
+          "height": 44
+        }
+      ],
+      "all_monitored_rectangles_unchanged": true,
+      "unique_monitored_rectangles": {
+        "input": [
+          {
+            "x": 243,
+            "y": 872,
+            "width": 857,
+            "height": 44
+          }
+        ],
+        "composer": [
+          {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          }
+        ],
+        "leftPanel": [
+          {
+            "x": 230,
+            "y": 144,
+            "width": 354.23,
+            "height": 670.41
+          }
+        ],
+        "rightPanel": [
+          {
+            "x": 596.23,
+            "y": 144,
+            "width": 752.77,
+            "height": 670.41
+          }
+        ]
+      },
+      "position_changes": [],
+      "layout_shift_categories": {
+        "events_with_app_source": {
+          "events": 0,
+          "score_sum": 0,
+          "without_recent_input_sum": 0
+        },
+        "diagnostics_only": {
+          "events": 33,
+          "score_sum": 0.0003901509713754722,
+          "without_recent_input_sum": 0.00029519176153358076
+        },
+        "other_or_unknown": {
+          "events": 0,
+          "score_sum": 0,
+          "without_recent_input_sum": 0
+        }
+      },
+      "app_render_records": [],
+      "childlist_mutation_records": [],
+      "observations": [
+        "All89.6579seconds have zero app render records, child-list mutations, input/formula/network SVG replacement, long tasks or sampled position changes.",
+        "All33 layout-shift events are attributed exclusively to the opt-in diagnostic panel; no event has an app #view source.",
+        "Topology-page context comes from the root tester; the raw phase metadata records result:complete without the subtab name."
+      ],
+      "measurement_limit": "No timer count is exported by this diagnostic format. Zero app updates is evidence of stable idle output, not proof that every unrelated system timer is absent. Diagnostics itself continues requestAnimationFrame/position sampling until stopped."
+    }
+  },
+  "comparison": {
+    "active_generation_ms": {
+      "request": {
+        "L-Bas": 22022.9,
+        "L-Pro": 22049
+      },
+      "model": {
+        "L-Bas": 22012.0,
+        "L-Pro": 22012.7
+      },
+      "solve": {
+        "L-Bas": 22015.4,
+        "L-Pro": 22013.1
+      },
+      "result": {
+        "L-Bas": 22022.1,
+        "L-Pro": 22031.9
+      }
+    },
+    "both_manual_captures": {
+      "view_replacements": 0,
+      "input_replacements": 0,
+      "formula_replacement_estimates": 0,
+      "network_svg_replacements": 0,
+      "within_stage_input_or_outer_panel_geometry_changes": 0,
+      "input_rect_css_px": {
+        "x": 243,
+        "y": 872,
+        "width": 857,
+        "height": 44
+      }
+    },
+    "long_tasks": {
+      "L-Bas": 0,
+      "L-Pro": 1,
+      "L-Pro_max_ms": 52,
+      "L-Pro_location": "Near demand recognition completion; trace lacks stack attribution."
+    },
+    "layout_score_comparison_note": "Raw L-Pro layout score includes a diagnostic-panel expansion event of0.08434445446151421 at296220.5ms; it must not be interpreted as application regression. Events with app-attributed sources total0.09484314615228698(L-Bas) and0.09447184073370125(L-Pro).",
+    "lbas_auto_final_css": {
+      "active_generation_ms": {
+        "request": 22020.1,
+        "model": 22013.8,
+        "solve": 22011.5,
+        "result": 22025.7
+      },
+      "reading_ms": {
+        "request": 5998.0,
+        "model": 6003.2,
+        "solve": 6009.3,
+        "result": 6008.4
+      },
+      "total_ms": 112097.9,
+      "no_repeated_view_input_formula_network_svg_replacements": true,
+      "long_tasks": 0,
+      "rAF_p95_ms": 16.7,
+      "rAF_max_ms": 50,
+      "frames_over50ms": 0,
+      "pre_css_header_jumps_removed_in_record": true
+    },
+    "lpro_auto_final_css": {
+      "active_generation_ms": {
+        "request": 22022.6,
+        "model": 22015.6,
+        "solve": 22011.1,
+        "result": 22028.4
+      },
+      "reading_ms": {
+        "request": 6004.3,
+        "model": 6012.1,
+        "solve": 6018.0,
+        "result": 6004.9
+      },
+      "total_ms": 112126.7,
+      "no_repeated_view_input_formula_network_svg_replacements": true,
+      "long_tasks": 0,
+      "rAF_p95_ms": 16.7,
+      "rAF_max_ms": 66.7,
+      "frames_over50ms": 1,
+      "pre_css_header_jumps_removed_in_record": true
+    },
+    "final_idle": {
+      "duration_ms": 89657.9,
+      "app_render_calls": 0,
+      "childlist_mutation_batches": 0,
+      "long_tasks": 0,
+      "input_replacements": 0,
+      "formula_replacement_estimates": 0,
+      "network_svg_replacements": 0,
+      "monitored_position_changes": 0,
+      "app_source_layout_shift_events": 0,
+      "diagnostics_only_layout_shift_events": 33,
+      "rAF_p95_ms": 16.7,
+      "rAF_max_ms": 50,
+      "frames_over50ms": 0
+    }
+  },
+  "findings": [
+    {
+      "severity": "pass",
+      "finding": "All four active display durations are about22seconds for both levels, with the tested L-Bas pause excluded."
+    },
+    {
+      "severity": "pass",
+      "finding": "Completed manual stages remain until the tester proceeds; final result stays stable for7.945s(L-Bas) and140.445s(L-Pro) without app render records."
+    },
+    {
+      "severity": "pass",
+      "finding": "Five sampled rectangle-change counts in each run are fully explained by two page boundaries: request toolbar removal, then existing calculation/results column ratio."
+    },
+    {
+      "severity": "minor_before_css_polish",
+      "finding": "Pause/resume status text shifts presentation controls horizontally22.41px in L-Bas. Header state changes move the math body11.5px and results body7.45px. Root/UI agent is addressing these through final targeted CSS; these captures predate that patch."
+    },
+    {
+      "severity": "measurement_limit",
+      "finding": "One52ms long task appears near L-Pro recognition completion; no recurrent long tasks or repeated view/input/formula/network-map replacement was observed."
+    },
+    {
+      "severity": "pass",
+      "finding": "Final-CSS L-Bas one-click run completed all four22-second generation stages plus four6-second reading holds in112097.9ms. No full view/input/formula/network SVG replacement, long task, or rAF interval above50ms was recorded. Previous model/solve header-completion shifts were absent; input rect stayed identical."
+    },
+    {
+      "severity": "pass",
+      "finding": "Final-CSS L-Pro one-click run completed four approximately22-second generation stages plus four approximately6-second reading holds in112126.7ms. No full view/input/formula/network SVG replacement or long task was recorded. One rAF interval exceeded50ms (maximum66.7ms). Previous model/solve header-completion shifts were absent; input rect stayed identical."
+    },
+    {
+      "severity": "pass_with_observed_limits",
+      "finding": "Final-CSS control/error regression verified invalid-object error visibility, enabled retry actions, manual stage boundaries after skip, ready-only ripple, analysis Stop preserving the accepted result, and explicit reentry showing all six groups. It records two isolated long tasks69/57ms and one input replacement estimate during error clearing; all246 input geometry samples remain fixed. No whole-view/formula/network SVG replacement occurs."
+    },
+    {
+      "severity": "pass",
+      "finding": "Final-CSS completed topology view stayed idle for89657.9ms with zero app render records, DOM child-list mutations, input/formula/network SVG replacements, long tasks or monitored rectangle changes. All33 layout-shift events originated solely from the diagnostic overlay."
+    }
+  ],
+  "definitions": {
+    "units": "All durations are milliseconds; rectangles are CSS pixels.",
+    "pause_adjustment": "Only the explicitly exercised L-Bas model pause is subtracted; ordinary user reading time is reported separately.",
+    "no_auto_advance": "Supported by manual tester operations plus stable ready-state intervals; raw timeline alone does not capture button click provenance.",
+    "layout_shift_categories": "Sum complete events with at least one source in #view; diagnostics_only requires every reported source in the diagnostic panel. Mixed-event scores cannot be split per source. These sums are not Core Web Vitals CLS session-window scores.",
+    "positions": "Input/composer/two outer panel rectangles sampled about every500ms; this cannot alone rule out shorter transient movement. LayoutShift source records provide complementary observations.",
+    "frame_statistics": "requestAnimationFrame interval sampling, assumed60Hz; estimatedMissedFrames is not measured GPU frame loss.",
+    "formula_replacement_estimate": "Minimum of added/removed MathML roots per mutation delivery, not exact identity matching; roots added during generation and removed when leaving the model page are expected.",
+    "svg_replacements": "Generic SVG replacement counts include icons. mapSvgReplacements separately counts #network-svg.",
+    "idle_comparison": "Baseline idle and active workflow are different workloads; do not report percentage speed improvement from their totals.",
+    "capture_scope": "Both manual runs precede final CSS geometry polish; lbas_auto, lpro_auto, controls_recovery and final_idle record the final CSS. Do not assign new-CSS layout claims retroactively to manual captures. L-Pro auto ended161ms after final automation completion; final_idle separately validates89.6579seconds of completed topology-page stability.",
+    "auto_reading_measurement": "First three reading holds use business ready/complete phase to next-page entry. Result reading uses its generation-completion view to final automation-completion view. Render gaps corroborate approximately6seconds of stable reading; millisecond differences include notification/render overhead.",
+    "control_capture_limit": "Do not extrapolate normal flow durations from controls_recovery: it intentionally skips waits and changes tasks/routes. Two long-task timestamps are correlated with nearby render events, without causal stack attribution. One input replacement during clearing an error is retained as an explicit exception.",
+    "idle_timer_limit": "The diagnostic trace counts render/mutation/geometry/performance events, not every active browser timer. Report no continuing app updates during idle, rather than claiming the entire browser has zero timers."
+  },
+  "browser_control_observations": {
+    "source": "Root tester live browser observations supplied in task message; not inferred from aggregate diagnostic data.",
+    "css_variant": "final CSS",
+    "tested_level": "L-Bas",
+    "pause_resume_button_x_css_px": 732.84375,
+    "pause_resume_button_width_css_px": 72.015625,
+    "skip_button_x_css_px": 812.859375,
+    "skip_button_width_css_px": 72.015625,
+    "pause_resume_geometry_identical": true,
+    "skip_while_paused_advances_current_stage_only": true,
+    "next_model_stage_observed_partial_formula_count": 4,
+    "stop_restores_input_and_one_click_button": true,
+    "home_navigation_after_stop_succeeds": true,
+    "reading_pause_and_error_recovery_status": "Invalid-object error recovery and analysis pause/stop/reentry were verified in the live browser. Final idle was verified for89.6579seconds. Reading-hold pause/stop is covered by controller regressions; no separate reading-hold browser action transcript was supplied to this analysis.",
+    "error_recovery_checks": [
+      {
+        "id": "invalid-object-error",
+        "passed": true,
+        "observation": "B999999 returns 未找到对象 B999999; input, recognition and one-click buttons are enabled; pause controls are absent."
+      },
+      {
+        "id": "retry-after-error",
+        "passed": true,
+        "observation": "Selecting a valid L-Bas example, recognizing and skipping presentation returns to the manual demand page without automatic navigation."
+      },
+      {
+        "id": "next-ripple",
+        "passed": true,
+        "observation": "Next ripple appears only when the stage is ready and stops on click."
+      },
+      {
+        "id": "manual-model-boundary",
+        "passed": true,
+        "observation": "Skipping model presentation leaves the model ready, waiting for Run calculation."
+      },
+      {
+        "id": "manual-solve-boundary",
+        "passed": true,
+        "observation": "Skipping calculation presentation leaves the verified calculation complete, waiting for View results."
+      },
+      {
+        "id": "analysis-stop-preserves-result",
+        "passed": true,
+        "observation": "Pause then Stop in analysis retains100% completed calculation and the accepted verified result; analysis does not automatically restart."
+      },
+      {
+        "id": "analysis-reentry",
+        "passed": true,
+        "observation": "Returning to calculation and explicitly clicking View results restarts remaining result output; skip then exposes all six existing result groups."
+      }
+    ],
+    "final_idle_verified_ms": 89657.9
+  },
+  "known_observed_limits": [
+    {
+      "capture": "controls_recovery",
+      "metric": "inputReplacements",
+      "value": 1,
+      "at_ms": 57383.1,
+      "context": "Clearing the invalid-input error while selecting a valid example; all input geometry samples remained fixed.",
+      "must_preserve_in_reporting": true
+    },
+    {
+      "capture": "controls_recovery",
+      "metric": "longTaskMs",
+      "values": [
+        69,
+        57
+      ],
+      "at_ms": [
+        75537.3,
+        76424.4
+      ],
+      "context": "Skipped model completion and transition into calculation; timestamps show association only, no causal task stack.",
+      "must_preserve_in_reporting": true
+    },
+    {
+      "capture": "lpro_manual",
+      "metric": "longTaskMs",
+      "value": 52,
+      "at_ms": 22337.9,
+      "context": "Near recognition completion in pre-final-CSS manual capture; no causal stack attribution.",
+      "must_preserve_in_reporting": true
+    }
+  ]
+}

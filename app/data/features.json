@@ -1,0 +1,300 @@
+[
+  {
+    "module": "M1 指令输入",
+    "name": "中文指令、场景模板与条件确认",
+    "status": "已实现",
+    "page": "request"
+  },
+  {
+    "module": "M1 指令输入",
+    "name": "905节点断面、时域和数据版本",
+    "status": "已实现",
+    "page": "data"
+  },
+  {
+    "module": "M1 指令输入",
+    "name": "可配置模型 API",
+    "status": "接口预留",
+    "page": "data",
+    "detail": "通用建模、Qwen、ProOPF与课题2模型接口"
+  },
+  {
+    "module": "M1 指令输入",
+    "name": "语音输入",
+    "status": "待开发",
+    "page": "request"
+  },
+  {
+    "module": "M2 层级判定",
+    "name": "规则自动判级、手动选择、中文层级名称",
+    "status": "已实现",
+    "page": "model"
+  },
+  {
+    "module": "M2 层级判定",
+    "name": "对象原文高亮、事件—机理—参数、追问",
+    "status": "已实现",
+    "page": "request"
+  },
+  {
+    "module": "M3 动态建模",
+    "name": "M={ω,Δπ,s,R}、OPF/OTS/出力/启停组合",
+    "status": "已实现",
+    "page": "model"
+  },
+  {
+    "module": "M3 动态建模",
+    "name": "规格、公式、代码关联与版本比较",
+    "status": "已实现",
+    "page": "math"
+  },
+  {
+    "module": "M3 动态建模",
+    "name": "变量规模、启停事件与万级口径",
+    "status": "已实现",
+    "page": "model"
+  },
+  {
+    "module": "M3 动态建模",
+    "name": "经济性、可靠性、新能源目标分类",
+    "status": "已实现",
+    "page": "model",
+    "detail": "成本与新能源数据待补充"
+  },
+  {
+    "module": "M4 模型校验",
+    "name": "规格、结构、原始数据、语法、语义回译检查",
+    "status": "已实现",
+    "page": "check"
+  },
+  {
+    "module": "M4 模型校验",
+    "name": "已知冲突检查与可调整项",
+    "status": "已实现",
+    "page": "check"
+  },
+  {
+    "module": "M4 模型校验",
+    "name": "精确冲突约束/IIS诊断",
+    "status": "接口预留",
+    "page": "check"
+  },
+  {
+    "module": "M5 方案计算",
+    "name": "统一求解请求与结果导入",
+    "status": "黑盒",
+    "page": "solve",
+    "detail": "独立服务提交；响应按当前规格指纹和905数据版本校验"
+  },
+  {
+    "module": "M5 方案计算",
+    "name": "COPT入口",
+    "status": "黑盒",
+    "page": "solve"
+  },
+  {
+    "module": "M5 方案计算",
+    "name": "既有AC-OTS案例结果库",
+    "status": "已实现",
+    "page": "solve"
+  },
+  {
+    "module": "M6 结果与地图",
+    "name": "大理区域地图与905节点电气拓扑",
+    "status": "已实现",
+    "page": "result"
+  },
+  {
+    "module": "M6 结果与地图",
+    "name": "地理坐标导入与网架叠加",
+    "status": "已实现",
+    "page": "data",
+    "detail": "原始数据坐标覆盖0/905"
+  },
+  {
+    "module": "M6 结果与地图",
+    "name": "开断时段矩阵、机组曲线、方案对比",
+    "status": "已实现",
+    "page": "result"
+  },
+  {
+    "module": "M6 结果与地图",
+    "name": "方案映射回测点",
+    "status": "接口预留",
+    "page": "data"
+  },
+  {
+    "module": "M8 测评模式",
+    "name": "批量指令导入、判级准确率、异常项与报告",
+    "status": "已实现",
+    "page": "data"
+  },
+  {
+    "module": "M8 测评模式",
+    "name": "第三方测试口径和人工基准答案",
+    "status": "接口预留",
+    "page": "data"
+  },
+  {
+    "module": "M9 聚合分解",
+    "name": "节点/电压层分组与时段分组预览",
+    "status": "已实现",
+    "page": "model"
+  },
+  {
+    "module": "M9 聚合分解",
+    "name": "网络等值聚合、时空聚合算法",
+    "status": "待开发",
+    "page": "model"
+  },
+  {
+    "module": "M9 聚合分解",
+    "name": "子任务分解与知识增强分解",
+    "status": "待开发",
+    "page": "model"
+  },
+  {
+    "module": "M10 强化学习",
+    "name": "OTS→CMDP自动转换",
+    "status": "待开发",
+    "page": "model"
+  },
+  {
+    "module": "M10 强化学习",
+    "name": "安全约束强化学习",
+    "status": "待开发",
+    "page": "model"
+  },
+  {
+    "module": "跨课题接口",
+    "name": "课题2测点静态/动态表预览与映射表",
+    "status": "已实现",
+    "page": "data"
+  },
+  {
+    "module": "跨课题接口",
+    "name": "测点↔节点实际转换",
+    "status": "接口预留",
+    "page": "data"
+  },
+  {
+    "module": "宿主平台",
+    "name": "主题配置与平台嵌入契约",
+    "status": "接口预留",
+    "page": "data"
+  },
+  {
+    "module": "M5 方案计算",
+    "name": "COPT 优化与交流复核独立求解服务",
+    "status": "黑盒",
+    "page": "solve",
+    "detail": "由外部求解服务执行；本机仅构建模型与校验输入"
+  },
+  {
+    "module": "M3 动态建模",
+    "name": "可靠性目标与N−1结构关联",
+    "status": "黑盒",
+    "page": "model",
+    "detail": "模型结构可配置；场景求解由黑盒服务执行"
+  },
+  {
+    "module": "M2 动态建模",
+    "name": "双栏动态建模、真实分阶段生成与草稿审核",
+    "status": "已实现",
+    "page": "model"
+  },
+  {
+    "module": "M2 动态建模",
+    "name": "本地明确指令的模型局部修改与版本应用",
+    "status": "已实现",
+    "page": "model"
+  },
+  {
+    "module": "M2 动态建模",
+    "name": "构建代码、规格JSON预览及完整模型包下载",
+    "status": "已实现",
+    "page": "model"
+  },
+  {
+    "module": "A+D交互",
+    "name": "浅色动态模型结构画布",
+    "status": "已实现",
+    "detail": "白色与浅蓝灰色画布按实际生成阶段展开需求、参数、变量、目标与约束；支持彩色连接线、节点组装和点击查看详情。",
+    "page": "model"
+  },
+  {
+    "module": "A+D交互",
+    "name": "精简导航与沉浸建模",
+    "status": "已实现",
+    "detail": "四个主入口、折叠辅助菜单、快速导航、专注模式和可关闭的建模动效。",
+    "page": "model"
+  },
+  {
+    "module": "A+D交互",
+    "name": "公式可视化排版",
+    "status": "已实现",
+    "detail": "目标和约束直接显示为可读数学公式，支持求和、上下标、分式和多行表达。",
+    "page": "math"
+  },
+  {
+    "module": "A+D交互",
+    "name": "扩展模型画布与阶段动效",
+    "status": "已实现",
+    "detail": "紧凑需求侧栏、全幅画布、真实阶段联动和可关闭的动态结构展示。",
+    "page": "model"
+  },
+  {
+    "module": "A+D交互",
+    "name": "建模过程联动与构建重播",
+    "status": "已实现",
+    "detail": "左侧实际过程摘要与右侧五阶段画布联动；可回看已生成结构，重播不调用服务或修改模型。",
+    "page": "model"
+  },
+  {
+    "module": "A+D交互",
+    "name": "画布内节点详情",
+    "status": "已实现",
+    "detail": "点击节点查看真实需求、参数变化、变量和排版公式，可进入完整方程审核。",
+    "page": "model"
+  },
+  {
+    "module": "A+D交互",
+    "name": "服务等待提示与需求转移",
+    "status": "已实现",
+    "detail": "请求受限时保留需求并遵循等待提示；支持导出、导入需求，在本地版继续建模。",
+    "page": "model"
+  },
+  {
+    "module": "动态建模",
+    "name": "L-Bas / L-Pro 两级业务建模",
+    "status": "已实现",
+    "page": "model",
+    "detail": "File16四道L-Pro题目及L-Bas显式参数示例"
+  },
+  {
+    "module": "动态建模",
+    "name": "COPT目标、专属约束与参考答案",
+    "status": "已实现",
+    "page": "model",
+    "detail": "Q1—Q4 业务目标、约束与已验证方案"
+  },
+  {
+    "module": "结果分析",
+    "name": "业务题目与方案核验",
+    "status": "已实现",
+    "page": "result",
+    "detail": "新能源大发、线路检修、机组群比例限发、有向断面限额"
+  },
+  {
+    "module": "M6 结果分析",
+    "name": "电压越限、线路负载率与新能源消纳",
+    "status": "已实现",
+    "page": "result"
+  },
+  {
+    "module": "业务流程",
+    "name": "需求、模型确认、校验、方案与结果六步流程",
+    "status": "已实现",
+    "page": "model"
+  }
+]

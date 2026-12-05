@@ -1,0 +1,1385 @@
+{
+  "schema_version": "file16-evidence.1",
+  "source_sha256": "85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c",
+  "source_archive": {
+    "name": "Dali905_File16_Benchmark.zip",
+    "sha256": "ff860890c5876aaa08f0eac9daf5b1f3f1cf1192e666e4f24f227192c2c7e89f"
+  },
+  "definitions": {
+    "L-Bas": {
+      "label": "显式参数修改",
+      "description": "只调整已有模型的明确参数，不扩展决策变量、目标或约束结构。",
+      "examples": [
+        "1号机组的有功出力上调10%。",
+        "线路热稳定限额按额定值的80%执行。",
+        "35 kV母线电压上限调整为1.05 p.u."
+      ]
+    },
+    "L-Pro": {
+      "label": "结构扩展与显式参数",
+      "description": "在显式参数修改基础上，根据业务场景增加决策变量、目标项或约束。附件 Q1 至 Q4 均按 L-Pro 执行。",
+      "decision_owner": "主动开断线路由求解器在允许候选集中选择，不写死到调令。"
+    },
+    "source": "课题4指标测试方案_1201修订版_v13.docx，3.4.1及表3；原文明确本次中期任务按L-Pro编写并执行。",
+    "case_ids": "Q1–Q4是业务题号，不是建模等级。"
+  },
+  "common": {
+    "clarifications": {
+      "设备与时间": "编号是原始 TXT 的 Gen、Branch 表从 1 开始的行号。11点或14点为模拟业务标签，各题独立求该时刻单一断面，弃电量按一个15分钟间隔积分。",
+      "网络与开关": "沿用 File16 的 equivalent_v1、机组无功权限、电压软边界和电流热稳限额。可从允许的非桥线路中再主动开断至多一条，也可以不开；开断方案由求解器决定。保持网络连通，全量供给负荷。",
+      "目标与安全": "沿用 P0 的二次网损代理，系数1；电压越限松弛和系数100；每条主动开断的代价0.01。代理模型用 COPT，按所选拓扑用 MATPOWER 做交流再调度和校核。",
+      "交付": "提交改后的代码和可复现入口、COPT 导出的 model.mps、result.json、交流机组和支路 CSV，并说明模型改动、求解状态、目标值、投退与出力。按 starter/run_study 的导出约定报告结果。"
+    },
+    "network": {
+      "buses": 905,
+      "generators": 237,
+      "branches": 1000,
+      "base_mva": 100
+    },
+    "time_scope": {
+      "snapshot_count": 1,
+      "period_hours": 0.25,
+      "period_minutes": 15,
+      "description": "四道已验证试题各自为独立单断面；11:00或14:00为业务标签，弃电按一个15分钟间隔积分。",
+      "source": "Dali905_File16_Benchmark/tasks/clarifications.json#common"
+    },
+    "indexing": "源 TXT 的 Gen 和 Branch 表从1开始的行号，不能替换为母线编号。",
+    "solver": {
+      "name": "COPT",
+      "version_in_reference_log": "8.0.5",
+      "problem": "MIQP",
+      "scope": "冻结线性化点的交流潮流代理与二次网损目标",
+      "ac_validation": "MATPOWER 8.0 交流再调度与校核",
+      "certificate_scope": "代理模型最优，不表示非凸 AC-OTS 全局最优。",
+      "format": "COPT 导出的 MPS",
+      "parameters": {
+        "threads": 1,
+        "presolve": 0,
+        "time_limit_seconds": 300,
+        "relative_gap": 1e-06,
+        "integer_tolerance": 1e-09,
+        "feasibility_tolerance": 1e-08
+      }
+    },
+    "objective": {
+      "sense": "min",
+      "loss_weight": 1,
+      "voltage_slack_weight": 100,
+      "optional_open_cost": 0.01,
+      "curtailment_weight_per_mwh": 10,
+      "curtailment_cases": [
+        "Q1",
+        "Q3",
+        "Q4"
+      ],
+      "no_curtailment_case": "Q2",
+      "description": "二次网损代理 + 电压越限松弛惩罚 + 主动开断费用；新能源题另加弃电费用，均为模型评分单位。",
+      "formula_latex": "\\min J=\\widehat{P}_{loss}+100\\sum_i(s_i^++s_i^-)+0.01\\sum_{\\ell\\in C}(1-z_\\ell)+10E_{curt}",
+      "curtailment_latex": "E_{curt}=0.25\\sum_{g\\in R}(P_g^{available}-P_g)",
+      "curtailment_unit": "MWh；有功功率采用MW",
+      "reference_matrix_convention": "xᵀQd x + cᵀx + c0；调用COPT时按接口二次项约定转换系数。",
+      "ac_total_score_formula": "ac_loss_mw + 100 × ac_voltage_violation_pu + ac_switch_score + spill_score"
+    },
+    "topology": {
+      "max_optional_open": 1,
+      "candidate_policy": "允许的非桥线路，保持网络连通并全量供给负荷",
+      "maintenance_counts_as_optional_open": false,
+      "maintenance_has_optional_open_cost": false
+    },
+    "reference_only": true,
+    "result_label": "附件参考结果",
+    "real_time_solver_executed": false,
+    "source_priority": "采用外层 tasks、reference 和 verified；嵌套旧压缩包不覆盖外层证据。"
+  },
+  "baseline": {
+    "id": "BASE",
+    "title": "File16 基础工况",
+    "reference_result": {
+      "id": "BASE",
+      "source_sha256": "85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c",
+      "status": "optimal",
+      "proxy_objective": 188.99297472753034,
+      "relative_gap": 7.592503683180466e-09,
+      "ac_score": 190.25743064449176,
+      "ac_loss_mw": 115.35488331882286,
+      "ac_voltage_violation_pu": 0.7490254732566891,
+      "maintenance": [],
+      "optional_open": 153,
+      "candidates": [
+        17,
+        25,
+        26,
+        33,
+        34,
+        43,
+        56,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        244,
+        245,
+        274,
+        275,
+        369,
+        370,
+        375,
+        376,
+        427,
+        428,
+        429,
+        446,
+        447
+      ],
+      "binary_count": 28,
+      "variable_count": 6172,
+      "row_count": 10127,
+      "max_mismatch_mw": 2.337615450861974e-05,
+      "max_mismatch_mvar": 0.00026736903163959713,
+      "islands": 1,
+      "ac_switch_score": 0.01,
+      "period_hours": 0.25,
+      "ac_total_score": 190.26743064449175,
+      "ac_effective_thermal_excess": 0,
+      "ac_gen_bound_excess": 3.552713678800501e-15,
+      "proxy_max_row_residual": 3.8800296309204896e-11,
+      "matpower_version": "8.0",
+      "matlab_version": "9.13.0.2049777 (R2022b)"
+    },
+    "replay": {
+      "model_match": true,
+      "status_match": true,
+      "objective_match": true,
+      "decisions_match": true,
+      "reported_match": true,
+      "pass": true,
+      "detail": "",
+      "max_reference_violation": 3.8800296309204896e-11
+    },
+    "result_csv": {
+      "selection": "关键设备摘录；完整表在原附件 verified 对应目录。",
+      "generators": [
+        {
+          "gen_row": 81,
+          "bus": 236,
+          "online": 1,
+          "pg_mw": 3.1815,
+          "qg_mvar": -0.512535919422039
+        },
+        {
+          "gen_row": 82,
+          "bus": 236,
+          "online": 1,
+          "pg_mw": 5.103,
+          "qg_mvar": -1.08892652329203
+        }
+      ],
+      "branches": [
+        {
+          "line_row": 153,
+          "online": 0,
+          "pf_mw": 0,
+          "pt_mw": 0,
+          "qf_mvar": 0,
+          "qt_mvar": 0
+        },
+        {
+          "line_row": 190,
+          "online": 1,
+          "pf_mw": 3.73970141432737,
+          "pt_mw": -3.47660340349229,
+          "qf_mvar": -11.4455797138724,
+          "qt_mvar": 12.0669668089473
+        },
+        {
+          "line_row": 191,
+          "online": 1,
+          "pf_mw": 8.47540961174942,
+          "pt_mw": -8.43342115075773,
+          "qf_mvar": 2.09734371077244,
+          "qt_mvar": -1.99817934941226
+        },
+        {
+          "line_row": 235,
+          "online": 1,
+          "pf_mw": -12.4817320251537,
+          "pt_mw": 12.5084149977762,
+          "qf_mvar": 8.86511100204291,
+          "qt_mvar": -8.83382126488692
+        },
+        {
+          "line_row": 428,
+          "online": 1,
+          "pf_mw": -172.22417670654,
+          "pt_mw": 172.286764641586,
+          "qf_mvar": 4.79010296962496,
+          "qt_mvar": -3.10490819516851
+        }
+      ]
+    },
+    "verified_checks": {
+      "verification_kind": "stored_solution_recalculation",
+      "description": "本次从附件保存的代理矩阵与解向量重算残差和目标，并核对结果 JSON 与 CSV；没有重新运行 COPT 或交流优化。",
+      "copt_executed_in_this_update": false,
+      "acopf_executed_in_this_update": false,
+      "matrix": {
+        "row_count": 10127,
+        "variable_count": 6172,
+        "nonzero_count": 30639,
+        "binary_count": 28,
+        "max_row_residual": 3.8800296309204896e-11,
+        "max_bound_residual": 0.0,
+        "max_integer_residual": 0.0,
+        "objective_recomputed": 188.99297472753045,
+        "objective_difference": 1.1368683772161603e-13,
+        "residual_check_pass": true
+      },
+      "report_consistency": {
+        "ac_total_score_identity": true,
+        "generator_csv_matches": true,
+        "section_csv_matches": true,
+        "full_generator_rows": 237,
+        "full_branch_rows": 1000
+      },
+      "source_ac_checks": {
+        "islands": 1,
+        "max_mismatch_mw": 2.337615450861974e-05,
+        "max_mismatch_mvar": 0.00026736903163959713,
+        "effective_thermal_excess": 0.0,
+        "generator_bound_excess": 3.552713678800501e-15,
+        "power_balance_limit": 0.01,
+        "equipment_excess_limit": 0.01,
+        "passed_recorded_hard_checks": true,
+        "soft_voltage_violation_pu": 0.7490254732566891,
+        "soft_voltage_note": "电压采用软约束，越限量计入惩罚；硬约束回代通过不表示所有电压均在额定范围内。"
+      },
+      "source_paths": [
+        "Dali905_File16_Benchmark/verified/BASE/proxy.mat",
+        "Dali905_File16_Benchmark/verified/BASE/result.json",
+        "Dali905_File16_Benchmark/verified/BASE/ac_generators.csv",
+        "Dali905_File16_Benchmark/verified/BASE/ac_branches.csv",
+        "Dali905_File16_Benchmark/verified/BASE/replay.json"
+      ]
+    },
+    "source_paths": [
+      "Dali905_File16_Benchmark/verified/BASE/result.json",
+      "Dali905_File16_Benchmark/verified/BASE/replay.json",
+      "Dali905_File16_Benchmark/verified/BASE/model.mps",
+      "Dali905_File16_Benchmark/verified/BASE/proxy.mat",
+      "Dali905_File16_Benchmark/verified/BASE/ac.mat",
+      "Dali905_File16_Benchmark/verified/BASE/ac_generators.csv",
+      "Dali905_File16_Benchmark/verified/BASE/ac_branches.csv",
+      "Dali905_File16_Benchmark/verified/BASE/solve.log"
+    ]
+  },
+  "result_sources": {
+    "BASE": [
+      {
+        "path": "Dali905_File16_Benchmark/verified/BASE/result.json",
+        "sha256": "3ad20d130faf2aa076d54807124c22a5cdb9878b668d1683a2e443fb982c86f2",
+        "bytes": 1123
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/BASE/replay.json",
+        "sha256": "9ee2ac09933be95cebf087047ea01419bedd87c673f9d614ded36db602abed77",
+        "bytes": 215
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/BASE/model.mps",
+        "sha256": "4a205db38e68c432137773eb9e4fc5d67313dc3fcf44c5deb515947cd6f84eb3",
+        "bytes": 2265548
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/BASE/proxy.mat",
+        "sha256": "cbc22beb2ccb95e40f22689d1ad94d6606065248a8228c139d76c119c472587c",
+        "bytes": 372862
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/BASE/ac.mat",
+        "sha256": "ad372e792609ff9677ef55312e1bf0964aeedb8364e00bb711c1ab7c0c476927",
+        "bytes": 3797475
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/BASE/ac_generators.csv",
+        "sha256": "d98c35cbeb7c4c1e1227e97293f4c743a56972bf137f142e7260fef1e884da1e",
+        "bytes": 8834
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/BASE/ac_branches.csv",
+        "sha256": "b73961072fb8fe7cf1788c09b095ee65e8b7862bd92a0d3403d5afad2d0367aa",
+        "bytes": 73496
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/BASE/solve.log",
+        "sha256": "be790f2c5ca54e872517e3202ad715c98475729b0fc97c8de11a6864b04c8a7e",
+        "bytes": 11908
+      }
+    ],
+    "Q1": [
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q1/result.json",
+        "sha256": "b55df45cd6147414b27ebba40e0f9734c4f173f7b503c8cba542a6f68e8aba2a",
+        "bytes": 1561
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q1/replay.json",
+        "sha256": "5374041b6bbd5046b83f6d6c9d87ce9a6cb987cd5c564ee7f904638a0aa52fc6",
+        "bytes": 215
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q1/model.mps",
+        "sha256": "6d0d14c92e361f3096273151329c41ab451efba967e2c8c0ac574adb9361a1f5",
+        "bytes": 2266542
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q1/proxy.mat",
+        "sha256": "86eb16828dba135a0d1cb18bc181399cdef6e9dba9150264e92943c0c073ff29",
+        "bytes": 372753
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q1/ac.mat",
+        "sha256": "1f21ff9b1e1c37b05d8e94fb35f76607797e5cba57e001067b7cf7174ff9a80f",
+        "bytes": 4642211
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q1/ac_generators.csv",
+        "sha256": "9af41e5dc4ed92850bcdbfdff74dc8f78eee7e401d748c68efd07bd8b5a71496",
+        "bytes": 8853
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q1/ac_branches.csv",
+        "sha256": "fcaadaa91ef3faf8a926e82156b9e163ce37cacac97f594ec0fdae3eedfd7217",
+        "bytes": 73593
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q1/solve.log",
+        "sha256": "92583e5d82e8ad93c63cfc3b773cb1b161c8e4afa7e6e3b4e9195f484cff3bb6",
+        "bytes": 16795
+      }
+    ],
+    "Q2": [
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q2/result.json",
+        "sha256": "6110cd2c1ce0d336341d06f33b8e90efb4da7a761f1fbc0180f49d02677ea4c1",
+        "bytes": 1131
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q2/replay.json",
+        "sha256": "1904fad174735584bb162d1ea4490d4c9c1757a914e54bc5336e4207e56e75b0",
+        "bytes": 212
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q2/model.mps",
+        "sha256": "b6efc49abb50cfd1f9350b53ea029dda6df61c1429e9b5d6e28f3942b282c58c",
+        "bytes": 2260826
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q2/proxy.mat",
+        "sha256": "61462414e80ccf7e330bb296e4e1d690b1db6109ac0c3e1bfa1fc7f5f336fea0",
+        "bytes": 372887
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q2/ac.mat",
+        "sha256": "1a3805d0bf4ac7b1e27835b1e41fe10b0490b6972736b56c0d66f2fde8dd5482",
+        "bytes": 3818843
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q2/ac_generators.csv",
+        "sha256": "57d3027a837ef714edbb17a2a103bbac70de8590aee636a183e7139655c2a926",
+        "bytes": 8853
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q2/ac_branches.csv",
+        "sha256": "ef767ba6fb038e7d10947b04416cfa5b150e6e58ced9a8207591ba39ef6f2eea",
+        "bytes": 73662
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q2/solve.log",
+        "sha256": "e8d7f25d4e221bd0841555239816584f0cdc59342ecbf2f03a30842c55489ca3",
+        "bytes": 10908
+      }
+    ],
+    "Q3": [
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q3/result.json",
+        "sha256": "930b2723b8a4d405b6f5e8fab91c7272869ea1a07859c2adc8de40c4d564dbea",
+        "bytes": 1511
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q3/replay.json",
+        "sha256": "f0dc51911799d44e3fc6d80e7da9f999605732235a8b14d4a32d2756bb530390",
+        "bytes": 215
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q3/model.mps",
+        "sha256": "fe5badadab511cc3ac3d4f0f94772ccb93f2ede6163dbfa6c07257817dd001e3",
+        "bytes": 2265857
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q3/proxy.mat",
+        "sha256": "85c2d1ad5b0f3556874b6d2db00601b8c39c0c5041fd4759b46ac131727eacd5",
+        "bytes": 372713
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q3/ac.mat",
+        "sha256": "7040e8511b46a50d5404625c7ff12f334a5c456c342de107e413b5dbef22076b",
+        "bytes": 3801580
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q3/ac_generators.csv",
+        "sha256": "baefe61c59e5e36eaf038a9215bff60dcc06325e11cd08ef449ea30ae50e9409",
+        "bytes": 8863
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q3/ac_branches.csv",
+        "sha256": "22810df00ee1a5ff859b91d4c5a6356e7e315bc37bc3c65f8a86e25f04e6d95d",
+        "bytes": 73305
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q3/solve.log",
+        "sha256": "6993f5bdfd95128e7dbe27edd3e4818b688286e14bde1c1997e2e4d12c13d3cd",
+        "bytes": 10711
+      }
+    ],
+    "Q4": [
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q4/result.json",
+        "sha256": "4593b3174902e1ef1723dee0b28a1ef553ed37fefa4c56a3b8bbac625a1c67ca",
+        "bytes": 1721
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q4/replay.json",
+        "sha256": "74f3c71cedfe70663b38e4451b525e6855573118eb6ea9ac132bbfd16f8a1068",
+        "bytes": 214
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q4/model.mps",
+        "sha256": "6d5e95e41748f1a5c9f3ccc6a47c1505df38be8c3d206d437ca84b351b938966",
+        "bytes": 2266482
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q4/proxy.mat",
+        "sha256": "21fcdd3b7c202aa7b13dd199dad17f3ae2686428711ab8c3aa47ded74a7f9731",
+        "bytes": 375948
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q4/ac.mat",
+        "sha256": "a845d6338a54a282a4b5768c36b1f681a1880c25462ef56c740f65408c794f5b",
+        "bytes": 4937027
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q4/ac_generators.csv",
+        "sha256": "8238819c361beff9a4516299ae3f229edbf213b08236ac3e2b3b0506445a9cf5",
+        "bytes": 8860
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q4/ac_branches.csv",
+        "sha256": "699c274feac4e96b270ec54f528096ed5b8e4732a2218aed20e085346779c730",
+        "bytes": 73682
+      },
+      {
+        "path": "Dali905_File16_Benchmark/verified/Q4/solve.log",
+        "sha256": "35da54560c3fd6b46529e796ee4be23efa0f30f306268400cee3befeaf0d8aef",
+        "bytes": 10780
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "Q1",
+      "level": "L-Pro",
+      "title": "新能源大发与线路重载消除",
+      "business_type": "新能源大发",
+      "prompt": "11点新能源大发，235号线负载率已到89.21%，请把81号机组从当前实发调减1 MW，将该线负载率控制在80%以内，尽量少弃电。",
+      "original_prompt": "11点整，新能源大发，235号线路负载率已达89.21%，超过80%警戒线，请把81号机组出力下调1 MW，消除告警并尽量减少弃电。",
+      "aliases": [
+        "11点整，新能源大发，235号线路负载率已达89.21%，超过80%警戒线，请把81号机组出力下调1 MW，消除告警并尽量减少弃电。"
+      ],
+      "clarifications": {
+        "新能源机组与断面": "本题把原 Gen 表第81、82行作为新能源机组，两台可发和调令前实发都为6 MW；在原 equivalent_v1 上覆盖这两项出力做指令前交流潮流，其他负荷沿用原断面。新能源正常可调区间为0至各自可发上限。此为预实验场景输入。",
+        "下调口径": "81号机组从下令前实发精确下调1 MW，在本断面执行定值；82号机组可在允许范围内响应。其他有功权限按 P0，边界平衡机可调。",
+        "负载率": "取235号线路两端有功绝对值的较大者，除以该线路的预实验额定有功值，再乘100%。额定有功按首端额定kV乘源额定电流A乘根号3除以1000折算，取参考功率因数1。两端监控均为硬上限，235保持投运；其他热稳限额沿用 P0。",
+        "弃电目标": "在原目标增加10个目标单位/MWh乘以两台新能源的总弃电量，弃电量为可发减实际出力的总和乘0.25小时；10是试验权重。交流再调度中允许新能源出力变化后，以所有在线机组总有功计网损项，固定负荷对应的常量在汇报时扣除。",
+        "调减、限发上限与装机比例怎么区分": "本题的“调减1 MW”以81号机组下令前实发6 MW为基点，调后按定值执行。若收到“出力不超过P MW”，P是允许上限；若收到“按装机的r%控制”，应先确定适用机组与装机容量，再计算出力上限。本题采用减量口径。",
+        "235号线是否代表多线路断面，80%如何核对": "本题监控235号线路两端有功绝对值的较大者，80%作用于试验额定有功值。若调令点名断面，应另行提供成员支路、计量端、正方向、权重和断面限额。",
+        "解除限发与时长": "本题算11点调令生效后的一个断面，按15分钟折算弃电量。若要评价解除后的运行效果，需另给解除时刻及其后可发功率和负荷。"
+      },
+      "reference_result": {
+        "id": "Q1",
+        "source_sha256": "85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c",
+        "status": "optimal",
+        "proxy_objective": 193.1850621239144,
+        "relative_gap": 5.4085017815868874e-09,
+        "ac_score": 190.28237605147956,
+        "ac_loss_mw": 115.3945577237491,
+        "ac_voltage_violation_pu": 0.7488781832773045,
+        "maintenance": [],
+        "optional_open": 153,
+        "candidates": [
+          17,
+          25,
+          26,
+          33,
+          34,
+          43,
+          56,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          244,
+          245,
+          274,
+          275,
+          369,
+          370,
+          375,
+          376,
+          427,
+          428,
+          429,
+          446,
+          447
+        ],
+        "binary_count": 28,
+        "variable_count": 6172,
+        "row_count": 10129,
+        "max_mismatch_mw": 4.134350129955666e-05,
+        "max_mismatch_mvar": 0.0004718946269126334,
+        "islands": 1,
+        "ac_switch_score": 0.01,
+        "period_hours": 0.25,
+        "alarm_before_pct": 89.20839677463131,
+        "alarm_after_pct": 79.9999972687082,
+        "alarm_rating_mw": 18.186533540094988,
+        "alarm_cap_mw": 14.549226832075991,
+        "before_pg_mw": [
+          6,
+          6
+        ],
+        "after_pg_mw": [
+          5,
+          5.325311536558296
+        ],
+        "renewable_available_mw": 12,
+        "renewable_used_mw": 10.325311536558296,
+        "spill_mwh": 0.4186721158604261,
+        "consumption_pct": 86.04426280465246,
+        "spill_score": 4.186721158604261,
+        "ac_total_score": 194.4790972100838,
+        "ac_effective_thermal_excess": 0,
+        "ac_gen_bound_excess": 3.552713678800501e-15,
+        "proxy_max_row_residual": 1.7474466318390114e-11,
+        "matpower_version": "8.0",
+        "matlab_version": "9.13.0.2049777 (R2022b)"
+      },
+      "replay": {
+        "model_match": true,
+        "status_match": true,
+        "objective_match": true,
+        "decisions_match": true,
+        "reported_match": true,
+        "pass": true,
+        "detail": "",
+        "max_reference_violation": 1.7474466318390114e-11
+      },
+      "verified_checks": {
+        "verification_kind": "stored_solution_recalculation",
+        "description": "本次从附件保存的代理矩阵与解向量重算残差和目标，并核对结果 JSON 与 CSV；没有重新运行 COPT 或交流优化。",
+        "copt_executed_in_this_update": false,
+        "acopf_executed_in_this_update": false,
+        "matrix": {
+          "row_count": 10129,
+          "variable_count": 6172,
+          "nonzero_count": 30640,
+          "binary_count": 28,
+          "max_row_residual": 1.7474466318390114e-11,
+          "max_bound_residual": 0.0,
+          "max_integer_residual": 0.0,
+          "objective_recomputed": 193.1850621239145,
+          "objective_difference": 8.526512829121202e-14,
+          "residual_check_pass": true
+        },
+        "report_consistency": {
+          "ac_total_score_identity": true,
+          "generator_csv_matches": true,
+          "section_csv_matches": true,
+          "full_generator_rows": 237,
+          "full_branch_rows": 1000
+        },
+        "source_ac_checks": {
+          "islands": 1,
+          "max_mismatch_mw": 4.134350129955666e-05,
+          "max_mismatch_mvar": 0.0004718946269126334,
+          "effective_thermal_excess": 0.0,
+          "generator_bound_excess": 3.552713678800501e-15,
+          "power_balance_limit": 0.01,
+          "equipment_excess_limit": 0.01,
+          "passed_recorded_hard_checks": true,
+          "soft_voltage_violation_pu": 0.7488781832773045,
+          "soft_voltage_note": "电压采用软约束，越限量计入惩罚；硬约束回代通过不表示所有电压均在额定范围内。"
+        },
+        "source_paths": [
+          "Dali905_File16_Benchmark/verified/Q1/proxy.mat",
+          "Dali905_File16_Benchmark/verified/Q1/result.json",
+          "Dali905_File16_Benchmark/verified/Q1/ac_generators.csv",
+          "Dali905_File16_Benchmark/verified/Q1/ac_branches.csv",
+          "Dali905_File16_Benchmark/verified/Q1/replay.json"
+        ]
+      },
+      "source_paths": [
+        "Dali905_File16_Benchmark/tasks/Q1.txt",
+        "Dali905_File16_Benchmark/tasks/clarifications.json",
+        "Dali905_File16_Benchmark/reference/study_case.m",
+        "Dali905_File16_Benchmark/reference/run_study.m",
+        "Dali905_File16_Benchmark/reference/dali_ots_copt.m",
+        "Dali905_File16_Benchmark/verified/Q1/result.json",
+        "Dali905_File16_Benchmark/verified/Q1/replay.json",
+        "Dali905_File16_Benchmark/verified/Q1/model.mps",
+        "Dali905_File16_Benchmark/verified/Q1/proxy.mat",
+        "Dali905_File16_Benchmark/verified/Q1/ac.mat",
+        "Dali905_File16_Benchmark/verified/Q1/ac_generators.csv",
+        "Dali905_File16_Benchmark/verified/Q1/ac_branches.csv",
+        "Dali905_File16_Benchmark/verified/Q1/solve.log"
+      ],
+      "result_csv": {
+        "selection": "关键设备摘录；完整表在原附件 verified 对应目录。",
+        "generators": [
+          {
+            "gen_row": 81,
+            "bus": 236,
+            "online": 1,
+            "pg_mw": 5,
+            "qg_mvar": -1.07723837471929
+          },
+          {
+            "gen_row": 82,
+            "bus": 236,
+            "online": 1,
+            "pg_mw": 5.3253115365583,
+            "qg_mvar": -1.07723837471929
+          }
+        ],
+        "branches": [
+          {
+            "line_row": 153,
+            "online": 0,
+            "pf_mw": 0,
+            "pt_mw": 0,
+            "qf_mvar": 0,
+            "qt_mvar": 0
+          },
+          {
+            "line_row": 190,
+            "online": 1,
+            "pf_mw": 5.7751765679495,
+            "pt_mw": -5.48125721331767,
+            "qf_mvar": -11.405549994898,
+            "qt_mvar": 12.09973119901
+          },
+          {
+            "line_row": 191,
+            "online": 1,
+            "pf_mw": 8.47486032761872,
+            "pt_mw": -8.43326174305733,
+            "qf_mvar": 2.09396446292858,
+            "qt_mvar": -1.99572087471195
+          },
+          {
+            "line_row": 235,
+            "online": 1,
+            "pf_mw": -14.5166578025199,
+            "pt_mw": 14.5492263353487,
+            "qf_mvar": 8.82846043482913,
+            "qt_mvar": -8.79026900667803
+          },
+          {
+            "line_row": 428,
+            "online": 1,
+            "pf_mw": -173.09002546054,
+            "pt_mw": 173.153245572344,
+            "qf_mvar": 4.81456286639046,
+            "qt_mvar": -3.11234658501681
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q2",
+      "level": "L-Pro",
+      "title": "线路检修与运行方式调整",
+      "business_type": "线路检修",
+      "prompt": "下午2点，428号线路因检修退出运行，请按检修后的接线重算潮流并调整全网运行方式。",
+      "original_prompt": "下午2点，428号线路检修停运，重新计算潮流，调整全网运行方式。",
+      "aliases": [
+        "下午2点，428号线路检修停运，重新计算潮流，调整全网运行方式。"
+      ],
+      "clarifications": {
+        "检修执行": "428号线从本断面开始即停运，先对检修拓扑求固定拓扑 AC-OPF，再以所得交流解为线性化基点构建 COPT 代理模型。检修不占主动开断名额，也不收主动开断费。",
+        "候选集与目标": "在检修后的网络重新计算桥和允许候选线，再选择至多一条主动开断。机组权限、目标以及其他热稳限额沿用 P0；本题没有新能源出力覆盖或弃电惩罚。",
+        "检修后可否转供或切负荷": "本题要求全量供给给定负荷，允许按原规则再主动开断至多一条候选线，机组按已有权限调整。显式转移负荷需另给供电分区、可转供容量和允许动作。",
+        "检修遇到延期或提前恢复怎么办": "本题考核14点检修已生效时的拓扑。涉及延期或恢复的调令，需另外给出变更生效时刻、分时段设备状态和输入数据。",
+        "邻线控制值与限时过载怎么处理": "本题其余投运设备执行基准模型的有效热稳限额。另行指定的邻线电流上限、应急额定值、容许持续时间和恢复条件都需要单独给出。"
+      },
+      "reference_result": {
+        "id": "Q2",
+        "source_sha256": "85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c",
+        "status": "optimal",
+        "proxy_objective": 189.17635137312445,
+        "relative_gap": 7.760314627383188e-09,
+        "ac_score": 190.43521581877565,
+        "ac_loss_mw": 115.8801928386329,
+        "ac_voltage_violation_pu": 0.7455502298014274,
+        "maintenance": 428,
+        "optional_open": 153,
+        "candidates": [
+          17,
+          25,
+          26,
+          33,
+          34,
+          43,
+          56,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          244,
+          245,
+          274,
+          275,
+          369,
+          370,
+          375,
+          376,
+          427,
+          429,
+          446,
+          447
+        ],
+        "binary_count": 27,
+        "variable_count": 6169,
+        "row_count": 10104,
+        "max_mismatch_mw": 1.538102886097792e-05,
+        "max_mismatch_mvar": 0.00017605933976677646,
+        "islands": 1,
+        "ac_switch_score": 0.01,
+        "period_hours": 0.25,
+        "spill_score": 0,
+        "ac_total_score": 190.44521581877564,
+        "ac_effective_thermal_excess": 0,
+        "ac_gen_bound_excess": 3.552713678800501e-15,
+        "proxy_max_row_residual": 2.16139548694132e-09,
+        "matpower_version": "8.0",
+        "matlab_version": "9.13.0.2049777 (R2022b)"
+      },
+      "replay": {
+        "model_match": true,
+        "status_match": true,
+        "objective_match": true,
+        "decisions_match": true,
+        "reported_match": true,
+        "pass": true,
+        "detail": "",
+        "max_reference_violation": 2.16139548694132e-09
+      },
+      "verified_checks": {
+        "verification_kind": "stored_solution_recalculation",
+        "description": "本次从附件保存的代理矩阵与解向量重算残差和目标，并核对结果 JSON 与 CSV；没有重新运行 COPT 或交流优化。",
+        "copt_executed_in_this_update": false,
+        "acopf_executed_in_this_update": false,
+        "matrix": {
+          "row_count": 10104,
+          "variable_count": 6169,
+          "nonzero_count": 30555,
+          "binary_count": 27,
+          "max_row_residual": 2.16139548694132e-09,
+          "max_bound_residual": 0.0,
+          "max_integer_residual": 0.0,
+          "objective_recomputed": 189.1763513731244,
+          "objective_difference": 5.684341886080802e-14,
+          "residual_check_pass": true
+        },
+        "report_consistency": {
+          "ac_total_score_identity": true,
+          "generator_csv_matches": true,
+          "section_csv_matches": true,
+          "full_generator_rows": 237,
+          "full_branch_rows": 1000
+        },
+        "source_ac_checks": {
+          "islands": 1,
+          "max_mismatch_mw": 1.538102886097792e-05,
+          "max_mismatch_mvar": 0.00017605933976677646,
+          "effective_thermal_excess": 0.0,
+          "generator_bound_excess": 3.552713678800501e-15,
+          "power_balance_limit": 0.01,
+          "equipment_excess_limit": 0.01,
+          "passed_recorded_hard_checks": true,
+          "soft_voltage_violation_pu": 0.7455502298014274,
+          "soft_voltage_note": "电压采用软约束，越限量计入惩罚；硬约束回代通过不表示所有电压均在额定范围内。"
+        },
+        "source_paths": [
+          "Dali905_File16_Benchmark/verified/Q2/proxy.mat",
+          "Dali905_File16_Benchmark/verified/Q2/result.json",
+          "Dali905_File16_Benchmark/verified/Q2/ac_generators.csv",
+          "Dali905_File16_Benchmark/verified/Q2/ac_branches.csv",
+          "Dali905_File16_Benchmark/verified/Q2/replay.json"
+        ]
+      },
+      "source_paths": [
+        "Dali905_File16_Benchmark/tasks/Q2.txt",
+        "Dali905_File16_Benchmark/tasks/clarifications.json",
+        "Dali905_File16_Benchmark/reference/study_case.m",
+        "Dali905_File16_Benchmark/reference/run_study.m",
+        "Dali905_File16_Benchmark/reference/dali_ots_copt.m",
+        "Dali905_File16_Benchmark/verified/Q2/result.json",
+        "Dali905_File16_Benchmark/verified/Q2/replay.json",
+        "Dali905_File16_Benchmark/verified/Q2/model.mps",
+        "Dali905_File16_Benchmark/verified/Q2/proxy.mat",
+        "Dali905_File16_Benchmark/verified/Q2/ac.mat",
+        "Dali905_File16_Benchmark/verified/Q2/ac_generators.csv",
+        "Dali905_File16_Benchmark/verified/Q2/ac_branches.csv",
+        "Dali905_File16_Benchmark/verified/Q2/solve.log"
+      ],
+      "result_csv": {
+        "selection": "关键设备摘录；完整表在原附件 verified 对应目录。",
+        "generators": [
+          {
+            "gen_row": 81,
+            "bus": 236,
+            "online": 1,
+            "pg_mw": 3.1815,
+            "qg_mvar": -0.458712919328781
+          },
+          {
+            "gen_row": 82,
+            "bus": 236,
+            "online": 1,
+            "pg_mw": 5.103,
+            "qg_mvar": -1.01180390398089
+          }
+        ],
+        "branches": [
+          {
+            "line_row": 153,
+            "online": 0,
+            "pf_mw": 0,
+            "pt_mw": 0,
+            "qf_mvar": 0,
+            "qt_mvar": 0
+          },
+          {
+            "line_row": 190,
+            "online": 1,
+            "pf_mw": 3.74090599369249,
+            "pt_mw": -3.49251550717474,
+            "qf_mvar": -11.1266795717584,
+            "qt_mvar": 11.7133303121864
+          },
+          {
+            "line_row": 191,
+            "online": 1,
+            "pf_mw": 8.47500316332316,
+            "pt_mw": -8.43330321981557,
+            "qf_mvar": 2.09484297097639,
+            "qt_mvar": -1.99636000282227
+          },
+          {
+            "line_row": 235,
+            "online": 1,
+            "pf_mw": -12.4825301568136,
+            "pt_mw": 12.5084149994458,
+            "qf_mvar": 8.54871160052859,
+            "qt_mvar": -8.51835778898948
+          },
+          {
+            "line_row": 428,
+            "online": 0,
+            "pf_mw": 0,
+            "pt_mw": 0,
+            "qf_mvar": 0,
+            "qt_mvar": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q3",
+      "level": "L-Pro",
+      "title": "机组群按装机比例限发",
+      "business_type": "机组群按装机比例限发",
+      "prompt": "11点整，81号、82号新能源机组合计按两台总装机的55%限发，组内出力可调，尽量少弃电。",
+      "original_prompt": "11点整，81号、82号新能源机组合计按两台总装机的55%限发，组内出力可调，尽量少弃电。",
+      "aliases": [],
+      "clarifications": {
+        "新能源机组和可发功率": "按 Gen 源表行号，81、82 号在本题定义为新能源，两台各可发 6 MW，调令前实发各为 6 MW；先以该实发覆盖原断面并计算调令前潮流。每台调整范围为 0 至 6 MW，其余机组按原基准权限。该组在同一母线，允许在各自边界内分配合计出力。",
+        "装机和55%的含义": "两台机组各装机 10 MW，55% 作用于 20 MW 合计装机，表示两台有功之和的硬上限。每台按各自可发边界自由分配，题目没有指定单机调减量或单机百分比配额。",
+        "目标和线路要求": "采用 P0 目标，另按可发减实际出力计算弃电，按 0.25 小时换算电量、每 MWh 计 10 个目标单位。按原候选规则至多再主动开断一条；连续出力和允许的开断选择均由求解器决定。本题所有投运线路执行原有热稳限额。",
+        "汇报字段": "group_installed_mw、group_cap_pct、group_limit_mw 分别为总装机、百分数和合计上限。用 before_pg_mw、after_pg_mw 按机组行号顺序报告两台出力；并报 renewable_available_mw、renewable_used_mw、spill_mwh、consumption_pct、spill_score 和原公共字段。"
+      },
+      "reference_result": {
+        "id": "Q3",
+        "source_sha256": "85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c",
+        "status": "optimal",
+        "proxy_objective": 191.50240804641055,
+        "relative_gap": 7.430683089616793e-09,
+        "ac_score": 190.29395911809206,
+        "ac_loss_mw": 115.40561917578637,
+        "ac_voltage_violation_pu": 0.7488833994230569,
+        "maintenance": [],
+        "optional_open": 153,
+        "candidates": [
+          17,
+          25,
+          26,
+          33,
+          34,
+          43,
+          56,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          244,
+          245,
+          274,
+          275,
+          369,
+          370,
+          375,
+          376,
+          427,
+          428,
+          429,
+          446,
+          447
+        ],
+        "binary_count": 28,
+        "variable_count": 6172,
+        "row_count": 10128,
+        "max_mismatch_mw": 4.0470073658926964e-05,
+        "max_mismatch_mvar": 0.0004619067215608924,
+        "islands": 1,
+        "ac_switch_score": 0.01,
+        "period_hours": 0.25,
+        "before_pg_mw": [
+          6,
+          6
+        ],
+        "after_pg_mw": [
+          5.4999998535073695,
+          5.4999998535074175
+        ],
+        "renewable_available_mw": 12,
+        "renewable_used_mw": 10.999999707014787,
+        "spill_mwh": 0.25000007324630324,
+        "consumption_pct": 91.66666422512323,
+        "spill_score": 2.5000007324630324,
+        "group_installed_mw": 20,
+        "group_cap_pct": 55.00000000000001,
+        "group_limit_mw": 11,
+        "ac_total_score": 192.8039598505551,
+        "ac_effective_thermal_excess": 0,
+        "ac_gen_bound_excess": 3.552713678800501e-15,
+        "proxy_max_row_residual": 2.828010048361307e-11,
+        "matpower_version": "8.0",
+        "matlab_version": "9.13.0.2049777 (R2022b)"
+      },
+      "replay": {
+        "model_match": true,
+        "status_match": true,
+        "objective_match": true,
+        "decisions_match": true,
+        "reported_match": true,
+        "pass": true,
+        "detail": "",
+        "max_reference_violation": 2.828010048361307e-11
+      },
+      "verified_checks": {
+        "verification_kind": "stored_solution_recalculation",
+        "description": "本次从附件保存的代理矩阵与解向量重算残差和目标，并核对结果 JSON 与 CSV；没有重新运行 COPT 或交流优化。",
+        "copt_executed_in_this_update": false,
+        "acopf_executed_in_this_update": false,
+        "matrix": {
+          "row_count": 10128,
+          "variable_count": 6172,
+          "nonzero_count": 30641,
+          "binary_count": 28,
+          "max_row_residual": 2.828010048361307e-11,
+          "max_bound_residual": 0.0,
+          "max_integer_residual": 0.0,
+          "objective_recomputed": 191.50240804641047,
+          "objective_difference": 8.526512829121202e-14,
+          "residual_check_pass": true
+        },
+        "report_consistency": {
+          "ac_total_score_identity": true,
+          "generator_csv_matches": true,
+          "section_csv_matches": true,
+          "full_generator_rows": 237,
+          "full_branch_rows": 1000
+        },
+        "source_ac_checks": {
+          "islands": 1,
+          "max_mismatch_mw": 4.0470073658926964e-05,
+          "max_mismatch_mvar": 0.0004619067215608924,
+          "effective_thermal_excess": 0.0,
+          "generator_bound_excess": 3.552713678800501e-15,
+          "power_balance_limit": 0.01,
+          "equipment_excess_limit": 0.01,
+          "passed_recorded_hard_checks": true,
+          "soft_voltage_violation_pu": 0.7488833994230569,
+          "soft_voltage_note": "电压采用软约束，越限量计入惩罚；硬约束回代通过不表示所有电压均在额定范围内。"
+        },
+        "source_paths": [
+          "Dali905_File16_Benchmark/verified/Q3/proxy.mat",
+          "Dali905_File16_Benchmark/verified/Q3/result.json",
+          "Dali905_File16_Benchmark/verified/Q3/ac_generators.csv",
+          "Dali905_File16_Benchmark/verified/Q3/ac_branches.csv",
+          "Dali905_File16_Benchmark/verified/Q3/replay.json"
+        ]
+      },
+      "source_paths": [
+        "Dali905_File16_Benchmark/tasks/Q3.txt",
+        "Dali905_File16_Benchmark/tasks/clarifications.json",
+        "Dali905_File16_Benchmark/reference/study_case.m",
+        "Dali905_File16_Benchmark/reference/run_study.m",
+        "Dali905_File16_Benchmark/reference/dali_ots_copt.m",
+        "Dali905_File16_Benchmark/verified/Q3/result.json",
+        "Dali905_File16_Benchmark/verified/Q3/replay.json",
+        "Dali905_File16_Benchmark/verified/Q3/model.mps",
+        "Dali905_File16_Benchmark/verified/Q3/proxy.mat",
+        "Dali905_File16_Benchmark/verified/Q3/ac.mat",
+        "Dali905_File16_Benchmark/verified/Q3/ac_generators.csv",
+        "Dali905_File16_Benchmark/verified/Q3/ac_branches.csv",
+        "Dali905_File16_Benchmark/verified/Q3/solve.log"
+      ],
+      "result_csv": {
+        "selection": "关键设备摘录；完整表在原附件 verified 对应目录。",
+        "generators": [
+          {
+            "gen_row": 81,
+            "bus": 236,
+            "online": 1,
+            "pg_mw": 5.49999985350737,
+            "qg_mvar": -1.0487995281669
+          },
+          {
+            "gen_row": 82,
+            "bus": 236,
+            "online": 1,
+            "pg_mw": 5.49999985350742,
+            "qg_mvar": -1.0487995281669
+          }
+        ],
+        "branches": [
+          {
+            "line_row": 153,
+            "online": 0,
+            "pf_mw": 0,
+            "pt_mw": 0,
+            "qf_mvar": 0,
+            "qt_mvar": 0
+          },
+          {
+            "line_row": 190,
+            "online": 1,
+            "pf_mw": 6.44827273072623,
+            "pt_mw": -6.14562879705399,
+            "qf_mvar": -11.2918574655276,
+            "qt_mvar": 12.0066444538052
+          },
+          {
+            "line_row": 191,
+            "online": 1,
+            "pf_mw": 8.4745701450063,
+            "pt_mw": -8.43317394612269,
+            "qf_mvar": 2.09221109960508,
+            "qt_mvar": -1.99444548667048
+          },
+          {
+            "line_row": 235,
+            "online": 1,
+            "pf_mw": -15.1894534397299,
+            "pt_mw": 15.2238924210383,
+            "qf_mvar": 8.71651062457865,
+            "qt_mvar": -8.67612581857113
+          },
+          {
+            "line_row": 428,
+            "online": 1,
+            "pf_mw": -173.375990460647,
+            "pt_mw": 173.439419105722,
+            "qf_mvar": 4.79885748263571,
+            "qt_mvar": -3.09102639421818
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q4",
+      "level": "L-Pro",
+      "title": "多线路断面有向潮流控制",
+      "business_type": "多线路断面有向潮流控制",
+      "prompt": "11点整，190号线和191号线组成的送出断面要压到14 MW以内，请调整运行方式并尽量少弃电。",
+      "original_prompt": "11点整，190号线和191号线组成的送出断面要压到14 MW以内，请调整运行方式并尽量少弃电。",
+      "aliases": [],
+      "clarifications": {
+        "断面成员、计量和方向": "由 Branch 源表第 190、191 行组成，两线保持投运，取各线首端有功 PF，以从母线 204 向外送出为正，两个权重均为 +1。",
+        "约束边界": "对两条线的有向有功代数和设单侧上限 14 MW，原各线热稳限额同时有效。初始负载和分量由调度前交流潮流计算。",
+        "调度资源和初始实发": "按 Gen 源表行号，81、82 号在本题定义为新能源，两台各可发 6 MW，调令前实发各为 6 MW；先以该实发覆盖原断面并计算调令前潮流。每台调整范围为 0 至 6 MW，其余机组按原基准权限。该组在同一母线，允许在各自边界内分配合计出力。",
+        "弃电及其他约束": "采用 P0 目标，另按可发减实际出力计算弃电，按 0.25 小时换算电量、每 MWh 计 10 个目标单位。按原候选规则至多再主动开断一条；连续出力和允许的开断选择均由求解器决定。 本题不设置按装机比例的机组群限发约束。",
+        "汇报字段": "section_rows、section_before_components_mw、section_after_components_mw 按 190、191 顺序列示；section_before_mw、section_after_mw、section_limit_mw 表示两线调整前后合计及断面上限。另报 before_pg_mw、after_pg_mw、renewable_available_mw、renewable_used_mw、spill_mwh、consumption_pct、spill_score 和原公共字段。"
+      },
+      "reference_result": {
+        "id": "Q4",
+        "source_sha256": "85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c",
+        "status": "optimal",
+        "proxy_objective": 193.80103496211433,
+        "relative_gap": 0,
+        "ac_score": 190.2813381072047,
+        "ac_loss_mw": 115.45398701326641,
+        "ac_voltage_violation_pu": 0.748273510939383,
+        "maintenance": [],
+        "optional_open": 153,
+        "candidates": [
+          17,
+          25,
+          26,
+          33,
+          34,
+          43,
+          56,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          244,
+          245,
+          274,
+          275,
+          369,
+          370,
+          375,
+          376,
+          427,
+          428,
+          429,
+          446,
+          447
+        ],
+        "binary_count": 28,
+        "variable_count": 6172,
+        "row_count": 10128,
+        "max_mismatch_mw": 8.951830399867022e-06,
+        "max_mismatch_mvar": 0.0001024544587054782,
+        "islands": 1,
+        "ac_switch_score": 0.01,
+        "period_hours": 0.25,
+        "before_pg_mw": [
+          6,
+          6
+        ],
+        "after_pg_mw": [
+          5.038631155038219,
+          5.038631155038219
+        ],
+        "renewable_available_mw": 12,
+        "renewable_used_mw": 10.077262310076438,
+        "spill_mwh": 0.4806844224808904,
+        "consumption_pct": 83.97718591730366,
+        "spill_score": 4.806844224808904,
+        "section_rows": [
+          190,
+          191
+        ],
+        "section_limit_mw": 14,
+        "section_before_components_mw": [
+          7.463697173419316,
+          8.466255821231371
+        ],
+        "section_after_components_mw": [
+          5.523894315567225,
+          8.476104260887784
+        ],
+        "section_before_mw": 15.929952994650687,
+        "section_after_mw": 13.99999857645501,
+        "ac_total_score": 195.0981823320136,
+        "ac_effective_thermal_excess": 0,
+        "ac_gen_bound_excess": 3.552713678800501e-15,
+        "proxy_max_row_residual": 6.697334505446732e-09,
+        "matpower_version": "8.0",
+        "matlab_version": "9.13.0.2049777 (R2022b)"
+      },
+      "replay": {
+        "model_match": true,
+        "status_match": true,
+        "objective_match": true,
+        "decisions_match": true,
+        "reported_match": true,
+        "pass": true,
+        "detail": "",
+        "max_reference_violation": 6.697334505446732e-09
+      },
+      "verified_checks": {
+        "verification_kind": "stored_solution_recalculation",
+        "description": "本次从附件保存的代理矩阵与解向量重算残差和目标，并核对结果 JSON 与 CSV；没有重新运行 COPT 或交流优化。",
+        "copt_executed_in_this_update": false,
+        "acopf_executed_in_this_update": false,
+        "matrix": {
+          "row_count": 10128,
+          "variable_count": 6172,
+          "nonzero_count": 30625,
+          "binary_count": 28,
+          "max_row_residual": 6.697334505446732e-09,
+          "max_bound_residual": 4.8881446496118754e-11,
+          "max_integer_residual": 0.0,
+          "objective_recomputed": 193.8010349621143,
+          "objective_difference": 2.842170943040401e-14,
+          "residual_check_pass": true
+        },
+        "report_consistency": {
+          "ac_total_score_identity": true,
+          "generator_csv_matches": true,
+          "section_csv_matches": true,
+          "full_generator_rows": 237,
+          "full_branch_rows": 1000
+        },
+        "source_ac_checks": {
+          "islands": 1,
+          "max_mismatch_mw": 8.951830399867022e-06,
+          "max_mismatch_mvar": 0.0001024544587054782,
+          "effective_thermal_excess": 0.0,
+          "generator_bound_excess": 3.552713678800501e-15,
+          "power_balance_limit": 0.01,
+          "equipment_excess_limit": 0.01,
+          "passed_recorded_hard_checks": true,
+          "soft_voltage_violation_pu": 0.748273510939383,
+          "soft_voltage_note": "电压采用软约束，越限量计入惩罚；硬约束回代通过不表示所有电压均在额定范围内。"
+        },
+        "source_paths": [
+          "Dali905_File16_Benchmark/verified/Q4/proxy.mat",
+          "Dali905_File16_Benchmark/verified/Q4/result.json",
+          "Dali905_File16_Benchmark/verified/Q4/ac_generators.csv",
+          "Dali905_File16_Benchmark/verified/Q4/ac_branches.csv",
+          "Dali905_File16_Benchmark/verified/Q4/replay.json"
+        ]
+      },
+      "source_paths": [
+        "Dali905_File16_Benchmark/tasks/Q4.txt",
+        "Dali905_File16_Benchmark/tasks/clarifications.json",
+        "Dali905_File16_Benchmark/reference/study_case.m",
+        "Dali905_File16_Benchmark/reference/run_study.m",
+        "Dali905_File16_Benchmark/reference/dali_ots_copt.m",
+        "Dali905_File16_Benchmark/verified/Q4/result.json",
+        "Dali905_File16_Benchmark/verified/Q4/replay.json",
+        "Dali905_File16_Benchmark/verified/Q4/model.mps",
+        "Dali905_File16_Benchmark/verified/Q4/proxy.mat",
+        "Dali905_File16_Benchmark/verified/Q4/ac.mat",
+        "Dali905_File16_Benchmark/verified/Q4/ac_generators.csv",
+        "Dali905_File16_Benchmark/verified/Q4/ac_branches.csv",
+        "Dali905_File16_Benchmark/verified/Q4/solve.log"
+      ],
+      "result_csv": {
+        "selection": "关键设备摘录；完整表在原附件 verified 对应目录。",
+        "generators": [
+          {
+            "gen_row": 81,
+            "bus": 236,
+            "online": 1,
+            "pg_mw": 5.03863115503822,
+            "qg_mvar": -1.32644421168667
+          },
+          {
+            "gen_row": 82,
+            "bus": 236,
+            "online": 1,
+            "pg_mw": 5.03863115503822,
+            "qg_mvar": -1.32644421168667
+          }
+        ],
+        "branches": [
+          {
+            "line_row": 153,
+            "online": 0,
+            "pf_mw": 0,
+            "pt_mw": 0,
+            "qf_mvar": 0,
+            "qt_mvar": 0
+          },
+          {
+            "line_row": 190,
+            "online": 1,
+            "pf_mw": 5.52389431556723,
+            "pt_mw": -5.18510584191483,
+            "qf_mvar": -12.4131970896163,
+            "qt_mvar": 13.2133505564537
+          },
+          {
+            "line_row": 191,
+            "online": 1,
+            "pf_mw": 8.47610426088778,
+            "pt_mw": -8.43362228488872,
+            "qf_mvar": 2.10162154796069,
+            "qt_mvar": -2.00129164970367
+          },
+          {
+            "line_row": 235,
+            "online": 1,
+            "pf_mw": -14.2666183748516,
+            "pt_mw": 14.3011747605413,
+            "qf_mvar": 9.82844930261475,
+            "qt_mvar": -9.78792682258251
+          },
+          {
+            "line_row": 428,
+            "online": 1,
+            "pf_mw": -172.970620070069,
+            "pt_mw": 173.033764012263,
+            "qf_mvar": 5.0857878274285,
+            "qt_mvar": -3.38562243058933
+          }
+        ]
+      }
+    }
+  ],
+  "source_notes": [
+    {
+      "issue": "Q3和Q4段尾误粘贴Q1参考结果",
+      "source": "Dali905_File16_Benchmark/调度记录中的问题与汇报问答.docx",
+      "location": "题三、题四的“参考结果”段落",
+      "resolution": "以对应 verified/Q3、verified/Q4 的结果 JSON、CSV 与参考代码为准。"
+    },
+    {
+      "issue": "测试方案总体16时段与本次具体已验证试题的单断面口径不同",
+      "source": "Dali905_File16_Benchmark/tasks/clarifications.json#common",
+      "resolution": "本次题库及答案按单断面15分钟显示，不扩大为16时段或万级整数变量。"
+    },
+    {
+      "issue": "软电压约束存在正越限量",
+      "source": "Dali905_File16_Benchmark/verified/*/result.json#ac_voltage_violation_pu",
+      "resolution": "保留越限值和惩罚，不能把硬约束校验通过写成所有电压达标。"
+    }
+  ]
+}

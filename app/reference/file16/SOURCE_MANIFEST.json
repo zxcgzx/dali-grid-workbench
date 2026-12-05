@@ -1,0 +1,517 @@
+{
+  "description": "源附件逐文件校验值与本下载版运行文件校验值。历史结果、原始断面及求解日志保持原始字节；现行MATLAB仅移除旧可选回退、机器专属路径并修正评分单位说明。",
+  "files": [
+    {
+      "source": "Dali905_File16_Benchmark/reference/bench_config.m",
+      "path": "bench_config.m",
+      "bytes": 575,
+      "source_sha256": "ad98af93a0b6db432b3dd5dd15dc95b86b19713de0b1427184b958ba32fa15de",
+      "runtime_sha256": "5be857b0c3befeb691b6aef96e615c1d2b65d375d99c86aa3afa34cf8ea30af9",
+      "modified": true
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_build_case.m",
+      "path": "dali_build_case.m",
+      "bytes": 14289,
+      "source_sha256": "c06fd9954a2cd16af5dc1ef63070736698154d5e2bc1a820295eff17ebe51774",
+      "runtime_sha256": "c06fd9954a2cd16af5dc1ef63070736698154d5e2bc1a820295eff17ebe51774",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_copt_call.m",
+      "path": "dali_copt_call.m",
+      "bytes": 2942,
+      "source_sha256": "4de565c682dd22a5c161b448d75848954699f5c22ce185f1cd0c27625d8a89ec",
+      "runtime_sha256": "4de565c682dd22a5c161b448d75848954699f5c22ce185f1cd0c27625d8a89ec",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_eval_ac.m",
+      "path": "dali_eval_ac.m",
+      "bytes": 6153,
+      "source_sha256": "f84bd578e2c3b1acb22cc27329645eeb57b06561759ffc65e497e009af899507",
+      "runtime_sha256": "f84bd578e2c3b1acb22cc27329645eeb57b06561759ffc65e497e009af899507",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_ncomp.m",
+      "path": "dali_ncomp.m",
+      "bytes": 619,
+      "source_sha256": "5600a302a81568bf461d17d6c8d602cc94fd68c7a5ea681f0ddefb961ed89873",
+      "runtime_sha256": "5600a302a81568bf461d17d6c8d602cc94fd68c7a5ea681f0ddefb961ed89873",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_opf_vlims.m",
+      "path": "dali_opf_vlims.m",
+      "bytes": 374,
+      "source_sha256": "d0b6fcfcf4f45197517418d8a1e323bcd7592db51ee70f60055398cfa56758a0",
+      "runtime_sha256": "d0b6fcfcf4f45197517418d8a1e323bcd7592db51ee70f60055398cfa56758a0",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_ots_copt.m",
+      "path": "dali_ots_copt.m",
+      "bytes": 15940,
+      "source_sha256": "3e9585c0734219f6c342ce9f81bc3ed2121633e615894367b9ccaa0b44cfec13",
+      "runtime_sha256": "3e9585c0734219f6c342ce9f81bc3ed2121633e615894367b9ccaa0b44cfec13",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_ots_enum_reference.m",
+      "path": "dali_ots_enum_reference.m",
+      "bytes": 3651,
+      "source_sha256": "79db9f83c258580c04d61e6912926f3ea8b0130657b9777a59d953ddc6a91a11",
+      "runtime_sha256": "79db9f83c258580c04d61e6912926f3ea8b0130657b9777a59d953ddc6a91a11",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_ots_run.m",
+      "path": "dali_ots_run.m",
+      "bytes": 3379,
+      "source_sha256": "d99530dd9e008ee208e2701e12673c6a6242e8eee4f744bfc702971ce30762a3",
+      "runtime_sha256": "d99530dd9e008ee208e2701e12673c6a6242e8eee4f744bfc702971ce30762a3",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_p0_config.m",
+      "path": "dali_p0_config.m",
+      "bytes": 5711,
+      "source_sha256": "a196a7de7516d082c031bd2ea63480d32047231ec517c56a990c731b290670b4",
+      "runtime_sha256": "24dab02743260f4cf06da373bde34c9168e1f093c6a11f02d111cde254a8ed1a",
+      "modified": true
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_p0_step0_env.m",
+      "path": "dali_p0_step0_env.m",
+      "bytes": 4449,
+      "source_sha256": "8b481587f707f57c6ac4c8f24d682622487c8f6b4b8ca4fb31984ca2274aa585",
+      "runtime_sha256": "f4f072d1c4c11bdc3f1c5360042a41867cecca4466cc093740cf897c6d317302",
+      "modified": true
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_pf_case_from_state.m",
+      "path": "dali_pf_case_from_state.m",
+      "bytes": 651,
+      "source_sha256": "e93184587af686b504a8eab37301d203fbf15fc2dc7ac04736d37404beaa6aed",
+      "runtime_sha256": "e93184587af686b504a8eab37301d203fbf15fc2dc7ac04736d37404beaa6aed",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_read_pasexp.m",
+      "path": "dali_read_pasexp.m",
+      "bytes": 3412,
+      "source_sha256": "dee6e7505106ee157b6b2933354ac623b1889aabb085b9661f77274c5ffd364b",
+      "runtime_sha256": "dee6e7505106ee157b6b2933354ac623b1889aabb085b9661f77274c5ffd364b",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_rows2str.m",
+      "path": "dali_rows2str.m",
+      "bytes": 221,
+      "source_sha256": "3c513d60b0ce5fe21660302b9b3147a1217ca3440c1d51f9cde9ce9248716529",
+      "runtime_sha256": "3c513d60b0ce5fe21660302b9b3147a1217ca3440c1d51f9cde9ce9248716529",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_run_acopf.m",
+      "path": "dali_run_acopf.m",
+      "bytes": 1958,
+      "source_sha256": "168c385e47c54ce359e162588a233120d991e50e2559c01fb4bc99fc6f4a13f6",
+      "runtime_sha256": "c57423f83082ac197c06b1ad9b6f8d684db4b8f1dbea41399e6aeb1993ac165f",
+      "modified": true
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_run_acpf.m",
+      "path": "dali_run_acpf.m",
+      "bytes": 2022,
+      "source_sha256": "8ea69f9996365ac9c185e69a4a975ec5c28df7ab16f34f10d27fd400dd8bbc3a",
+      "runtime_sha256": "8ea69f9996365ac9c185e69a4a975ec5c28df7ab16f34f10d27fd400dd8bbc3a",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_setup_opf.m",
+      "path": "dali_setup_opf.m",
+      "bytes": 6124,
+      "source_sha256": "ca9c8b0a8dc9767d0aedbf78ff57eaac762ace1a5a22c93e0fb58fa64dbb5ab5",
+      "runtime_sha256": "ca9c8b0a8dc9767d0aedbf78ff57eaac762ace1a5a22c93e0fb58fa64dbb5ab5",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_sha256.m",
+      "path": "dali_sha256.m",
+      "bytes": 512,
+      "source_sha256": "248336207a4b3e6335919fe4fde78b8740173bda6cb53e1f25c88d000e0648d4",
+      "runtime_sha256": "248336207a4b3e6335919fe4fde78b8740173bda6cb53e1f25c88d000e0648d4",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/dali_topology_audit.m",
+      "path": "dali_topology_audit.m",
+      "bytes": 5146,
+      "source_sha256": "317a0c17f6deb75459c2d9c05f2162d8ca555a88fc8f33c98e988bbc3763e311",
+      "runtime_sha256": "317a0c17f6deb75459c2d9c05f2162d8ca555a88fc8f33c98e988bbc3763e311",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/pasExp_20261004_153500_1.txt",
+      "path": "pasExp_20261004_153500_1.txt",
+      "bytes": 268861,
+      "source_sha256": "85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c",
+      "runtime_sha256": "85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/README_P0.md",
+      "path": "README_P0.md",
+      "bytes": 4483,
+      "source_sha256": "17f27e832d24c22fd8baf23b7040dafcd1092a798ad454d6a9ae34e63600a09c",
+      "runtime_sha256": "a182ce7a3ad730a96bc64e4f9eed63446aaacdee2071be1b168e5af6b2c4a4b5",
+      "modified": true
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/run_dali_p0.m",
+      "path": "run_dali_p0.m",
+      "bytes": 12345,
+      "source_sha256": "67d0d0f4e5693092f4442df0920b17d314b9d6d7dc3b2cf5275fb4267c1a83fe",
+      "runtime_sha256": "876437926208c4f29bb44265979475fd72768f479d1b6d5435ac7156b2fd18b3",
+      "modified": true
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/run_study.m",
+      "path": "run_study.m",
+      "bytes": 7286,
+      "source_sha256": "99ca84a350bc75a4a5798616cc6d9039d668fb3f87189d3e4f75d6e0041af8e6",
+      "runtime_sha256": "99ca84a350bc75a4a5798616cc6d9039d668fb3f87189d3e4f75d6e0041af8e6",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/study_ac_limit.m",
+      "path": "study_ac_limit.m",
+      "bytes": 636,
+      "source_sha256": "4560cdb7851ad574c62de8e52d5e290d5a797c4a90c50333aa8b985d805d4c32",
+      "runtime_sha256": "4560cdb7851ad574c62de8e52d5e290d5a797c4a90c50333aa8b985d805d4c32",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/study_case.m",
+      "path": "study_case.m",
+      "bytes": 1055,
+      "source_sha256": "0c368b19c10cba1801ee6ccb41e5abe885dfa4d4b5ca6750a11270673b7e3265",
+      "runtime_sha256": "0c368b19c10cba1801ee6ccb41e5abe885dfa4d4b5ca6750a11270673b7e3265",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/reference/study_section_limit.m",
+      "path": "study_section_limit.m",
+      "bytes": 1020,
+      "source_sha256": "d2fecad183e435089bb80ea794fe49bd4ffe910fbfa4ab299a3882beac14fda4",
+      "runtime_sha256": "d2fecad183e435089bb80ea794fe49bd4ffe910fbfa4ab299a3882beac14fda4",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/tasks/clarifications.json",
+      "path": "benchmark/tasks/clarifications.json",
+      "bytes": 7155,
+      "source_sha256": "d1c9b56243b19f4fec4ac3c130f1cd670394a9f732235720b55c6f4b4fb90b26",
+      "runtime_sha256": "d1c9b56243b19f4fec4ac3c130f1cd670394a9f732235720b55c6f4b4fb90b26",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/tasks/Q1.txt",
+      "path": "benchmark/tasks/Q1.txt",
+      "bytes": 160,
+      "source_sha256": "cd247a6cfb20e1b5c206f298330c4b16032aeb852f664e862aa3cac932c25173",
+      "runtime_sha256": "cd247a6cfb20e1b5c206f298330c4b16032aeb852f664e862aa3cac932c25173",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/tasks/Q2.txt",
+      "path": "benchmark/tasks/Q2.txt",
+      "bytes": 90,
+      "source_sha256": "12b801d47b8963decc2e4432ec109f3eef2db4ec2d64ec9637444bf5f9a870a1",
+      "runtime_sha256": "12b801d47b8963decc2e4432ec109f3eef2db4ec2d64ec9637444bf5f9a870a1",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/tasks/Q3.txt",
+      "path": "benchmark/tasks/Q3.txt",
+      "bytes": 119,
+      "source_sha256": "9980e31dc9a113a2d1a0a1b12b046da0d72238bd78a27ff5ab9d1abafcf9f6d7",
+      "runtime_sha256": "9980e31dc9a113a2d1a0a1b12b046da0d72238bd78a27ff5ab9d1abafcf9f6d7",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/tasks/Q4.txt",
+      "path": "benchmark/tasks/Q4.txt",
+      "bytes": 120,
+      "source_sha256": "87c97752c536b16e8344befd9ca51fbc5f007e0d00c1383c62cb71bae472e884",
+      "runtime_sha256": "87c97752c536b16e8344befd9ca51fbc5f007e0d00c1383c62cb71bae472e884",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/tasks/现场话术改写.json",
+      "path": "benchmark/tasks/现场话术改写.json",
+      "bytes": 985,
+      "source_sha256": "ddc757cda811b35dd92f820cde4bb75550ac683ed424ca39307519cbfdbdd49d",
+      "runtime_sha256": "ddc757cda811b35dd92f820cde4bb75550ac683ed424ca39307519cbfdbdd49d",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/BASE/ac_branches.csv",
+      "path": "benchmark/verified/BASE/ac_branches.csv",
+      "bytes": 73496,
+      "source_sha256": "b73961072fb8fe7cf1788c09b095ee65e8b7862bd92a0d3403d5afad2d0367aa",
+      "runtime_sha256": "b73961072fb8fe7cf1788c09b095ee65e8b7862bd92a0d3403d5afad2d0367aa",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/BASE/ac_generators.csv",
+      "path": "benchmark/verified/BASE/ac_generators.csv",
+      "bytes": 8834,
+      "source_sha256": "d98c35cbeb7c4c1e1227e97293f4c743a56972bf137f142e7260fef1e884da1e",
+      "runtime_sha256": "d98c35cbeb7c4c1e1227e97293f4c743a56972bf137f142e7260fef1e884da1e",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/BASE/model.mps",
+      "path": "benchmark/verified/BASE/model.mps",
+      "bytes": 2265548,
+      "source_sha256": "4a205db38e68c432137773eb9e4fc5d67313dc3fcf44c5deb515947cd6f84eb3",
+      "runtime_sha256": "4a205db38e68c432137773eb9e4fc5d67313dc3fcf44c5deb515947cd6f84eb3",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/BASE/replay.json",
+      "path": "benchmark/verified/BASE/replay.json",
+      "bytes": 215,
+      "source_sha256": "9ee2ac09933be95cebf087047ea01419bedd87c673f9d614ded36db602abed77",
+      "runtime_sha256": "9ee2ac09933be95cebf087047ea01419bedd87c673f9d614ded36db602abed77",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/BASE/result.json",
+      "path": "benchmark/verified/BASE/result.json",
+      "bytes": 1123,
+      "source_sha256": "3ad20d130faf2aa076d54807124c22a5cdb9878b668d1683a2e443fb982c86f2",
+      "runtime_sha256": "3ad20d130faf2aa076d54807124c22a5cdb9878b668d1683a2e443fb982c86f2",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/BASE/solve.log",
+      "path": "benchmark/verified/BASE/solve.log",
+      "bytes": 11908,
+      "source_sha256": "be790f2c5ca54e872517e3202ad715c98475729b0fc97c8de11a6864b04c8a7e",
+      "runtime_sha256": "be790f2c5ca54e872517e3202ad715c98475729b0fc97c8de11a6864b04c8a7e",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/negative_control.json",
+      "path": "benchmark/verified/negative_control.json",
+      "bytes": 229,
+      "source_sha256": "e47825e826efe97d1cc673917ecbbe6400f2e4a82a942e94a7705992283e0713",
+      "runtime_sha256": "e47825e826efe97d1cc673917ecbbe6400f2e4a82a942e94a7705992283e0713",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/negative_Q4_with_Q3.json",
+      "path": "benchmark/verified/negative_Q4_with_Q3.json",
+      "bytes": 228,
+      "source_sha256": "491394da0bd4e77c54426958b03c0ad945daf67e5ebb871227dce4232667827b",
+      "runtime_sha256": "491394da0bd4e77c54426958b03c0ad945daf67e5ebb871227dce4232667827b",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q1/ac_branches.csv",
+      "path": "benchmark/verified/Q1/ac_branches.csv",
+      "bytes": 73593,
+      "source_sha256": "fcaadaa91ef3faf8a926e82156b9e163ce37cacac97f594ec0fdae3eedfd7217",
+      "runtime_sha256": "fcaadaa91ef3faf8a926e82156b9e163ce37cacac97f594ec0fdae3eedfd7217",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q1/ac_generators.csv",
+      "path": "benchmark/verified/Q1/ac_generators.csv",
+      "bytes": 8853,
+      "source_sha256": "9af41e5dc4ed92850bcdbfdff74dc8f78eee7e401d748c68efd07bd8b5a71496",
+      "runtime_sha256": "9af41e5dc4ed92850bcdbfdff74dc8f78eee7e401d748c68efd07bd8b5a71496",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q1/model.mps",
+      "path": "benchmark/verified/Q1/model.mps",
+      "bytes": 2266542,
+      "source_sha256": "6d0d14c92e361f3096273151329c41ab451efba967e2c8c0ac574adb9361a1f5",
+      "runtime_sha256": "6d0d14c92e361f3096273151329c41ab451efba967e2c8c0ac574adb9361a1f5",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q1/replay.json",
+      "path": "benchmark/verified/Q1/replay.json",
+      "bytes": 215,
+      "source_sha256": "5374041b6bbd5046b83f6d6c9d87ce9a6cb987cd5c564ee7f904638a0aa52fc6",
+      "runtime_sha256": "5374041b6bbd5046b83f6d6c9d87ce9a6cb987cd5c564ee7f904638a0aa52fc6",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q1/result.json",
+      "path": "benchmark/verified/Q1/result.json",
+      "bytes": 1561,
+      "source_sha256": "b55df45cd6147414b27ebba40e0f9734c4f173f7b503c8cba542a6f68e8aba2a",
+      "runtime_sha256": "b55df45cd6147414b27ebba40e0f9734c4f173f7b503c8cba542a6f68e8aba2a",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q1/solve.log",
+      "path": "benchmark/verified/Q1/solve.log",
+      "bytes": 16795,
+      "source_sha256": "92583e5d82e8ad93c63cfc3b773cb1b161c8e4afa7e6e3b4e9195f484cff3bb6",
+      "runtime_sha256": "92583e5d82e8ad93c63cfc3b773cb1b161c8e4afa7e6e3b4e9195f484cff3bb6",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q2/ac_branches.csv",
+      "path": "benchmark/verified/Q2/ac_branches.csv",
+      "bytes": 73662,
+      "source_sha256": "ef767ba6fb038e7d10947b04416cfa5b150e6e58ced9a8207591ba39ef6f2eea",
+      "runtime_sha256": "ef767ba6fb038e7d10947b04416cfa5b150e6e58ced9a8207591ba39ef6f2eea",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q2/ac_generators.csv",
+      "path": "benchmark/verified/Q2/ac_generators.csv",
+      "bytes": 8853,
+      "source_sha256": "57d3027a837ef714edbb17a2a103bbac70de8590aee636a183e7139655c2a926",
+      "runtime_sha256": "57d3027a837ef714edbb17a2a103bbac70de8590aee636a183e7139655c2a926",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q2/model.mps",
+      "path": "benchmark/verified/Q2/model.mps",
+      "bytes": 2260826,
+      "source_sha256": "b6efc49abb50cfd1f9350b53ea029dda6df61c1429e9b5d6e28f3942b282c58c",
+      "runtime_sha256": "b6efc49abb50cfd1f9350b53ea029dda6df61c1429e9b5d6e28f3942b282c58c",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q2/replay.json",
+      "path": "benchmark/verified/Q2/replay.json",
+      "bytes": 212,
+      "source_sha256": "1904fad174735584bb162d1ea4490d4c9c1757a914e54bc5336e4207e56e75b0",
+      "runtime_sha256": "1904fad174735584bb162d1ea4490d4c9c1757a914e54bc5336e4207e56e75b0",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q2/result.json",
+      "path": "benchmark/verified/Q2/result.json",
+      "bytes": 1131,
+      "source_sha256": "6110cd2c1ce0d336341d06f33b8e90efb4da7a761f1fbc0180f49d02677ea4c1",
+      "runtime_sha256": "6110cd2c1ce0d336341d06f33b8e90efb4da7a761f1fbc0180f49d02677ea4c1",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q2/solve.log",
+      "path": "benchmark/verified/Q2/solve.log",
+      "bytes": 10908,
+      "source_sha256": "e8d7f25d4e221bd0841555239816584f0cdc59342ecbf2f03a30842c55489ca3",
+      "runtime_sha256": "e8d7f25d4e221bd0841555239816584f0cdc59342ecbf2f03a30842c55489ca3",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q3/ac_branches.csv",
+      "path": "benchmark/verified/Q3/ac_branches.csv",
+      "bytes": 73305,
+      "source_sha256": "22810df00ee1a5ff859b91d4c5a6356e7e315bc37bc3c65f8a86e25f04e6d95d",
+      "runtime_sha256": "22810df00ee1a5ff859b91d4c5a6356e7e315bc37bc3c65f8a86e25f04e6d95d",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q3/ac_generators.csv",
+      "path": "benchmark/verified/Q3/ac_generators.csv",
+      "bytes": 8863,
+      "source_sha256": "baefe61c59e5e36eaf038a9215bff60dcc06325e11cd08ef449ea30ae50e9409",
+      "runtime_sha256": "baefe61c59e5e36eaf038a9215bff60dcc06325e11cd08ef449ea30ae50e9409",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q3/model.mps",
+      "path": "benchmark/verified/Q3/model.mps",
+      "bytes": 2265857,
+      "source_sha256": "fe5badadab511cc3ac3d4f0f94772ccb93f2ede6163dbfa6c07257817dd001e3",
+      "runtime_sha256": "fe5badadab511cc3ac3d4f0f94772ccb93f2ede6163dbfa6c07257817dd001e3",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q3/replay.json",
+      "path": "benchmark/verified/Q3/replay.json",
+      "bytes": 215,
+      "source_sha256": "f0dc51911799d44e3fc6d80e7da9f999605732235a8b14d4a32d2756bb530390",
+      "runtime_sha256": "f0dc51911799d44e3fc6d80e7da9f999605732235a8b14d4a32d2756bb530390",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q3/result.json",
+      "path": "benchmark/verified/Q3/result.json",
+      "bytes": 1511,
+      "source_sha256": "930b2723b8a4d405b6f5e8fab91c7272869ea1a07859c2adc8de40c4d564dbea",
+      "runtime_sha256": "930b2723b8a4d405b6f5e8fab91c7272869ea1a07859c2adc8de40c4d564dbea",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q3/solve.log",
+      "path": "benchmark/verified/Q3/solve.log",
+      "bytes": 10711,
+      "source_sha256": "6993f5bdfd95128e7dbe27edd3e4818b688286e14bde1c1997e2e4d12c13d3cd",
+      "runtime_sha256": "6993f5bdfd95128e7dbe27edd3e4818b688286e14bde1c1997e2e4d12c13d3cd",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q4/ac_branches.csv",
+      "path": "benchmark/verified/Q4/ac_branches.csv",
+      "bytes": 73682,
+      "source_sha256": "699c274feac4e96b270ec54f528096ed5b8e4732a2218aed20e085346779c730",
+      "runtime_sha256": "699c274feac4e96b270ec54f528096ed5b8e4732a2218aed20e085346779c730",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q4/ac_generators.csv",
+      "path": "benchmark/verified/Q4/ac_generators.csv",
+      "bytes": 8860,
+      "source_sha256": "8238819c361beff9a4516299ae3f229edbf213b08236ac3e2b3b0506445a9cf5",
+      "runtime_sha256": "8238819c361beff9a4516299ae3f229edbf213b08236ac3e2b3b0506445a9cf5",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q4/model.mps",
+      "path": "benchmark/verified/Q4/model.mps",
+      "bytes": 2266482,
+      "source_sha256": "6d5e95e41748f1a5c9f3ccc6a47c1505df38be8c3d206d437ca84b351b938966",
+      "runtime_sha256": "6d5e95e41748f1a5c9f3ccc6a47c1505df38be8c3d206d437ca84b351b938966",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q4/replay.json",
+      "path": "benchmark/verified/Q4/replay.json",
+      "bytes": 214,
+      "source_sha256": "74f3c71cedfe70663b38e4451b525e6855573118eb6ea9ac132bbfd16f8a1068",
+      "runtime_sha256": "74f3c71cedfe70663b38e4451b525e6855573118eb6ea9ac132bbfd16f8a1068",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q4/result.json",
+      "path": "benchmark/verified/Q4/result.json",
+      "bytes": 1721,
+      "source_sha256": "4593b3174902e1ef1723dee0b28a1ef553ed37fefa4c56a3b8bbac625a1c67ca",
+      "runtime_sha256": "4593b3174902e1ef1723dee0b28a1ef553ed37fefa4c56a3b8bbac625a1c67ca",
+      "modified": false
+    },
+    {
+      "source": "Dali905_File16_Benchmark/verified/Q4/solve.log",
+      "path": "benchmark/verified/Q4/solve.log",
+      "bytes": 10780,
+      "source_sha256": "35da54560c3fd6b46529e796ee4be23efa0f30f306268400cee3befeaf0d8aef",
+      "runtime_sha256": "35da54560c3fd6b46529e796ee4be23efa0f30f306268400cee3befeaf0d8aef",
+      "modified": false
+    }
+  ]
+}

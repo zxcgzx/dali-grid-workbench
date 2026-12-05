@@ -1,0 +1,3414 @@
+{
+  "schemaVersion": "dali.dispatch.performance.1",
+  "label": "q1-incremental",
+  "startedAt": "2026-12-02T19:42:51.182Z",
+  "endedAt": "2026-12-02T19:42:55.300Z",
+  "viewport": {
+    "width": 1363,
+    "height": 936,
+    "devicePixelRatio": 1
+  },
+  "path": "/",
+  "counts": {
+    "renderCalls": 58,
+    "renderKinds": {
+      "view": 15,
+      "stream": 35,
+      "partial": 8
+    },
+    "mutationBatches": 40,
+    "viewReplacements": 0,
+    "addedElements": 2895,
+    "removedElements": 2841,
+    "formulaAdded": 70,
+    "formulaRemoved": 70,
+    "formulaReplacements": 0,
+    "svgAdded": 20,
+    "svgRemoved": 17,
+    "svgReplacements": 8,
+    "mapSvgReplacements": 0,
+    "inputReplacements": 1,
+    "longTaskCount": 3,
+    "longTaskMs": 232,
+    "longTaskMaxMs": 97,
+    "layoutShiftCount": 32,
+    "layoutShiftScore": 0.1396536535302421,
+    "layoutShiftNoRecentInput": 0.1390684260802578,
+    "frameCount": 234,
+    "frameTotalMs": 4098.934,
+    "frameMaxMs": 83.29999999999927,
+    "framesOver50Ms": 3,
+    "estimatedMissedFrames": 12,
+    "visibilityBreaks": 0,
+    "positionSamples": 8,
+    "positionChanges": 3,
+    "positionMaxDeltaPx": 38,
+    "mutationObserverMs": 5.499999998137355,
+    "positionMeasureMs": 3.8999999947845936
+  },
+  "capabilities": {
+    "longTask": true,
+    "layoutShift": true,
+    "mutationObserver": true,
+    "animationFrame": true
+  },
+  "phaseTimeline": [
+    {
+      "key": "request:idle",
+      "stage": "request",
+      "status": "idle",
+      "page": "request",
+      "label": "需求识别 / 待操作",
+      "atMs": 0
+    },
+    {
+      "key": "request:analyzing",
+      "stage": "request",
+      "status": "analyzing",
+      "page": "request",
+      "label": "需求识别 / 识别中",
+      "atMs": 292.7
+    },
+    {
+      "key": "request:parsed",
+      "stage": "request",
+      "status": "parsed",
+      "page": "request",
+      "label": "需求识别 / 已识别",
+      "atMs": 1359.3
+    },
+    {
+      "key": "model:parsed",
+      "stage": "model",
+      "status": "parsed",
+      "page": "model",
+      "label": "动态建模 / 已识别",
+      "atMs": 1393.2
+    },
+    {
+      "key": "model:building",
+      "stage": "model",
+      "status": "building",
+      "page": "model",
+      "label": "动态建模 / 建模中",
+      "atMs": 1401.2
+    },
+    {
+      "key": "model:ready",
+      "stage": "model",
+      "status": "ready",
+      "page": "model",
+      "label": "动态建模 / 模型就绪",
+      "atMs": 3649.8
+    },
+    {
+      "key": "solve:ready",
+      "stage": "solve",
+      "status": "ready",
+      "page": "solve",
+      "label": "方案计算 / 模型就绪",
+      "atMs": 3694.3
+    },
+    {
+      "key": "solve:running",
+      "stage": "solve",
+      "status": "running",
+      "page": "solve",
+      "label": "方案计算 / 计算中",
+      "atMs": 3702
+    },
+    {
+      "key": "solve:complete",
+      "stage": "solve",
+      "status": "complete",
+      "page": "solve",
+      "label": "方案计算 / 已完成",
+      "atMs": 4003.4
+    },
+    {
+      "key": "result:complete",
+      "stage": "result",
+      "status": "complete",
+      "page": "result",
+      "label": "结果分析 / 已完成",
+      "atMs": 4024.8
+    }
+  ],
+  "phases": {
+    "request:idle": {
+      "key": "request:idle",
+      "stage": "request",
+      "status": "idle",
+      "page": "request",
+      "label": "需求识别 / 待操作",
+      "counts": {
+        "renderCalls": 1,
+        "renderKinds": {
+          "view": 1
+        },
+        "mutationBatches": 0,
+        "viewReplacements": 0,
+        "addedElements": 0,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "formulaReplacements": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 2,
+        "layoutShiftScore": 0.000047802546895545005,
+        "layoutShiftNoRecentInput": 0,
+        "frameCount": 16,
+        "frameTotalMs": 266.634,
+        "frameMaxMs": 16.800000000000182,
+        "framesOver50Ms": 0,
+        "estimatedMissedFrames": 0,
+        "visibilityBreaks": 0,
+        "positionSamples": 1,
+        "positionChanges": 0,
+        "positionMaxDeltaPx": 0,
+        "mutationObserverMs": 0,
+        "positionMeasureMs": 0.19999999925494194
+      },
+      "durationMs": 292.7
+    },
+    "request:analyzing": {
+      "key": "request:analyzing",
+      "stage": "request",
+      "status": "analyzing",
+      "page": "request",
+      "label": "需求识别 / 识别中",
+      "counts": {
+        "renderCalls": 14,
+        "renderKinds": {
+          "view": 2,
+          "stream": 12
+        },
+        "mutationBatches": 10,
+        "viewReplacements": 0,
+        "addedElements": 86,
+        "removedElements": 49,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "formulaReplacements": 0,
+        "svgAdded": 1,
+        "svgRemoved": 2,
+        "svgReplacements": 1,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 1,
+        "longTaskMs": 70,
+        "longTaskMaxMs": 70,
+        "layoutShiftCount": 11,
+        "layoutShiftScore": 0.0006573472189080042,
+        "layoutShiftNoRecentInput": 0.00011992231581923237,
+        "frameCount": 63,
+        "frameTotalMs": 1049.6999999999998,
+        "frameMaxMs": 16.700000000000728,
+        "framesOver50Ms": 0,
+        "estimatedMissedFrames": 0,
+        "visibilityBreaks": 0,
+        "positionSamples": 2,
+        "positionChanges": 0,
+        "positionMaxDeltaPx": 0,
+        "mutationObserverMs": 0.900000000372529,
+        "positionMeasureMs": 0.6999999973922968
+      },
+      "durationMs": 1066.6
+    },
+    "request:parsed": {
+      "key": "request:parsed",
+      "stage": "request",
+      "status": "parsed",
+      "page": "request",
+      "label": "需求识别 / 已识别",
+      "counts": {
+        "renderCalls": 3,
+        "renderKinds": {
+          "view": 3
+        },
+        "mutationBatches": 1,
+        "viewReplacements": 0,
+        "addedElements": 187,
+        "removedElements": 96,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "formulaReplacements": 0,
+        "svgAdded": 4,
+        "svgRemoved": 1,
+        "svgReplacements": 1,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 0,
+        "layoutShiftScore": 0,
+        "layoutShiftNoRecentInput": 0,
+        "frameCount": 0,
+        "frameTotalMs": 0,
+        "frameMaxMs": 0,
+        "framesOver50Ms": 0,
+        "estimatedMissedFrames": 0,
+        "visibilityBreaks": 0,
+        "positionSamples": 0,
+        "positionChanges": 0,
+        "positionMaxDeltaPx": 0,
+        "mutationObserverMs": 0.5,
+        "positionMeasureMs": 0
+      },
+      "durationMs": 33.9
+    },
+    "model:parsed": {
+      "key": "model:parsed",
+      "stage": "model",
+      "status": "parsed",
+      "page": "model",
+      "label": "动态建模 / 已识别",
+      "counts": {
+        "renderCalls": 1,
+        "renderKinds": {
+          "view": 1
+        },
+        "mutationBatches": 0,
+        "viewReplacements": 0,
+        "addedElements": 0,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "formulaReplacements": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 0,
+        "layoutShiftScore": 0,
+        "layoutShiftNoRecentInput": 0,
+        "frameCount": 0,
+        "frameTotalMs": 0,
+        "frameMaxMs": 0,
+        "framesOver50Ms": 0,
+        "estimatedMissedFrames": 0,
+        "visibilityBreaks": 0,
+        "positionSamples": 0,
+        "positionChanges": 0,
+        "positionMaxDeltaPx": 0,
+        "mutationObserverMs": 0,
+        "positionMeasureMs": 0
+      },
+      "durationMs": 8
+    },
+    "model:building": {
+      "key": "model:building",
+      "stage": "model",
+      "status": "building",
+      "page": "model",
+      "label": "动态建模 / 建模中",
+      "counts": {
+        "renderCalls": 23,
+        "renderKinds": {
+          "stream": 23
+        },
+        "mutationBatches": 21,
+        "viewReplacements": 0,
+        "addedElements": 2393,
+        "removedElements": 356,
+        "formulaAdded": 70,
+        "formulaRemoved": 0,
+        "formulaReplacements": 0,
+        "svgAdded": 2,
+        "svgRemoved": 8,
+        "svgReplacements": 2,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 1,
+        "longTaskCount": 1,
+        "longTaskMs": 97,
+        "longTaskMaxMs": 97,
+        "layoutShiftCount": 17,
+        "layoutShiftScore": 0.043448593637798655,
+        "layoutShiftNoRecentInput": 0.043448593637798655,
+        "frameCount": 133,
+        "frameTotalMs": 2282.7999999999993,
+        "frameMaxMs": 66.60000000000036,
+        "framesOver50Ms": 1,
+        "estimatedMissedFrames": 4,
+        "visibilityBreaks": 0,
+        "positionSamples": 5,
+        "positionChanges": 3,
+        "positionMaxDeltaPx": 38,
+        "mutationObserverMs": 2.7999999970197678,
+        "positionMeasureMs": 2.999999998137355
+      },
+      "durationMs": 2248.6
+    },
+    "model:ready": {
+      "key": "model:ready",
+      "stage": "model",
+      "status": "ready",
+      "page": "model",
+      "label": "动态建模 / 模型就绪",
+      "counts": {
+        "renderCalls": 3,
+        "renderKinds": {
+          "view": 3
+        },
+        "mutationBatches": 2,
+        "viewReplacements": 0,
+        "addedElements": 63,
+        "removedElements": 58,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "formulaReplacements": 0,
+        "svgAdded": 3,
+        "svgRemoved": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 0,
+        "layoutShiftScore": 0,
+        "layoutShiftNoRecentInput": 0,
+        "frameCount": 0,
+        "frameTotalMs": 0,
+        "frameMaxMs": 0,
+        "framesOver50Ms": 0,
+        "estimatedMissedFrames": 0,
+        "visibilityBreaks": 0,
+        "positionSamples": 0,
+        "positionChanges": 0,
+        "positionMaxDeltaPx": 0,
+        "mutationObserverMs": 0.40000000037252903,
+        "positionMeasureMs": 0
+      },
+      "durationMs": 44.5
+    },
+    "solve:ready": {
+      "key": "solve:ready",
+      "stage": "solve",
+      "status": "ready",
+      "page": "solve",
+      "label": "方案计算 / 模型就绪",
+      "counts": {
+        "renderCalls": 1,
+        "renderKinds": {
+          "view": 1
+        },
+        "mutationBatches": 0,
+        "viewReplacements": 0,
+        "addedElements": 0,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "formulaReplacements": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 0,
+        "layoutShiftScore": 0,
+        "layoutShiftNoRecentInput": 0,
+        "frameCount": 0,
+        "frameTotalMs": 0,
+        "frameMaxMs": 0,
+        "framesOver50Ms": 0,
+        "estimatedMissedFrames": 0,
+        "visibilityBreaks": 0,
+        "positionSamples": 0,
+        "positionChanges": 0,
+        "positionMaxDeltaPx": 0,
+        "mutationObserverMs": 0,
+        "positionMeasureMs": 0
+      },
+      "durationMs": 7.7
+    },
+    "solve:running": {
+      "key": "solve:running",
+      "stage": "solve",
+      "status": "running",
+      "page": "solve",
+      "label": "方案计算 / 计算中",
+      "counts": {
+        "renderCalls": 8,
+        "renderKinds": {
+          "view": 1,
+          "partial": 7
+        },
+        "mutationBatches": 3,
+        "viewReplacements": 0,
+        "addedElements": 81,
+        "removedElements": 2276,
+        "formulaAdded": 0,
+        "formulaRemoved": 70,
+        "formulaReplacements": 0,
+        "svgAdded": 7,
+        "svgRemoved": 5,
+        "svgReplacements": 3,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 1,
+        "longTaskMs": 65,
+        "longTaskMaxMs": 65,
+        "layoutShiftCount": 1,
+        "layoutShiftScore": 0.05850521764950324,
+        "layoutShiftNoRecentInput": 0.05850521764950324,
+        "frameCount": 16,
+        "frameTotalMs": 350,
+        "frameMaxMs": 83.29999999999927,
+        "framesOver50Ms": 1,
+        "estimatedMissedFrames": 5,
+        "visibilityBreaks": 0,
+        "positionSamples": 0,
+        "positionChanges": 0,
+        "positionMaxDeltaPx": 0,
+        "mutationObserverMs": 0.900000000372529,
+        "positionMeasureMs": 0
+      },
+      "durationMs": 301.4
+    },
+    "solve:complete": {
+      "key": "solve:complete",
+      "stage": "solve",
+      "status": "complete",
+      "page": "solve",
+      "label": "方案计算 / 已完成",
+      "counts": {
+        "renderCalls": 2,
+        "renderKinds": {
+          "partial": 1,
+          "view": 1
+        },
+        "mutationBatches": 2,
+        "viewReplacements": 0,
+        "addedElements": 8,
+        "removedElements": 2,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "formulaReplacements": 0,
+        "svgAdded": 2,
+        "svgRemoved": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 0,
+        "layoutShiftScore": 0,
+        "layoutShiftNoRecentInput": 0,
+        "frameCount": 0,
+        "frameTotalMs": 0,
+        "frameMaxMs": 0,
+        "framesOver50Ms": 0,
+        "estimatedMissedFrames": 0,
+        "visibilityBreaks": 0,
+        "positionSamples": 0,
+        "positionChanges": 0,
+        "positionMaxDeltaPx": 0,
+        "mutationObserverMs": 0,
+        "positionMeasureMs": 0
+      },
+      "durationMs": 21.4
+    },
+    "result:complete": {
+      "key": "result:complete",
+      "stage": "result",
+      "status": "complete",
+      "page": "result",
+      "label": "结果分析 / 已完成",
+      "counts": {
+        "renderCalls": 2,
+        "renderKinds": {
+          "view": 2
+        },
+        "mutationBatches": 1,
+        "viewReplacements": 0,
+        "addedElements": 77,
+        "removedElements": 4,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "formulaReplacements": 0,
+        "svgAdded": 1,
+        "svgRemoved": 1,
+        "svgReplacements": 1,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0,
+        "longTaskCount": 0,
+        "longTaskMs": 0,
+        "longTaskMaxMs": 0,
+        "layoutShiftCount": 1,
+        "layoutShiftScore": 0.03699469247713665,
+        "layoutShiftNoRecentInput": 0.03699469247713665,
+        "frameCount": 6,
+        "frameTotalMs": 149.8000000000011,
+        "frameMaxMs": 66.60000000000036,
+        "framesOver50Ms": 1,
+        "estimatedMissedFrames": 3,
+        "visibilityBreaks": 0,
+        "positionSamples": 0,
+        "positionChanges": 0,
+        "positionMaxDeltaPx": 0,
+        "mutationObserverMs": 0,
+        "positionMeasureMs": 0
+      },
+      "durationMs": 92.7
+    }
+  },
+  "series": {
+    "longTasks": [
+      {
+        "atMs": 1337.5,
+        "durationMs": 70,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 3615.3,
+        "durationMs": 97,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3975.9,
+        "durationMs": 65,
+        "phase": "solve:running"
+      }
+    ],
+    "layoutShifts": [
+      {
+        "atMs": 2.2,
+        "value": 0.000028586603082174115,
+        "hadRecentInput": true,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 12,
+        "value": 0.00001921594381337089,
+        "hadRecentInput": true,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 310.2,
+        "value": 0.000046024094896694234,
+        "hadRecentInput": true,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 414.5,
+        "value": 0.00024160780792794784,
+        "hadRecentInput": true,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 527.7,
+        "value": 0.0000019161849830786604,
+        "hadRecentInput": true,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 529.1,
+        "value": 0.000010627580578419462,
+        "hadRecentInput": true,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 627.7,
+        "value": 0.00023563439453681996,
+        "hadRecentInput": true,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 727.4,
+        "value": 0.0000016148401658117882,
+        "hadRecentInput": true,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 827.3,
+        "value": 0.00010483319474864744,
+        "hadRecentInput": false,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 929.8,
+        "value": 0.000001994396615041055,
+        "hadRecentInput": false,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1045.8,
+        "value": 0.000010044470809010492,
+        "hadRecentInput": false,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1144.9,
+        "value": 0.000001994396615041055,
+        "hadRecentInput": false,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1245.1,
+        "value": 0.000001055857031492323,
+        "hadRecentInput": false,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1409,
+        "value": 0.0035871235920865345,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1514.1,
+        "value": 0.0001964749158871854,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1565.9,
+        "value": 0.000003872122753358795,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1628.8,
+        "value": 0.000022172997661338786,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1728,
+        "value": 0.000003105461857330362,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1829.1,
+        "value": 0.0000038921788611873875,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1927.8,
+        "value": 0.012719233357805752,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2031.8,
+        "value": 0.007126969402822859,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2144.8,
+        "value": 0.0035539377604565238,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2244.5,
+        "value": 0.006359616678902876,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2343.8,
+        "value": 0.0000043798513898940805,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2453.1,
+        "value": 0.0031900638396925073,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2561.6,
+        "value": 0.0000043798513898940805,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2595.4,
+        "value": 0.0000030976982026870357,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2878.2,
+        "value": 0.006359616678902876,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3296.9,
+        "value": 0.00007491818902272785,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3512.4,
+        "value": 0.00023573906010312257,
+        "hadRecentInput": false,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3717.4,
+        "value": 0.05850521764950324,
+        "hadRecentInput": false,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 4048.5,
+        "value": 0.03699469247713665,
+        "hadRecentInput": false,
+        "phase": "result:complete"
+      }
+    ],
+    "frameIntervals": [
+      {
+        "atMs": 26.7,
+        "intervalMs": 16.53,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 43.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 60.1,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 76.8,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 93.4,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 110.1,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 126.8,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 143.4,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 160.1,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 176.7,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 193.3,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 210.1,
+        "intervalMs": 16.8,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 226.7,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 243.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 260,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 276.8,
+        "intervalMs": 16.8,
+        "estimatedMissedFrames": 0,
+        "phase": "request:idle"
+      },
+      {
+        "atMs": 293.4,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 310,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 326.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 343.3,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 360,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 376.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 393.3,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 410,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 426.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 443.3,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 460,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 476.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 493.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 510,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 526.6,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 543.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 560,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 576.6,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 593.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 610,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 626.6,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 643.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 660,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 676.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 693.3,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 710,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 726.6,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 743.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 759.9,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 776.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 793.2,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 809.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 826.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 843.2,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 859.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 876.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 893.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 909.9,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 926.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 943.2,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 959.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 976.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 993.2,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1009.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1026.5,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1043.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1059.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1076.5,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1093.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1109.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1126.5,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1143.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1159.8,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1176.5,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1193.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1209.8,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1226.5,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1243.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1259.8,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1276.5,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1293.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1309.8,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1326.5,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "request:analyzing"
+      },
+      {
+        "atMs": 1343.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1409.8,
+        "intervalMs": 66.6,
+        "estimatedMissedFrames": 3,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1426.4,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1443.2,
+        "intervalMs": 16.8,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1459.8,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1476.5,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1493.1,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1509.7,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1526.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1543.1,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1559.8,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1576.4,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1593,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1609.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1626.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1643.1,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1659.8,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1676.4,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1693.1,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1709.8,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1726.4,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1743.1,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1759.8,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1776.4,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1793,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1809.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1826.3,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1843,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1876.3,
+        "intervalMs": 33.3,
+        "estimatedMissedFrames": 1,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1893,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1909.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1926.3,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1943,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1959.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1976.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 1993,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2009.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2026.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2043,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2059.6,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2076.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2093,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2109.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2126.3,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2143,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2159.6,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2176.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2193,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2209.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2226.3,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2242.9,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2259.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2276.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2292.9,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2309.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2326.2,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2342.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2359.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2376.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2392.9,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2409.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2426.2,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2442.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2459.5,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2476.3,
+        "intervalMs": 16.8,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2492.9,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2509.5,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2526.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2542.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2559.5,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2576.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2592.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2609.5,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2626.1,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2642.9,
+        "intervalMs": 16.8,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2659.5,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2676.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2692.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2709.5,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2726.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2742.8,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2759.5,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2776.1,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2792.9,
+        "intervalMs": 16.8,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2809.5,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2826.1,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2842.9,
+        "intervalMs": 16.8,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2859.5,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2876.1,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2892.8,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2909.5,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2926.1,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2942.8,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2959.5,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2976.1,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 2992.8,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3009.4,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3026.1,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3042.8,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3059.5,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3076,
+        "intervalMs": 16.5,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3092.8,
+        "intervalMs": 16.8,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3109.4,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3126.1,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3142.7,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3159.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3176.1,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3192.7,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3209.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3226.1,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3242.7,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3259.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3276,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3292.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3309.3,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3326,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3342.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3359.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3376,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3392.6,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3409.4,
+        "intervalMs": 16.8,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3426,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3442.6,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3459.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3476,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3492.6,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3509.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3526,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3542.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3559.4,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3576,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3592.7,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3609.3,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "model:building"
+      },
+      {
+        "atMs": 3626,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3709.3,
+        "intervalMs": 83.3,
+        "estimatedMissedFrames": 4,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3725.9,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3742.7,
+        "intervalMs": 16.8,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3759.2,
+        "intervalMs": 16.5,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3775.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3792.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3809.2,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3825.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3842.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3859.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3875.9,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3909.2,
+        "intervalMs": 33.3,
+        "estimatedMissedFrames": 1,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3925.9,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3942.6,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3959.3,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "solve:running"
+      },
+      {
+        "atMs": 3975.9,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "result:complete"
+      },
+      {
+        "atMs": 4042.5,
+        "intervalMs": 66.6,
+        "estimatedMissedFrames": 3,
+        "phase": "result:complete"
+      },
+      {
+        "atMs": 4059.2,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "result:complete"
+      },
+      {
+        "atMs": 4075.8,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "result:complete"
+      },
+      {
+        "atMs": 4092.5,
+        "intervalMs": 16.7,
+        "estimatedMissedFrames": 0,
+        "phase": "result:complete"
+      },
+      {
+        "atMs": 4109.1,
+        "intervalMs": 16.6,
+        "estimatedMissedFrames": 0,
+        "phase": "result:complete"
+      }
+    ],
+    "mutations": [
+      {
+        "atMs": 302.1,
+        "phase": "request:analyzing",
+        "addedElements": 44,
+        "removedElements": 40,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 1,
+        "svgRemoved": 2,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 1,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 309.4,
+        "phase": "request:analyzing",
+        "addedElements": 26,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 414,
+        "phase": "request:analyzing",
+        "addedElements": 3,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 517.3,
+        "phase": "request:analyzing",
+        "addedElements": 1,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 620.7,
+        "phase": "request:analyzing",
+        "addedElements": 5,
+        "removedElements": 4,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 723.2,
+        "phase": "request:analyzing",
+        "addedElements": 1,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 826.5,
+        "phase": "request:analyzing",
+        "addedElements": 3,
+        "removedElements": 2,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 1032.4,
+        "phase": "request:analyzing",
+        "addedElements": 2,
+        "removedElements": 1,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 1237.5,
+        "phase": "request:analyzing",
+        "addedElements": 1,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 1341,
+        "phase": "request:analyzing",
+        "addedElements": 0,
+        "removedElements": 2,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 1364.7,
+        "phase": "request:parsed",
+        "addedElements": 187,
+        "removedElements": 96,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 4,
+        "svgRemoved": 1,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 1,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 1402.1,
+        "phase": "model:building",
+        "addedElements": 127,
+        "removedElements": 277,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 2,
+        "svgRemoved": 8,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 2,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 1
+      },
+      {
+        "atMs": 1407.8,
+        "phase": "model:building",
+        "addedElements": 14,
+        "removedElements": 15,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 1513.4,
+        "phase": "model:building",
+        "addedElements": 134,
+        "removedElements": 12,
+        "formulaAdded": 1,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 1617.3,
+        "phase": "model:building",
+        "addedElements": 123,
+        "removedElements": 8,
+        "formulaAdded": 1,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 1719,
+        "phase": "model:building",
+        "addedElements": 1,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 1820.8,
+        "phase": "model:building",
+        "addedElements": 1,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 1927,
+        "phase": "model:building",
+        "addedElements": 56,
+        "removedElements": 1,
+        "formulaAdded": 1,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 2031,
+        "phase": "model:building",
+        "addedElements": 97,
+        "removedElements": 8,
+        "formulaAdded": 1,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 2135.3,
+        "phase": "model:building",
+        "addedElements": 124,
+        "removedElements": 8,
+        "formulaAdded": 2,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 2240.2,
+        "phase": "model:building",
+        "addedElements": 142,
+        "removedElements": 5,
+        "formulaAdded": 3,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 2451.8,
+        "phase": "model:building",
+        "addedElements": 140,
+        "removedElements": 4,
+        "formulaAdded": 3,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 2556.8,
+        "phase": "model:building",
+        "addedElements": 41,
+        "removedElements": 4,
+        "formulaAdded": 1,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 2662.2,
+        "phase": "model:building",
+        "addedElements": 58,
+        "removedElements": 5,
+        "formulaAdded": 1,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 2870.5,
+        "phase": "model:building",
+        "addedElements": 160,
+        "removedElements": 8,
+        "formulaAdded": 3,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 2974.6,
+        "phase": "model:building",
+        "addedElements": 22,
+        "removedElements": 0,
+        "formulaAdded": 1,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 3079.8,
+        "phase": "model:building",
+        "addedElements": 39,
+        "removedElements": 0,
+        "formulaAdded": 2,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 3191,
+        "phase": "model:building",
+        "addedElements": 38,
+        "removedElements": 0,
+        "formulaAdded": 2,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 3295.7,
+        "phase": "model:building",
+        "addedElements": 19,
+        "removedElements": 1,
+        "formulaAdded": 1,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 3405.7,
+        "phase": "model:building",
+        "addedElements": 38,
+        "removedElements": 0,
+        "formulaAdded": 2,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 3511,
+        "phase": "model:building",
+        "addedElements": 39,
+        "removedElements": 0,
+        "formulaAdded": 2,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 3637,
+        "phase": "model:building",
+        "addedElements": 980,
+        "removedElements": 0,
+        "formulaAdded": 43,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 3659.1,
+        "phase": "model:ready",
+        "addedElements": 54,
+        "removedElements": 58,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 2,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 3672.3,
+        "phase": "model:ready",
+        "addedElements": 9,
+        "removedElements": 0,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 1,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 3706.5,
+        "phase": "solve:running",
+        "addedElements": 73,
+        "removedElements": 2272,
+        "formulaAdded": 0,
+        "formulaRemoved": 70,
+        "svgAdded": 3,
+        "svgRemoved": 5,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 3,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 3712.5,
+        "phase": "solve:running",
+        "addedElements": 2,
+        "removedElements": 1,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 1,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 3999.4,
+        "phase": "solve:running",
+        "addedElements": 6,
+        "removedElements": 3,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 3,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 4003.5,
+        "phase": "solve:complete",
+        "addedElements": 5,
+        "removedElements": 1,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 2,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 4016.4,
+        "phase": "solve:complete",
+        "addedElements": 3,
+        "removedElements": 1,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 0,
+        "svgRemoved": 0,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 0,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      },
+      {
+        "atMs": 4030.6,
+        "phase": "result:complete",
+        "addedElements": 77,
+        "removedElements": 4,
+        "formulaAdded": 0,
+        "formulaRemoved": 0,
+        "svgAdded": 1,
+        "svgRemoved": 1,
+        "viewReplacements": 0,
+        "formulaReplacements": 0,
+        "svgReplacements": 1,
+        "mapSvgReplacements": 0,
+        "inputReplacements": 0
+      }
+    ],
+    "positions": [
+      {
+        "atMs": 0,
+        "phase": "request:idle",
+        "rects": {
+          "input": {
+            "x": 243,
+            "y": 872,
+            "width": 857,
+            "height": 44
+          },
+          "composer": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          },
+          "leftPanel": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "rightPanel": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          }
+        }
+      },
+      {
+        "atMs": 510,
+        "phase": "request:analyzing",
+        "rects": {
+          "input": {
+            "x": 243,
+            "y": 872,
+            "width": 857,
+            "height": 44
+          },
+          "composer": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          },
+          "leftPanel": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "rightPanel": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          }
+        }
+      },
+      {
+        "atMs": 1026.5,
+        "phase": "request:analyzing",
+        "rects": {
+          "input": {
+            "x": 243,
+            "y": 872,
+            "width": 857,
+            "height": 44
+          },
+          "composer": {
+            "x": 230,
+            "y": 784.41,
+            "width": 1119,
+            "height": 141.59
+          },
+          "leftPanel": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          },
+          "rightPanel": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 632.41
+          }
+        }
+      },
+      {
+        "atMs": 1543.1,
+        "phase": "model:building",
+        "rects": {
+          "input": {
+            "x": 243,
+            "y": 872,
+            "width": 857,
+            "height": 44
+          },
+          "composer": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          },
+          "leftPanel": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "rightPanel": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        }
+      },
+      {
+        "atMs": 2059.6,
+        "phase": "model:building",
+        "rects": {
+          "input": {
+            "x": 243,
+            "y": 872,
+            "width": 857,
+            "height": 44
+          },
+          "composer": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          },
+          "leftPanel": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "rightPanel": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        }
+      },
+      {
+        "atMs": 2576.2,
+        "phase": "model:building",
+        "rects": {
+          "input": {
+            "x": 243,
+            "y": 872,
+            "width": 857,
+            "height": 44
+          },
+          "composer": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          },
+          "leftPanel": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "rightPanel": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        }
+      },
+      {
+        "atMs": 3092.8,
+        "phase": "model:building",
+        "rects": {
+          "input": {
+            "x": 243,
+            "y": 872,
+            "width": 857,
+            "height": 44
+          },
+          "composer": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          },
+          "leftPanel": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "rightPanel": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        }
+      },
+      {
+        "atMs": 3609.3,
+        "phase": "model:building",
+        "rects": {
+          "input": {
+            "x": 243,
+            "y": 872,
+            "width": 857,
+            "height": 44
+          },
+          "composer": {
+            "x": 230,
+            "y": 822.41,
+            "width": 1119,
+            "height": 103.59
+          },
+          "leftPanel": {
+            "x": 230,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          },
+          "rightPanel": {
+            "x": 795.5,
+            "y": 144,
+            "width": 553.5,
+            "height": 670.41
+          }
+        }
+      }
+    ],
+    "renders": [
+      {
+        "atMs": 289,
+        "phase": "request:idle",
+        "kind": "view",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 292.7,
+        "phase": "request:analyzing",
+        "kind": "view",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 298.6,
+        "phase": "request:analyzing",
+        "kind": "view",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 305,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 309.3,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 414,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 517.3,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 620.6,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 723.2,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 826.4,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 929.5,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 1032.3,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 1134.8,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 1237.4,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 1340.6,
+        "phase": "request:analyzing",
+        "kind": "stream",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 1359.3,
+        "phase": "request:parsed",
+        "kind": "view",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 1372.5,
+        "phase": "request:parsed",
+        "kind": "view",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 1379.8,
+        "phase": "request:parsed",
+        "kind": "view",
+        "renderPhase": "request"
+      },
+      {
+        "atMs": 1393.2,
+        "phase": "model:parsed",
+        "kind": "view",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 1401.2,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 1407.8,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 1513.3,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 1617.2,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 1718.9,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 1820.7,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 1926.9,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 2031,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 2135.2,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 2240.2,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 2341.8,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 2451.8,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 2556.8,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 2662.1,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 2764.7,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 2870.4,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 2974.5,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 3079.8,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 3190.9,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 3295.6,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 3405.7,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 3510.9,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 3636.6,
+        "phase": "model:building",
+        "kind": "stream",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 3649.8,
+        "phase": "model:ready",
+        "kind": "view",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 3668,
+        "phase": "model:ready",
+        "kind": "view",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 3677.3,
+        "phase": "model:ready",
+        "kind": "view",
+        "renderPhase": "model"
+      },
+      {
+        "atMs": 3694.3,
+        "phase": "solve:ready",
+        "kind": "view",
+        "renderPhase": "solve"
+      },
+      {
+        "atMs": 3702,
+        "phase": "solve:running",
+        "kind": "view",
+        "renderPhase": "solve"
+      },
+      {
+        "atMs": 3705.8,
+        "phase": "solve:running",
+        "kind": "partial",
+        "renderPhase": "solve"
+      },
+      {
+        "atMs": 3707.9,
+        "phase": "solve:running",
+        "kind": "partial",
+        "renderPhase": "solve"
+      },
+      {
+        "atMs": 3711.9,
+        "phase": "solve:running",
+        "kind": "partial",
+        "renderPhase": "solve"
+      },
+      {
+        "atMs": 3986.3,
+        "phase": "solve:running",
+        "kind": "partial",
+        "renderPhase": "solve"
+      },
+      {
+        "atMs": 3989.1,
+        "phase": "solve:running",
+        "kind": "partial",
+        "renderPhase": "solve"
+      },
+      {
+        "atMs": 3994,
+        "phase": "solve:running",
+        "kind": "partial",
+        "renderPhase": "solve"
+      },
+      {
+        "atMs": 3997.7,
+        "phase": "solve:running",
+        "kind": "partial",
+        "renderPhase": "solve"
+      },
+      {
+        "atMs": 4003.4,
+        "phase": "solve:complete",
+        "kind": "partial",
+        "renderPhase": "solve"
+      },
+      {
+        "atMs": 4009.8,
+        "phase": "solve:complete",
+        "kind": "view",
+        "renderPhase": "solve"
+      },
+      {
+        "atMs": 4024.8,
+        "phase": "result:complete",
+        "kind": "view",
+        "renderPhase": "result"
+      },
+      {
+        "atMs": 4036.6,
+        "phase": "result:complete",
+        "kind": "view",
+        "renderPhase": "result"
+      }
+    ]
+  },
+  "truncated": {
+    "longTasks": 0,
+    "layoutShifts": 0,
+    "frameIntervals": 0,
+    "mutations": 0,
+    "positions": 0,
+    "renders": 0
+  },
+  "running": false,
+  "durationMs": 4117.5,
+  "frameStatistics": {
+    "assumedRefreshHz": 60,
+    "meanIntervalMs": 17.52,
+    "p95IntervalMs": 16.8,
+    "retainedIntervalCount": 234,
+    "truncatedIntervalCount": 0,
+    "maxIntervalMs": 83.3,
+    "estimatedMissedFrames": 12
+  },
+  "definitions": {
+    "viewReplacements": "A childList mutation on #view containing both added and removed direct children.",
+    "formulaReplacements": "Minimum of added/removed MathML roots within each mutation delivery; a replacement estimate, not identity matching.",
+    "svgReplacements": "Minimum of added/removed SVG roots within each mutation delivery; includes icon SVGs. mapSvgReplacements counts #network-svg separately.",
+    "estimatedMissedFrames": "Estimated missed 60 Hz frame opportunities from requestAnimationFrame intervals; not measured GPU frame drops.",
+    "layoutShiftNoRecentInput": "Sum of layout-shift values without recent input during sampling; not the Core Web Vitals CLS session-window metric.",
+    "positions": "Input, composer and two workflow panel rectangles, sampled no more often than every 500 ms. Changes over 0.5 CSS px count.",
+    "scope": "Instrumentation is local and opt-in. It reads no prompt, model data or personal comments, writes no PA state, and sends no network request.",
+    "overhead": "Mutation traversal and rectangle measurement time are reported. Instrumentation has measurement overhead; compare equal scenarios, viewport and visibility."
+  }
+}

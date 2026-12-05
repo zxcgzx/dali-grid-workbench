@@ -1,0 +1,203 @@
+
+===== STEP 0: environment check =====
+MATLAB 9.13.0.2049777 (R2022b) | PCWIN64 | 2026-12-01 12:05:31
+MATPOWER 8.0 | toggle_softlims: 1
+IPOPT visible to MATPOWER: 0 (optional)
+copt_solve found at: E:\IE browers download\copt-matlab\lib\copt_solve.mexw64
+Cardinal Optimizer v8.0.5. Build date May 30 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Setting parameter 'Logging' to 1
+Setting parameter 'TimeLimit' to 10
+Model fingerprint: 312ec08f
+
+Using Cardinal Optimizer v8.0.5 on Windows (22H2 Build 19045 - x86_64)
+The CPU model is 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz
+Hardware has 4 physical cores and 8 logical cores. Using instruction set X86_AVX512_E1 (14)
+Minimizing a MIQP problem
+
+The original problem has:
+    1 rows, 2 columns and 2 non-zero elements
+    1 binaries
+    1 quadratic objective elements
+
+Starting the MIP solver with 8 threads and 32 tasks
+
+Presolving the problem
+
+The presolved problem has:
+    1 rows, 3 columns and 2 non-zero elements
+    1 binaries
+    1 SOC rows and 3 non-zero elements
+
+Problem info:
+    Range of matrix coefficients:    [1e+00,3e+00]
+    Range of rhs coefficients:       [0e+00,0e+00]
+    Range of bound coefficients:     [1e+00,1e+02]
+    Range of cost coefficients:      [1e-01,2e+00]
+    Density of cost:                     100.0%
+
+     Nodes    Active  LPit/n  IntInf     BestBound  BestSolution     Gap   Time
+         0         1      --       0 -6.000000e+00            --     Inf  0.00s
+H        0         1      --       0 -6.000000e+00  0.000000e+00 100.00%  0.00s
+H        0         1      --       0 -6.000000e+00 -9.000000e-01  85.00%  0.00s
+         1         0     0.0       0 -9.000000e-01 -9.000000e-01  0.000%  0.02s
+         1         0     0.0       0 -9.000000e-01 -9.000000e-01  0.000%  0.02s
+
+Best solution   : -0.900000000
+Best bound      : -0.900000000
+Best gap        : 0.0000%
+Solve time      : 0.02
+Solve node      : 1
+MIP status      : solved
+Solution status : integer optimal (relative gap limit 0.0001)
+
+Violations      :     absolute     relative
+    bounds      :            0            0
+    rows        :            0            0
+    integrality :            0
+  quadratics    :            0
+COPT result fields (lhsrhs): status,simplexiter,nodecnt,solvingtime,bestgap,objval,bestbnd,x,pool
+  status=optimal x=1.000000 y=1.000000 objval=-0.900000
+COPT smoke test PASSED | row format: lhsrhs | Q multiplier: 1
+
+===== STEP 1: read TXT (read-only) =====
+File: E:\资料汇总\博士阶段\博1阶段\孙老师汇报指标修改\codex设置题目\Dali905_File16_Benchmark\reference\pasExp_20261004_153500_1.txt
+SHA-256: 85f724d78dfed663da29127f0da1b1cab71ace41e72c6e6cf6acea697d08509c
+baseMVA=100 | Bus 905 | Gen 237 | Branch 1000
+
+===== STEP 1a: topology audit (multigraph) =====
+Bridge tests finished in 0.47 s
+  branch_on            expected  1000  computed  1000  PASS
+  simple_edges         expected   931  computed   931  PASS
+  simple_bridges       expected   839  computed   839  PASS
+  multigraph_bridges   expected   775  computed   775  PASS
+  nonbridge            expected   225  computed   225  PASS
+  parallel_groups      expected    67  computed    67  PASS
+  nonbridge_tap0       expected    29  computed    29  PASS
+  nonbridge_tapnz      expected   196  computed   196  PASS
+  cand_after_excl      expected    28  computed    28  PASS
+  connected components: 1
+Forbidden branch rows (endpoint rule): [158]
+OTS candidate rows used (28): [17 25 26 33 34 43 56 150 151 152 153 154 155 156 157 244 245 274 275 369 370 375 376 427 428 429 446 447]
+
+===== STEP 1b: build MATPOWER cases =====
+Impedance policy perbranch_bestfit: changed 298 branches ( FLIP_X_LOSS_SIGN=2 RX_DIV_TAP=216 FLIP_X_AND_RX_DIV_TAP=80 )
+Branches with S_err > 1 MVA: H2 91 -> final 3 (max 1.167 MVA)
+Q equivalents (BS): 332 PQ buses | capacitive 174 (889.03 Mvar) | inductive 158 (-14.56 Mvar)
+PQ |Q residual| max: before 115.276 -> after 0.010 Mvar; PQ |P residual| max 1.669 MW (sum -1.531 MW, not equivalenced)
+  boundary bus 175 (type 3): residual P -0.005 MW, Q 521.138 Mvar (absorbed by PV/slack)
+  boundary bus 176 (type 2): residual P 7.152 MW, Q 833.515 Mvar (absorbed by PV/slack)
+  boundary bus 314 (type 2): residual P -0.001 MW, Q -39.088 Mvar (absorbed by PV/slack)
+Branches already above rating in the snapshot (unit A): [942]
+  row 942 (326-1050, 110/6 kV, RATE_A=38.173): 169.7% -> OPF/COPT limit 13.57 MVA
+Exported branch active loss (file PF+PT): 105.047 MW
+Revision records: 885
+ACPF [pre_dispatch]: success=1 iters=3 time=0.51s
+
+--- AC-OPF [linearisation] (vpen=100 $/pu, flow_lim=I) ---
+AC-OPF [linearisation]: success=1 f=1789.9530 time=2.59s iters=37 attempts={MIPS:1}
+
+--- COPT proxy OTS (vpen=100, kmax=1, 28 candidates) ---
+  proxy self-check: |Ybus_me-Ybus_mp|max=0.00e+00, base mismatch 2.80e-05 MW / 3.26e-04 Mvar, dS/dθ rel.err 5.1e-08, dS/dV rel.err 9.4e-08, negative R: 0
+  COPT model [miqp]: 6172 vars (28 binary), 10128 rows, nnz(A)=30625
+Cardinal Optimizer v8.0.5. Build date May 30 2026
+Copyright Cardinal Operations 2026. All Rights Reserved
+
+Setting parameter 'Logging' to 1
+Setting parameter 'TimeLimit' to 300
+Setting parameter 'RelGap' to 1e-06
+Setting parameter 'IntTol' to 1e-09
+Setting parameter 'Presolve' to 0
+Setting parameter 'FeasTol' to 1e-08
+Setting parameter 'Threads' to 1
+Model fingerprint: 892608c4
+
+Using Cardinal Optimizer v8.0.5 on Windows (22H2 Build 19045 - x86_64)
+The CPU model is 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz
+Hardware has 4 physical cores and 8 logical cores. Using instruction set X86_AVX512_E1 (14)
+Minimizing a MIQP problem
+
+The original problem has:
+    10128 rows, 6172 columns and 30595 non-zero elements
+    28 binaries
+    1746 quadratic objective elements
+
+Starting the MIP solver with 1 thread and 1 task
+
+Problem info:
+    Range of matrix coefficients:    [1e-05,1e+04]
+    Range of rhs coefficients:       [2e-19,1e+03]
+    Range of bound coefficients:     [2e-05,7e+01]
+    Range of cost coefficients:      [2e-03,3e+02]
+    Density of cost:                     5.5%
+
+     Nodes    Active  LPit/n  IntInf     BestBound  BestSolution     Gap   Time
+         0         1      --       0 -1.000000e+30            --     Inf  0.04s
+         0         1      --       9  1.590229e+02            --     Inf  0.93s
+H        0         1      --       9  1.590229e+02  2.062838e+02  22.91%  4.16s
+H        0         1      --       9  1.590229e+02  1.938010e+02  17.95%  5.59s
+         0         1      --       9  1.590241e+02  1.938010e+02  17.94%  6.28s
+         0         1      --      10  1.590241e+02  1.938010e+02  17.94%  6.33s
+         0         1      --      11  1.590241e+02  1.938010e+02  17.94%  6.40s
+         0         1      --      10  1.590241e+02  1.938010e+02  17.94%  6.49s
+         0         1      --      11  1.590241e+02  1.938010e+02  17.94%  6.57s
+         0         1      --       9  1.590244e+02  1.938010e+02  17.94%  6.64s
+         0         1      --       9  1.591053e+02  1.938010e+02  17.90%  6.74s
+         0         1      --      11  1.591053e+02  1.938010e+02  17.90%  6.80s
+         0         1      --      10  1.591053e+02  1.938010e+02  17.90%  6.95s
+         0         1      --      11  1.591053e+02  1.938010e+02  17.90%  7.07s
+         0         1      --      10  1.591053e+02  1.938010e+02  17.90%  7.18s
+
+     Nodes    Active  LPit/n  IntInf     BestBound  BestSolution     Gap   Time
+         0         1      --      10  1.591054e+02  1.938010e+02  17.90%  7.32s
+         0         1      --      11  1.591055e+02  1.938010e+02  17.90%  7.43s
+         0         1      --      11  1.591055e+02  1.938010e+02  17.90%  7.52s
+         0         1      --      12  1.591057e+02  1.938010e+02  17.90%  7.66s
+         0         1      --      11  1.591057e+02  1.938010e+02  17.90%  7.76s
+         0         1      --      13  1.591058e+02  1.938010e+02  17.90%  7.91s
+         0         1      --      12  1.591059e+02  1.938010e+02  17.90%  7.98s
+         0         1      --      13  1.591060e+02  1.938010e+02  17.90%  8.06s
+         0         1      --      12  1.591068e+02  1.938010e+02  17.90%  8.15s
+         0         1      --      12  1.591068e+02  1.938010e+02  17.90%  8.15s
+H        0         0      --      12  1.591092e+02  1.938010e+02  17.90% 12.26s
+         1         2   907.0      12  1.591092e+02  1.938010e+02  17.90% 14.40s
+         2         3   473.5      10  1.591249e+02  1.938010e+02  17.89% 14.78s
+         3         4   353.3      12  1.591783e+02  1.938010e+02  17.87% 15.14s
+         4         3   337.0      12  1.591783e+02  1.938010e+02  17.87% 15.23s
+
+     Nodes    Active  LPit/n  IntInf     BestBound  BestSolution     Gap   Time
+         5         4   274.0      10  1.592239e+02  1.938010e+02  17.84% 15.36s
+         6         3   280.8      10  1.592239e+02  1.938010e+02  17.84% 15.47s
+         7         4   297.9      13  1.598268e+02  1.938010e+02  17.53% 15.87s
+         8         3   294.9      13  1.598268e+02  1.938010e+02  17.53% 15.99s
+         9         4   268.0      12  1.601712e+02  1.938010e+02  17.35% 16.15s
+        10         3   269.0      12  1.601712e+02  1.938010e+02  17.35% 16.26s
+        20         3   265.6      12  1.623193e+02  1.938010e+02  16.24% 18.82s
+        30         9   255.1       0  1.623363e+02  1.938010e+02  16.24% 24.88s
+        40         5   249.0       7  1.629597e+02  1.938010e+02  15.91% 31.31s
+        50         5   215.0       2  1.712330e+02  1.938010e+02  11.64% 32.22s
+        55         0   207.3       2  1.938010e+02  1.938010e+02  0.000% 32.63s
+
+Best solution   : 193.801034962
+Best bound      : 193.801034962
+Best gap        : 0.0000%
+Solve time      : 32.63
+Solve node      : 55
+MIP status      : solved
+Solution status : integer optimal (relative gap limit 1e-06)
+
+Violations      :     absolute     relative
+    bounds      :  4.88814e-11  4.88814e-11
+    rows        :  6.69733e-09  6.69733e-09
+    integrality :            0
+  quadratics    :            0
+Original matrix max residual 6.7e-09, objective difference 2.84e-14.
+  COPT [miqp]: status=optimal time=32.67s obj=193.8010 gap=0 nodes=55 | open rows: [153] | proxy loss 115.1743 MW, viol 0.73813 pu, J 193.8010 (base J 207.4238)
+  proxy, all candidates in service (continuous re-opt): status=optimal J=206.2729 loss=112.7009 MW viol=0.88768 pu
+  proxy, z* fixed (clean re-solve): status=optimal J=193.8010 loss=115.1743 MW viol=0.73813 pu
+  => COPT selected: row153(173-172) | proxy gain vs all-on: -12.4718 $ (negative = improvement in proxy)
+
+--- AC-OPF [AC redispatch on selected topology] (vpen=100 $/pu, flow_lim=I) ---
+AC-OPF [AC redispatch on selected topology]: success=1 f=1777.6167 time=1.72s iters=36 attempts={MIPS:1}
+VERIFIED Q4 proxy=193.801034962 AC score=195.098182332

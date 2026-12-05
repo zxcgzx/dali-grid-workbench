@@ -1,0 +1,17 @@
+.file16-examples-heading { display: flex; align-items: center; gap: 10px; }
+.file16-agent-entry { border: 0; background: transparent; color: var(--brand); font: inherit; padding: 0 3px; }
+.file16-agent-entry:hover { text-decoration: underline; }
+.file16-agent-panel { display: grid; gap: 12px; }
+.file16-agent-panel .card-head, .file16-agent-panel h3, .file16-agent-panel h4, .file16-agent-panel p { margin: 0; }
+.file16-agent-panel select { width: 100%; margin-top: -6px; }
+.file16-agent-panel blockquote { margin: 0; border-left: 3px solid var(--brand); padding: 8px 12px; background: var(--bg); }
+.file16-agent-panel button { justify-self: start; }
+.file16-agent-panel details, .file16-agent-current { padding-top: 10px; border-top: 1px solid var(--line); }
+.file16-agent-panel summary { cursor: pointer; }
+.file16-agent-panel dl, .file16-agent-panel ul { margin: 8px 0 0; }
+.file16-agent-panel ul { padding-left: 20px; }
+.file16-agent-panel dt { font-weight: 600; }
+.file16-agent-panel dd { margin: 0 0 7px; }
+.file16-agent-panel details p { margin-top: 6px; }
+.file16-agent-current { display: grid; gap: 8px; }
+.file16-agent-current p { white-space: pre-line; overflow-wrap: anywhere; }

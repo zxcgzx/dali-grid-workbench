@@ -1,0 +1,39 @@
+{
+  "kind": "parameter_recalculation",
+  "status": "feasible",
+  "method": "fixed_topology_continuous_ac_adjustment",
+  "executed_solver": "CasADi 3.8.2 / IPOPT",
+  "solver_executed_now": false,
+  "solver_executed_during_generation": true,
+  "execution_scope": "artifact_generation",
+  "copt_executed": false,
+  "global_optimality_claimed": false,
+  "switching_search_executed": false,
+  "fixed_open_branches": [
+    "L153"
+  ],
+  "return_status": "Solve_Succeeded",
+  "elapsed_seconds": 0.33217361900005926,
+  "iterations": 36,
+  "metrics": {
+    "loss_mw": 115.3548985241124,
+    "voltage_violation_pu": 0.749024258899788,
+    "switch_score": 0.01,
+    "voltage_score": 74.9024258899788,
+    "objective": 190.2673244140912,
+    "max_mismatch_mw": 4.491645666515609e-10,
+    "max_mismatch_mvar": 4.714860724064351e-10,
+    "generator_bound_excess": 3.552713678800501e-15,
+    "thermal_excess": 0.0,
+    "max_loading_ratio": 0.9999999999943512,
+    "total_generation_mw": 1697.8831975244668,
+    "voltage_min_pu": 0.8623348896517575,
+    "voltage_max_pu": 1.0936888521421704
+  },
+  "objective_components": {
+    "loss": 115.3548985241124,
+    "voltage": 74.9024258899788,
+    "switching": 0.01
+  },
+  "log_sha256": "dfcad4cce0884a65127cd3af52bf83fe2dda0e18ce1f6afc29f4af38a6c6f96f"
+}

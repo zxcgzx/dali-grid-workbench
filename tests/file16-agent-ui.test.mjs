@@ -1,0 +1,141 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {deferred, harness} from '../app/tests/dynamic-harness.mjs';
+
+function setup() {
+  const env = harness({benchmark:true, dispatch:true, manualTimers:true});
+  const {P, nodes, scope, listeners} = env;
+  const el = name => nodes.get('file16-agent-' + name);
+  for (const name of ['task','run','status']) {
+    const element = scope.document.createElement('file16-agent-' + name);
+    nodes.set(element.id, element);
+  }
+  function select(id) {
+    const target = el('task');
+    target.value = id;
+    target.closest = () => null;
+    for (const change of listeners.get('change')) change({target});
+  }
+  const action = name => P.actions['file16-agent-' + name]();
+  return {...env, el, select, action};
+}
+
+test('all seven original prompts enter editable single-period drafts and recognize the correct model offline', async () => {
+  const {P, s, action, select, scope, el, nodes, records} = setup();
+  scope.location = {protocol:'file:'};
+  const tasks = scope.FILE16_AGENT_TASKS;
+  assert.equal(tasks.length, 7);
+  assert.match(P.views.request(), /data-action="file16-agent-open"/);
+  assert.doesNotMatch(P.views.model(), /data-action="file16-agent-open"/);
+  const before = records.fetch.length;
+  P.dispatch.setRange('4h');
+  for (const task of tasks) {
+    await action('open');
+    assert.match(el('status').textContent, /离线页面/);
+    assert.equal(el('run').disabled, true);
+    select(task.id);
+    const html = nodes.get('dialog-content').innerHTML;
+    assert.ok(html.includes(P.h(task.prompt)));
+    for (const row of task.runs) assert.ok(html.includes(P.h(row.label)) && html.includes(P.h(row.state)));
+    assert.ok(html.includes('历史评测记录（' + task.runs.length + '）'));
+    action('fill');
+    assert.equal(s.draft, null);
+    assert.equal(s.active, null);
+    assert.equal(P.dispatch.currentResult(), null);
+    assert.equal(P.dispatch.state.range, 'single');
+    assert.equal(P.dispatch.state.input, task.prompt);
+    await P.actions['dispatch-submit']();
+    assert.equal(s.draft.benchmark.id, task.id);
+    await P.dispatch.build();
+    assert.equal(s.compiled.spec_hash, P.benchmark.task(task.id).compiled.spec_hash);
+  }
+  assert.equal(records.fetch.length, before);
+  const q2 = tasks.find(task => task.id === 'Q2');
+  assert.equal(P.benchmark.match(q2.prompt.replace('428', '429')), null);
+});
+
+test('polling follows the allocated run, prevents duplicate starts and keeps late grades on their original task', async () => {
+  const {P, action, select, clock, el} = setup();
+  const started = deferred(), polled = deferred(), requests = [];
+  P.api = async (path, body) => {
+    requests.push({path,body});
+    if (path.endsWith('/status')) return {available:true, message:'已配置'};
+    if (path.endsWith('/runs')) return started.promise;
+    assert.match(path, /\/runs\/run-1$/);
+    return polled.promise;
+  };
+  await action('open');
+  const first = action('run');
+  await action('run');
+  assert.equal(requests.length, 2);
+  assert.equal(requests[1].body.taskId, 'Q1');
+  started.resolve({id:'run-1', taskId:'Q1', state:'running', message:'运行中'});
+  await first;
+  assert.equal(el('run').disabled, true);
+  clock.advance(2000);
+  assert.equal(requests.length, 3);
+  select('Q2');
+  polled.resolve({id:'run-1', taskId:'Q1', state:'completed', passed:false, message:'Q1 判分细节'});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(el('status').textContent, '已配置');
+  select('Q1');
+  assert.match(el('status').textContent, /判分未通过.*Q1 判分细节/);
+  assert.equal(el('run').disabled, false);
+});
+
+test('a polling error can be refreshed without launching another run', async () => {
+  const {P, action, clock, el} = setup();
+  let polls = 0, starts = 0;
+  P.api = async path => {
+    if (path.endsWith('/status')) return {available:true, message:'已配置'};
+    if (path.endsWith('/runs')) {starts++; return {id:'r',taskId:'Q1',state:'running'};}
+    if (!polls++) return {id:'wrong',taskId:'Q1',state:'completed',passed:true};
+    return {id:'r',taskId:'Q1',state:'completed',passed:null, message:'评测结束'};
+  };
+  await action('open');
+  await action('run');
+  clock.advance(2000);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(el('status').textContent, /不匹配/);
+  assert.equal(el('run').textContent, '刷新评测状态');
+  await action('run');
+  assert.equal(starts, 1);
+  assert.match(el('status').textContent, /未取得判分/);
+});
+
+test('a refreshed tab checks its saved run, drops an expired ID and can start again', async () => {
+  const values = new Map(), sessionStorage = {
+    getItem:key => values.get(key) ?? null,
+    setItem:(key, value) => values.set(key, value),
+    removeItem:key => values.delete(key)
+  };
+  const first = setup();
+  first.scope.sessionStorage = sessionStorage;
+  first.P.api = async path => path.endsWith('/status') ? {available:true} :
+    {id:'run-old', taskId:'Q3', state:'running', message:'模型正在作答。'};
+  await first.action('open');
+  first.select('Q3');
+  await first.action('run');
+  assert.deepEqual(JSON.parse([...values.values()][0]), [['Q3','run-old']]);
+
+  const reset = setup(), calls = [];
+  reset.scope.sessionStorage = sessionStorage;
+  reset.P.api = async (path, body) => {
+    calls.push({path, body});
+    if (path.endsWith('/status')) return {available:true};
+    if (path.endsWith('/runs/run-old')) throw Object.assign(Error('未找到本次 Agent 运行。'), {status:404});
+    return {id:'run-new', taskId:body.taskId, state:'running'};
+  };
+  await reset.action('open');
+  assert.match(reset.nodes.get('dialog-content').innerHTML, /value="Q3" selected/);
+  assert.equal(reset.el('run').disabled, true);
+  reset.clock.advance(2000);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(calls.map(call => call.path), ['/api/file16-agent/status','/api/file16-agent/runs/run-old']);
+  assert.equal(values.size, 0);
+  assert.match(reset.el('status').textContent, /重新运行/);
+  assert.equal(reset.el('run').disabled, false);
+  await reset.action('run');
+  assert.equal(calls[2].body.taskId, 'Q3');
+  assert.deepEqual(JSON.parse([...values.values()][0]), [['Q3','run-new']]);
+});

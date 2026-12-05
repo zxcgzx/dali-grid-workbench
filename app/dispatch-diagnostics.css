@@ -1,0 +1,22 @@
+/* Diagnostics are mounted only for the explicit diagnostics=1 query. */
+#dispatch-diagnostics{position:fixed;left:12px;bottom:12px;z-index:2000;width:320px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:12px;border:1px solid #d6dce5;border-radius:10px;background:#fffffffa;box-shadow:0 6px 24px #26334320;color:#34465a;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;contain:content}
+#dispatch-diagnostics *{box-sizing:border-box}
+#dispatch-diagnostics header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#dispatch-diagnostics header>strong{font-size:16px;color:#7a2c3b}
+#dispatch-diagnostics header>span{font-size:13px;font-variant-numeric:tabular-nums}
+#dispatch-diagnostics .dd-actions{display:flex;gap:8px}
+#dispatch-diagnostics button{border:1px solid #dfe3eb;border-radius:6px;padding:5px 9px;background:#fff;color:#5a687b;font:inherit;cursor:pointer}
+#dispatch-diagnostics button:disabled{opacity:.5;cursor:default}
+#dispatch-diagnostics [data-diagnostics-action=start]{border-color:#d6b8bf;color:#7a2c3b;background:#fcf5f7}
+#dispatch-diagnostics details{margin-top:8px;border-top:1px solid #edf0f5;padding-top:6px}
+#dispatch-diagnostics summary{cursor:pointer;line-height:1.6}
+#dispatch-diagnostics summary>span{float:right;color:#7d8999;font-size:12px;font-variant-numeric:tabular-nums}
+#dispatch-diagnostics .dd-label{display:block;margin:10px 0 7px;font-size:14px}
+#dispatch-diagnostics input{display:block;width:100%;margin-top:4px;padding:6px 8px;border:1px solid #dfe3eb;border-radius:6px;font:inherit}
+#dispatch-diagnostics .dd-phase{margin:6px 0;color:#7a2c3b;font-size:13px;overflow-wrap:anywhere}
+#dispatch-diagnostics dl{margin:6px 0}
+#dispatch-diagnostics dl>div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #f2f4f7}
+#dispatch-diagnostics dt{font-size:13px;color:#718095}
+#dispatch-diagnostics dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+#dispatch-diagnostics .dd-note{margin:8px 0;font-size:12px;color:#7d8999}
+@media print{#dispatch-diagnostics{display:none!important}}
