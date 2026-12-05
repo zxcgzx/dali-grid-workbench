@@ -167,7 +167,7 @@ function harness({manualTimers = false, benchmark = false, dispatch = false, pre
   const fetchMock = async (url, options = {}) => {
     const body = options.body ? JSON.parse(options.body) : null;
     records.fetch.push({url: String(url), body, signal: options.signal});
-    if (['data/file16-operating-results.json', 'data/lbas-operating-results.json'].includes(String(url))) return new Response(fs.readFileSync(path.join(root, String(url))), {headers:{'Content-Type':'application/json'}});
+    if (['data/file16-operating-results.json', 'data/lbas-operating-results.json', 'data/file16-solve-reference.json'].includes(String(url))) return new Response(fs.readFileSync(path.join(root, String(url))), {headers:{'Content-Type':'application/json'}});
     if (['/api/archive/ACOTS','data/reference_result.json'].includes(String(url))) return new Response(fs.readFileSync(path.join(root, 'data/reference_result.json')), {headers:{'Content-Type':'application/json'}});
     if (String(url) === '/api/session') return control.sessionFactory ? control.sessionFactory(options) : Response.json({token: 'isolated-test-session'});
     if (String(url) === '/api/model/stream') {

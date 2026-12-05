@@ -15,3 +15,11 @@
 .file16-agent-panel details p { margin-top: 6px; }
 .file16-agent-current { display: grid; gap: 8px; }
 .file16-agent-current p { white-space: pre-line; overflow-wrap: anywhere; }
+.file16-test-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#file16-platform-report > section { border-top: 1px solid var(--line); padding-top: 12px; }
+#file16-platform-report section p { margin-top: 6px; }
+#file16-platform-report details { border: 0; padding-top: 8px; }
+.file16-check-table { overflow: auto; max-height: 45vh; margin-top: 6px; }
+.file16-check-table table { width: 100%; font-size: .88em; table-layout: fixed; }
+.file16-check-table th, .file16-check-table td { text-align: left; white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.file16-check-table th:last-child { width: 4.5em; }

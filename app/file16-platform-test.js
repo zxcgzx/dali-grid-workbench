@@ -1,0 +1,114 @@
+/* Assess the workbench outputs for one original File16 prompt. */
+(function (P) {
+  'use strict';
+  const reports = new Map();
+  const requests = new WeakMap();
+  const label = {pass:'通过', fail:'不通过', unavailable:'未验证'};
+  let active = null, displayed = null;
+
+  function incomplete(message, status = 'unavailable') {
+    return {status, scope:message, checks:[]};
+  }
+
+  function section(key, title, verdict) {
+    const h = P.h;
+    const rows = verdict.checks.map(row => '<tr><th scope="row">' + h(row.label) +
+      '</th><td>' + h(row.actual) + '</td><td>' + h(row.expected) +
+      '</td><td>' + h(label[row.status]) + '</td></tr>').join('');
+    return '<section data-file16-checks="' + key + '" data-status="' + h(verdict.status) + '">' +
+      '<h4>' + h(title) + ' · ' + h(label[verdict.status]) + '</h4>' +
+      (verdict.scope ? '<p>' + h(verdict.scope) + '</p>' : '') +
+      (rows ? '<details' + (verdict.checks.some(row => row.status === 'fail') ? ' open' : '') +
+        '><summary>查看 ' + verdict.checks.length + ' 项对照</summary><div class="file16-check-table"><table>' +
+        '<thead><tr><th>检查项</th><th>平台输出</th><th>验收标准</th><th>结论</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div></details>' : '') + '</section>';
+  }
+
+  function show(report) {
+    if (!report) return;
+    displayed = report;
+    const dialog = P.el('dialog');
+    P.el('dialog-content').innerHTML = '<section id="file16-platform-report" class="file16-agent-panel">' +
+      '<div class="card-head"><h3>' + P.h(report.taskId) + ' · 平台测试报告</h3>' +
+      '<button type="button" class="btn small" data-action="close-dialog">关闭</button></div>' +
+      '<p>' + P.h(new Date(report.startedAt).toLocaleString()) +
+      (report.modelVersion ? ' · 模型 ' + P.h(report.modelVersion) : '') + '</p>' +
+      section('model', '建模规格', report.model) + section('solve', '本次求解结果', report.solve) +
+      (report.receipt ? section('receipt', '外部回执数值对照', report.receipt) : '') +
+      (requests.has(report) && ['Q1','Q2'].includes(report.taskId) ?
+        '<details><summary>使用外部求解结果</summary><p>下载本次模型请求，交给求解服务后，在本页选择返回的 JSON 文件核对数值。</p>' +
+        '<div class="file16-test-actions"><button type="button" class="btn small" data-action="file16-export-request">下载本次求解请求</button>' +
+        '<label>选择求解回执 <input type="file" id="file16-solver-receipt" accept=".json,application/json"></label></div></details>' : '') +
+      '<div class="file16-test-actions"><button type="button" class="btn" data-action="file16-export-report">下载测试报告</button>' +
+      '<button type="button" class="btn" data-action="file16-agent-open">返回题库</button></div></section>';
+    if (!dialog.open) dialog.showModal();
+  }
+
+  async function start(task) {
+    if (active || P.state.busy || P.dispatch.isAutoRunning()) return;
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(16)),
+      byte => byte.toString(16).padStart(2, '0')).join('');
+    const report = {taskId:task.id, evaluationId:id, startedAt:new Date().toISOString(), prompt:task.prompt,
+      model:incomplete('尚未取得本次编译模型。'), solve:incomplete('尚未取得本次计算结果。')};
+    const state = P.state;
+    let compiled, cancelled = false;
+    active = report;
+    try {
+      P.el('dialog').close();
+      P.dispatch.fillRequest(task.prompt, 'single');
+      const result = await P.dispatch.autoDispatch(task.prompt, {
+        id,
+        onCompiled(draft, current, version) {
+          compiled = current;
+          report.modelVersion = version;
+          report.specHash = current.spec_hash;
+          requests.set(report, {...P.dispatch.solverRequest(), evaluation_id:id});
+          report.model = P.file16ModelCheck(task.id, draft, current);
+          if (current.spec?.benchmark) report.model.scope = '平台识别原题后使用内置题型模型。以下逐项核对本次编译输出与题面、出题人澄清。';
+        }
+      });
+      report.solve = await P.file16SolveCheck(task.id, result, compiled,
+        {modelVersion:report.modelVersion, evaluationId:id});
+      report.computationId = result?.computation_id || null;
+    } catch (error) {
+      cancelled = error.name === 'AbortError';
+      const message = cancelled ? '用户已停止此次测试。' : error.message || '测试执行中断。';
+      if (!compiled) report.model = incomplete(message);
+      report.solve = incomplete(message, error.name === 'EvaluationReceiptError' ? 'fail' : 'unavailable');
+    } finally {
+      active = null;
+      reports.set(task.id, report);
+    }
+    if (!cancelled && (!compiled || state.compiled === compiled) && !state.busy) show(report);
+    return report;
+  }
+
+  P.file16PlatformTest = {start, last:id => reports.get(id), show};
+  P.actions['file16-export-report'] = () => {
+    if (displayed) P.download('平台测试-' + displayed.taskId + '-' + displayed.evaluationId + '.json', displayed);
+  };
+  P.actions['file16-export-request'] = () => {
+    const request = requests.get(displayed);
+    if (request) P.download('求解请求-' + displayed.taskId + '-' + displayed.evaluationId + '.json', request);
+  };
+  document.addEventListener('change', async event => {
+    if (event.target.id !== 'file16-solver-receipt') return;
+    const report = displayed, file = event.target.files?.[0];
+    if (!file || !requests.has(report)) return;
+    event.target.value = '';
+    const serial = (report.receiptSequence || 0) + 1;
+    report.receiptSequence = serial;
+    let outcome;
+    try {
+      if (file.size > 8000000) throw Error('回执超过 8 MB。');
+      const receipt = JSON.parse(await file.text());
+      outcome = await P.file16SolveCheck(report.taskId, receipt, {spec_hash:report.specHash},
+        {modelVersion:report.modelVersion, evaluationId:report.evaluationId, receiptFile:true});
+    } catch {
+      outcome = incomplete('请提供小于或等于 8 MB 的有效 JSON 求解回执。');
+    }
+    if (serial !== report.receiptSequence) return;
+    report.receipt = outcome;
+    if (displayed === report && P.el('dialog').open && P.el('file16-platform-report')) show(report);
+  });
+})(window.PA);

@@ -242,7 +242,7 @@
     if (navigateCommand(input)) return {navigation:true};
     return s.draft ? addConstraint(input) : analyze(input);
   }
-  async function autoDispatch(input) {
+  async function autoDispatch(input, assessment = null) {
     if (s.busy || isAutoRunning()) throw Error('一键调度正在进行，请等待或先停止。');
     if (navigateCommand(input)) return {navigation:true};
     const typed = String(input ?? '').trim(), text = ensureText(typed || s.prompt || state.input);
@@ -263,8 +263,9 @@
         await build(token);
         assertActive();
       }
+      assessment?.onCompiled(s.draft, s.compiled, s.active);
       state.automation.step = 'solve';
-      const result = await run(token);
+      const result = await run(token, assessment);
       assertActive();
       state.automation.step = 'result';
       await openResults(token);
@@ -422,7 +423,7 @@
       finish: enqueue
     };
   }
-  async function run(owner=null) {
+  async function run(owner=null, assessment=null) {
     assertMode(owner);
     if (state.pendingRequest || state.pendingConstraint) throw Error('当前补充尚未应用，不能继续使用原模型结果。');
     if (s.busy) throw Error('请等待当前操作完成。');
@@ -455,13 +456,28 @@
           state.progress.stages[3].label='核对16时段状态';state.progress.stages[4].label='核对目标与运行边界';
           result=await H.runArchive({spec:c.spec,modelVersion:version,onProgress:event=>{guard(revision,taskId,version);if(event.index===1)display.waiting('读取4小时运行计划');else if(event.index===2)display.milestone(3,'运行数据已载入',event.detail);else if(event.index===3)display.milestone(4,'16时段状态核对完成',event.detail);else if(event.index===4)display.milestone(5,'目标与运行边界核对完成',event.detail);}});
         }
-        else if (!H.isHorizon(c.spec) && P.benchmark.forSpec(c.spec)?.reference_result) result=await P.workflow.runVerified({onProgress});
+        else if (!(assessment && String(P.config.solver?.baseUrl || '').trim()) &&
+                 !H.isHorizon(c.spec) && P.benchmark.forSpec(c.spec)?.reference_result) {
+          result=await P.workflow.runVerified({onProgress});
+        }
         else {
           if (executionStatus() === 'service-required') throw Error('当前模型需要新的计算结果，请先连接 MATLAB + COPT 计算服务。');
           state.progress.stages[3].label = '检查返回数据';state.progress.stages[4].label = extensions?.isDerived(c.spec) ? '核对追加约束' : '核对结果归属';
           display.waiting('等待 MATLAB + COPT 返回');
-          const upstream = await P.remote('solver', solverRequest(),'POST',requestOptions());
+          const payload = solverRequest();
+          if (assessment) payload.evaluation_id = assessment.id;
+          const upstream = await P.remote('solver', payload,'POST',requestOptions());
           guard(revision, taskId, version);
+          if (assessment && (upstream?.evaluation_id !== assessment.id || upstream?.model_version !== version ||
+              upstream?.spec_hash !== hash || upstream?.solver_executed_now !== true ||
+              ['verified','archive','imported'].includes(upstream?.origin) ||
+              upstream?.verification?.run_type === 'consistency_recheck' ||
+              ['attachment_reference','calculated_parameter_plan'].includes(upstream?.source_origin) ||
+              typeof upstream?.computation_id !== 'string' || !upstream.computation_id.trim())) {
+            const error = Error('求解服务回执缺少本次实算记录，或测试编号、模型版本、模型哈希不匹配。');
+            error.name = 'EvaluationReceiptError';
+            throw error;
+          }
           if (upstream.spec_hash !== hash) throw Error('计算结果与当前模型不一致。');
           if (!['optimal','feasible','verified'].includes(upstream.status) || upstream.periods?.length !== rangeInfo().periods) throw Error('计算服务未返回完整的'+rangeLabel()+'方案。');
           display.milestone(3, '计算服务已返回');
