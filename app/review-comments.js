@@ -90,7 +90,7 @@
   const state = {open:false,tool:'browse',session:null,comments:[],filter:'pending',scope:'all',selected:null,draft:null,busy:false,loading:false,error:'',syncedAt:null,members:[],managing:false,epoch:0,requests:new Set(),refreshing:0,positionFrame:0,observer:null,highlight:null,returnFocus:null,dialog:null,accessToken:'',accessInvalid:false,revealedLink:null,editingLink:null};
   let root, panel, list, status, composer, memberBody, pinLayer, targetOutline, toggle, sessionBox, controls;
   let poll;
-  const pageNames = {home:'平台概览',request:'需求输入',model:'动态建模',math:'模型确认',check:'模型校验',solve:'方案计算',result:'运行结果',data:'节点与测点',history:'业务题目与答案',documents:'使用说明','model-config':'模型配置','system-data':'系统数据'};
+  const pageNames = {home:'平台概览',request:'需求输入',model:'动态建模',math:'模型确认',check:'模型校验',solve:'方案计算',result:'运行结果',data:'节点与测点',documents:'使用说明','model-config':'模型配置','system-data':'系统数据'};
   const tabNames = {benchmark:'运行概览',map:'电气拓扑',generators:'机组出力',voltage:'母线电压',matrix:'线路状态',lines:'线路状态',compare:'时段对比',process:'计算记录',studio:'动态建模',versions:'模型记录',model:'模型参数',mapping:'节点与测点',services:'计算服务',snapshot:'断面数据',columns:'模型方程'};
   function currentContext() {
     const p = P(), s = p?.state || {}, c = {page:s.page || doc.body.dataset.adPage || 'home',tab:s.tabs?.[s.page] || ''};
@@ -312,9 +312,9 @@
       if (!p || !s || !context.page) {setStatus('当前页面无法定位这条批注。',true); return;}
       if (s.busy) {setStatus('请等待当前操作完成后再定位。',true); return;}
       try {
+        if (context.page === 'history' || context.benchmarkBrowseId) throw new Error('这条批注对应的资料页已下线。');
         if (context.page === 'result') {
-          if (context.benchmarkBrowseId) { if (!p.benchmark?.task?.(context.benchmarkBrowseId)) throw new Error('这条批注对应的业务页面已变化。'); s.benchmarkBrowseId = context.benchmarkBrowseId; }
-          else if (context.resultScope) {
+          if (context.resultScope) {
             if (context.resultScope === 'model') {
               const result = p.currentModelResult?.();
               if (!p.modelResultCurrent?.() || context.questionId && result?.question_id !== context.questionId || context.specHash && result?.spec_hash !== context.specHash) throw new Error('这条批注对应的模型结果当前未载入，请先打开对应结果。');

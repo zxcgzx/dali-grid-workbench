@@ -29,8 +29,7 @@ P.adIcon=icon;
 const primary=[
 {id:'modeling',label:'调度工作台',icon:'model',page:'request',hint:'需求与模型'},
 {id:'map',label:'结果分析',icon:'map',page:'result',tab:'benchmark',hint:'运行指标 · 电气拓扑 · 大理地图'},
-{id:'nodes',label:'节点与测点',icon:'nodes',page:'data',tab:'mapping',hint:'坐标 · 测点 · 映射'},
-{id:'history',label:'业务题目与答案',icon:'history',page:'history',hint:'业务方案'}];
+{id:'nodes',label:'节点与测点',icon:'nodes',page:'data',tab:'mapping',hint:'坐标 · 测点 · 映射'}];
 const secondary=[
 {id:'versions',label:'模型记录',icon:'branch',page:'model',tab:'versions'},
 {id:'services',label:'计算服务',icon:'plug',page:'data',tab:'services'},
@@ -51,8 +50,8 @@ const extra=[
 const routes=[...primary,...secondary,...extra],modelingPages=new Set(['request','model','math','check','solve','model-config','system-data']);
 let auxiliaryOpen=false,collapsed=false,focused=false,mobileOpen=false,lastNavRoute=null;
 try{collapsed=localStorage.getItem('ad-sidebar-collapsed')==='true';}catch{}
-P.nav.push(['history','业务题目与答案',''],['documents','使用说明','']);
-Object.assign(P.titles,{result:'运行结果',model:'智能建模',history:'业务题目与答案',documents:'使用说明'});
+P.nav.push(['documents','使用说明','']);
+Object.assign(P.titles,{result:'运行结果',model:'智能建模',documents:'使用说明'});
 s.page='request';s.tabs.model='studio';
 function selectedRoute(){
 if(s.page==='model'&&['versions','decomposition'].includes(s.tabs.model))return s.tabs.model;
@@ -74,7 +73,6 @@ const c=P.el('ad-collapse');c.innerHTML=icon(collapsed?'expand':'collapse');c.ti
 const f=P.el('ad-focus-toggle');f.innerHTML=icon(focused?'unfocus':'focus');f.title=focused?'退出专注模式':'进入专注模式';f.setAttribute('aria-label',f.title);f.setAttribute('aria-pressed',String(focused));P.el('ad-mobile-menu').setAttribute('aria-expanded',String(mobileOpen));
 }
 function route(id){const r=routes.find(x=>x.id===id);if(!r||s.busy||P.dispatch?.isAutoRunning?.())return;mobileOpen=false;setShellState();P.go(r.page,r.tab);const d=P.el('ad-command-dialog');if(d.open)d.close();P.el('main')?.focus?.({preventScroll:true});}
-P.views.history=()=>P.benchmark.historyHTML();
 P.views.documents=function(){return '<div class="section-head"><h2>V1.0 使用说明</h2>'+P.btn('下载说明','ad-download-guide')+'</div><div class="grid two">'+P.card('完成一个调度任务','<ol class="ad-doc-list"><li>选择单断面或4小时，输入需求；也可点击业务例子后修改。</li><li>生成动态模型，查看逐段输出的条件和数学公式；需要时停止生成或继续补充。</li><li>进入方案计算，查看进度与运行条件检查。</li><li>结果自动显示，可查看最低电压、出力、拓扑与大理地图。</li></ol><button class="btn primary" data-ad-route="modeling">开始调度任务</button>')+P.card('在线审阅','<p>通过专用审阅链接打开网站即可批注，无需邮箱登录。管理员在批注面板生成老师的审阅链接；请使用“复制审阅链接”按钮分享。</p><p>老师提交后，在“全部页面”中查看“待修改”或“全部”，点击“定位”回到对应位置。</p>')+'</div><div class="grid two mt">'+P.card('母线名称','<p>当前保留母线编号。拿到实际名称后，可在“节点与测点”导入对应表，统一用于自然语言输入和结果展示。</p>'+P.btn('母线名称对应表','dispatch-bus-names'))+P.card('计算范围与结果','<p>单断面与4小时（16时段）可按任务选择。既有单断面业务和4小时运行计划分别匹配对应数据；修改条件或范围后，需要相应的新模型与计算结果。</p><p>新的优化计算通过MATLAB + COPT计算服务完成。</p><button class="btn" data-ad-route="services">计算服务</button>')+'</div>';};
 P.actions['ad-download-guide']=()=>P.download('V1.0-工作台使用说明.md',"# 运行方式智能调整平台 V1.0\n\n## 四步流程\n需求输入 → 动态建模 → 方案计算 → 结果分析。\n\n先选择单断面或4小时（16个15分钟时段）。填写需求或选取一个业务例子。手动调度时，依次点击当前带手指提示的“下一步”，完成需求识别、建模、计算并打开结果分析。\n\n## 动态建模\n系统显示理解需求、整理条件和生成模型等工作状态，业务条件逐段输出，完整公式成块排版。可以停止未完成的生成；停止后的模型不能直接用于计算。建模展示进度和计算服务进度分别处理。\n\n## 计算范围\n单断面使用对应业务模型。4小时运行计划保留正常方式、876号线路退出、192号机组退出三种方式各16个时段，可逐时段查看结果。它与七个单断面原题有独立的设备映射、目标定义和结果来源。\n\n将单断面题目改为4小时，或改变任何约束，会生成新的模型请求，不能复用原题答案；需要完整时序数据和新的MATLAB + COPT计算结果。\n\n## 审阅\n管理员生成独立审阅链接，用页面内复制按钮分享。老师无需邮箱登录。在批注面板选择全部页面查看意见，定位后处理并标记已解决。\n\n## 母线名称\n通过节点与测点中的母线名称对应表导入id/name或bus_id/name记录。未提供名称的母线继续显示编号；重名时输入具体编号。名称映射保存在当前浏览器。\n",'text/markdown');
 

@@ -219,7 +219,7 @@
     ...['节点与测点','节点','测点'].map(name=>[name,{page:'data',tab:'mapping'}]),
     ['计算服务',{page:'data',tab:'services'}],['模型配置',{page:'model-config'}],
     ...['系统数据','导入系统数据','实时数据'].map(name=>[name,{page:'system-data'}]),
-    ['业务题目与答案',{page:'history'}],['模型记录',{page:'model',tab:'versions'}],['使用说明',{page:'documents'}]
+    ['模型记录',{page:'model',tab:'versions'}],['使用说明',{page:'documents'}]
   ]);
   function navigateCommand(input) {
     let text = String(input ?? '').trim().replace(/[。！!？?；;，,]+$/g,'').trim();
@@ -264,6 +264,7 @@
         assertActive();
       }
       assessment?.onCompiled(s.draft, s.compiled, s.active);
+      if (assessment && !String(P.config.solver?.baseUrl || '').trim()) return null;
       state.automation.step = 'solve';
       const result = await run(token, assessment);
       assertActive();

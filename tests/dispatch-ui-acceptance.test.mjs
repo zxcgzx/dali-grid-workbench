@@ -10,7 +10,7 @@ test('single-snapshot wording stays concise on workflow and auxiliary taskbars w
   const {P,s,nodes}=setup();
   await P.dispatch.analyze(P.benchmark.task('BAS-LOAD').prompt);
   const original=JSON.stringify(s.draft),minutes=s.draft.R.step_minutes;
-  for(const page of ['request','model','data','model-config','system-data','history']){
+  for(const page of ['request','model','data','model-config','system-data','documents']){
     s.page=page;if(page==='model')s.tabs.model='studio';P.render();
     assert.match(nodes.get('taskbar').innerHTML,/单断面/);
     assert.doesNotMatch(nodes.get('taskbar').innerHTML,/1\s*时段\s*×|15\s*分钟|15\s*min/);

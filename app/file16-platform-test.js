@@ -40,7 +40,7 @@
         '<div class="file16-test-actions"><button type="button" class="btn small" data-action="file16-export-request">下载本次求解请求</button>' +
         '<label>选择求解回执 <input type="file" id="file16-solver-receipt" accept=".json,application/json"></label></div></details>' : '') +
       '<div class="file16-test-actions"><button type="button" class="btn" data-action="file16-export-report">下载测试报告</button>' +
-      '<button type="button" class="btn" data-action="file16-agent-open">返回题库</button></div></section>';
+      '<button type="button" class="btn" data-action="file16-agent-open">返回评测选题</button></div></section>';
     if (!dialog.open) dialog.showModal();
   }
 
@@ -69,6 +69,7 @@
       });
       report.solve = await P.file16SolveCheck(task.id, result, compiled,
         {modelVersion:report.modelVersion, evaluationId:id});
+      if (!result && ['Q1','Q2'].includes(task.id)) report.solve.scope = '本次未连接求解服务，可在下方导入本次求解回执，或在本地服务版连接求解器后重新评测。';
       report.computationId = result?.computation_id || null;
     } catch (error) {
       cancelled = error.name === 'AbortError';

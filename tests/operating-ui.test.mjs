@@ -60,14 +60,14 @@ for (const id of ['Q1', 'Q2']) {
   });
 }
 
-test('historical scenario browsing never mixes another task with current result tabs or export',async()=>{
+test('retired reference routes cannot replace the current result or export',async()=>{
   const env=harness({benchmark:true}),{P,s,nodes}=env;
   await generateReady(env,P.benchmark.task('Q1').prompt);confirmAll(env);await P.dynamic.apply();
   await P.actions['confirm-and-validate']();P.actions['continue-solve']();await P.actions['run-verified']();
   s.benchmarkBrowseId='Q4';s.tabs.result='benchmark';P.render();
   const html=nodes.get('view').innerHTML;
-  assert.match(html,/data-benchmark-reference="Q4"/);
-  assert.doesNotMatch(html,/data-tab="map"|data-action="export-run"/);
+  assert.match(html,/data-benchmark-reference="Q1"/);
+  assert.doesNotMatch(html,/data-benchmark-reference="Q4"/);
   assert.equal(s.result.question_id,'Q1');
   await P.actions['return-current-result']();
   assert.equal(s.benchmarkBrowseId,null);
@@ -79,9 +79,9 @@ test('historical scenario browsing never mixes another task with current result 
 
 test('runtime navigation and main views contain no removed module or placeholder labels',()=>{
   const {P,s}=harness({benchmark:true});
-  assert.equal(P.nav.some(item=>item[0]==='risk'),false);
+  assert.equal(P.nav.some(item=>['risk','history'].includes(item[0])),false);
   assert.equal(P.config.risk,undefined);assert.equal(P.config.reward,undefined);
-  for(const name of ['home','math','check','solve','result','history','documents']){
+  for(const name of ['home','math','check','solve','result','documents']){
     s.page=name;
     assert.doesNotMatch(P.views[name](),/风险协商|风险评估与协商|data-target="risk"|\bdemo\b|单断面演示模式/i);
   }

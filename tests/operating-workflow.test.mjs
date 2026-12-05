@@ -224,9 +224,7 @@ test('result overview requires an explicit current result or explicit historical
   P.state.active = 'V2';
   assert.doesNotMatch(P.benchmark.resultPageHTML(), /data-benchmark-reference=/);
   P.state.benchmarkBrowseId = 'Q2';
-  assert.match(P.benchmark.resultPageHTML(), /data-benchmark-reference="Q2"/);
-  assert.match(P.benchmark.resultPageHTML(), /这里查看已保存的计算结果/);
-  assert.doesNotMatch(P.benchmark.resultPageHTML(), /本次已完成/);
+  assert.doesNotMatch(P.benchmark.resultPageHTML(), /data-benchmark-reference=/);
 });
 
 test('HTTP LAN environments without Web Crypto retain full SHA-256 verification', async () => {

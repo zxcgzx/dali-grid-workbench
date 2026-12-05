@@ -1,6 +1,13 @@
-.file16-examples-heading { display: flex; align-items: center; gap: 10px; }
-.file16-agent-entry { border: 0; background: transparent; color: var(--brand); font: inherit; padding: 0 3px; }
-.file16-agent-entry:hover { text-decoration: underline; }
+.dw-panel-head .file16-assessment-entry, .file16-agent-panel .file16-start-assessment {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 40px; padding: 7px 16px; border: 1px solid var(--brand, #94070a);
+  border-radius: 8px; background: var(--brand, #94070a); color: white;
+  font: inherit; font-size: 15px; font-weight: 650; line-height: 1.25; white-space: nowrap; cursor: pointer;
+}
+.file16-assessment-entry:hover:not(:disabled), .file16-agent-panel .file16-start-assessment:hover { background: #790b10; }
+.file16-assessment-entry:focus-visible, .file16-start-assessment:focus-visible { outline: 3px solid #be7376; outline-offset: 3px; }
+.file16-assessment-entry:disabled { opacity: .55; cursor: default; }
+@media (max-width: 700px) { .dw-panel-head .file16-assessment-entry { min-height: 44px; } }
 .file16-agent-panel { display: grid; gap: 12px; }
 .file16-agent-panel .card-head, .file16-agent-panel h3, .file16-agent-panel h4, .file16-agent-panel p { margin: 0; }
 .file16-agent-panel select { width: 100%; margin-top: -6px; }
@@ -8,10 +15,6 @@
 .file16-agent-panel button { justify-self: start; }
 .file16-agent-panel details, .file16-agent-current { padding-top: 10px; border-top: 1px solid var(--line); }
 .file16-agent-panel summary { cursor: pointer; }
-.file16-agent-panel dl, .file16-agent-panel ul { margin: 8px 0 0; }
-.file16-agent-panel ul { padding-left: 20px; }
-.file16-agent-panel dt { font-weight: 600; }
-.file16-agent-panel dd { margin: 0 0 7px; }
 .file16-agent-panel details p { margin-top: 6px; }
 .file16-agent-current { display: grid; gap: 8px; }
 .file16-agent-current p { white-space: pre-line; overflow-wrap: anywhere; }

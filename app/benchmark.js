@@ -144,28 +144,29 @@
       taskDetail + panel('线路投退', table(['调整类型', '线路'], [['检修退出', maintenance.length ? maintenance.map(id => id + '号线').join('、') : '无'], ['主动开断', optional.length ? optional.map(id => id + '号线').join('、') : '无']]), '<span class="bm-status is-pass">网络连通</span>') +
       fold('目标分解', objectiveDetails) + fold('计算记录', sourceDetails) + fold('业务条件', businessDetails) + '</div>';
   }
-  function referenceHTML(spec) { return referenceTaskHTML(forSpec(spec)); }
+  function referenceHTML(spec) {
+    const task = forSpec(spec), result = currentVerifiedResult();
+    return result && task?.id === result.question_id ? referenceTaskHTML(task, result) : '';
+  }
   function configurationHTML(spec) {
     const task = forSpec(spec);
     if (!task) return P.empty('模型已偏离原题口径', '请回到动态建模重新整理需求，再生成当前规格。');
     const c = task.compiled;
     if (task.level === 'L-Bas') {
       const changes = c.changes || [];
-      return '<div class="bm-reference bm-parameter-configuration">' + panel(task.level + ' · ' + task.title, '<p class="bm-body">' + h(spec.prompt) + '</p>' + table(['配置', '当前值'], [['时域', spec.R.periods + ' 个断面 / ' + spec.R.step_minutes + ' 分钟'], ['模型结构', '保持现有结构'], ['计算方式', '固定拓扑交流状态计算'], ['电压边界', '软边界，越限量计入评分']])) + panel('参数调整', table(['对象', '参数', '调整前', '调整后', '单位'], changes.map(item => [item.object, item.field, num(item.before), num(item.after), item.unit]))) + panel('目标函数', P.mathHTML(c.objective, {label: '当前目标函数'})) + panel('运行约束', '<div class="bm-body">' + c.formulas.map(formula => '<h4>' + h(formula.name) + '</h4>' + P.mathHTML(formula.expression, {label: formula.name})).join('') + '</div>') + '<div class="bm-case-actions">' + action('重新建模', 'model', task.id, true) + (task.reference_result ? action('查看运行结果', 'open', task.id) : '') + '</div></div>';
+      return '<div class="bm-reference bm-parameter-configuration">' + panel(task.level + ' · ' + task.title, '<p class="bm-body">' + h(spec.prompt) + '</p>' + table(['配置', '当前值'], [['时域', spec.R.periods + ' 个断面 / ' + spec.R.step_minutes + ' 分钟'], ['模型结构', '保持现有结构'], ['计算方式', '固定拓扑交流状态计算'], ['电压边界', '软边界，越限量计入评分']])) + panel('参数调整', table(['对象', '参数', '调整前', '调整后', '单位'], changes.map(item => [item.object, item.field, num(item.before), num(item.after), item.unit]))) + panel('目标函数', P.mathHTML(c.objective, {label: '当前目标函数'})) + panel('运行约束', '<div class="bm-body">' + c.formulas.map(formula => '<h4>' + h(formula.name) + '</h4>' + P.mathHTML(formula.expression, {label: formula.name})).join('') + '</div>') + '<div class="bm-case-actions">' + action('重新建模', 'model', task.id, true) + '</div></div>';
     }
-    return '<div class="bm-reference">' + panel(task.level + ' · ' + task.title, '<p class="bm-body">' + h(spec.prompt) + '</p>' + table(['配置', '当前值'], [['断面 / 积分时间', '1 个断面 / 15 分钟'], ['优化与复核', 'COPT MIQP / MATPOWER 交流复核'], ['主动开断上限', '至多 1 条，检修停运另计'], ['候选线路数量', c.scale.switch_candidates], ['基准数据', '与原始 File16 SHA-256 一致']])) + panel('目标函数', P.mathHTML(c.objective, {label: '当前基准目标'})) + panel('参数与约束', table(['目标项', '系数'], spec.s.objectives.map(term => [P.objectives[term.kind] || term.kind, term.weight])) + '<div class="bm-body">' + c.formulas.map(formula => '<h4>' + h(formula.name) + '</h4>' + P.mathHTML(formula.expression, {label: formula.name})).join('') + '</div>') + '<div class="bm-case-actions">' + action('载入题目重新建模', 'model', task.id, true) + (task.reference_result ? action('查看参考结果', 'open', task.id) : '') + '</div></div>';
+    return '<div class="bm-reference">' + panel(task.level + ' · ' + task.title, '<p class="bm-body">' + h(spec.prompt) + '</p>' + table(['配置', '当前值'], [['断面 / 积分时间', '1 个断面 / 15 分钟'], ['优化与复核', 'COPT MIQP / MATPOWER 交流复核'], ['主动开断上限', '至多 1 条，检修停运另计'], ['候选线路数量', c.scale.switch_candidates], ['基准数据', '与原始 File16 SHA-256 一致']])) + panel('目标函数', P.mathHTML(c.objective, {label: '当前基准目标'})) + panel('参数与约束', table(['目标项', '系数'], spec.s.objectives.map(term => [P.objectives[term.kind] || term.kind, term.weight])) + '<div class="bm-body">' + c.formulas.map(formula => '<h4>' + h(formula.name) + '</h4>' + P.mathHTML(formula.expression, {label: formula.name})).join('') + '</div>') + '<div class="bm-case-actions">' + action('载入题目重新建模', 'model', task.id, true) + '</div></div>';
   }
-  function historyHTML() {
-    const tasks = all().filter(task => task.reference_result);
-    return '<div class="section-head"><div><h2>业务场景</h2></div></div><div class="bm-case-grid">' + tasks.map(task => '<article class="bm-case-card"><div class="bm-eyebrow">' + h(task.id) + ' · ' + h(task.level) + '</div><h3>' + h(task.title) + '</h3><p>' + h(task.prompt) + '</p><div class="bm-case-actions">' + action('开始建模', 'model', task.id, true) + action('查看方案', 'open', task.id) + '</div></article>').join('') + '</div>';
+  function currentVerifiedResult() {
+    const result = P.currentModelResult?.() || (!P.isOperatingResult?.(P.state.result) ? P.state.result : null);
+    const currentTask = P.benchmark.forSpec(P.state.draft);
+    return result?.origin === 'verified' && result.spec_hash === P.state.compiled?.spec_hash && result.model_version === P.state.active && result.question_id === currentTask?.id && (P.modelResultCurrent?.() ?? P.resultCurrent(result)) ? result : null;
   }
   function resultPageHTML() {
-    const result = P.currentModelResult?.() || (!P.isOperatingResult?.(P.state.result) ? P.state.result : null), browsing = P.state.benchmarkBrowseId;
-    const currentTask = P.benchmark.forSpec(P.state.draft);
-    const currentResult = result?.origin === 'verified' && result.spec_hash === P.state.compiled?.spec_hash && result.model_version === P.state.active && result.question_id === currentTask?.id && (P.modelResultCurrent?.() ?? P.resultCurrent(result)) ? result : null;
-    const task = browsing ? all().find(item => item.id === browsing && item.reference_result) : currentResult ? currentTask : null;
-    if (!task) return P.empty('当前模型尚未生成运行方案', '', P.btn('前往方案计算', 'nav', 'primary', 'data-target="solve"'));
-    return (browsing ? '<div class="bm-browse-toolbar">' + action('开始建模', 'model', task.id, true) + '</div>' : '') + referenceTaskHTML(task, browsing ? null : currentResult);
+    const result = currentVerifiedResult();
+    if (!result) return P.empty('当前模型尚未生成运行方案', '', P.btn('前往方案计算', 'nav', 'primary', 'data-target="solve"'));
+    return referenceTaskHTML(P.benchmark.forSpec(P.state.draft), result);
   }
   function install(data) {
     if (data?.schema_version !== 'file16-benchmark.1' || !Array.isArray(data.cases) || data.source_sha256 !== P.case?.sha256) throw Error('File16 基准数据与当前断面不一致。');
@@ -173,7 +174,7 @@
     catalog = copy(data);
     P.scenarios = all().map(({id, level, title, prompt, business_type}) => ({id, level, title, prompt, business_type}));
   }
-  P.benchmark = {install, match: prompt => {const task = match(prompt); return task && copy(task);}, forSpec: spec => {const task = forSpec(spec); return task && copy(task);}, canHandle, compile, generate, validation, referenceHTML, historyHTML, resultPageHTML, configurationHTML,
+  P.benchmark = {install, match: prompt => {const task = match(prompt); return task && copy(task);}, forSpec: spec => {const task = forSpec(spec); return task && copy(task);}, canHandle, compile, generate, validation, referenceHTML, resultPageHTML, configurationHTML,
     task: id => {const task = all().find(task => task.id === id); return task && copy(task);}, cases: () => all().map(({id, level, title, prompt}) => ({id, level, title, prompt}))};
   const remoteAPI = P.api;
   P.api = async function (path, body, timeout, requestOptions) {
@@ -202,13 +203,15 @@
     if (!button || button.disabled || P.state.busy) return;
     const task = all().find(item => item.id === button.dataset.id);
     if (!task) return;
-    if (button.dataset.benchmarkAction === 'export') {const result = P.currentModelResult?.() || (!P.isOperatingResult?.(P.state.result) ? P.state.result : null); const isCurrent = !P.state.benchmarkBrowseId && result?.origin === 'verified' && result.question_id === task.id && result.spec_hash === P.state.compiled?.spec_hash && result.model_version === P.state.active && (P.modelResultCurrent?.() ?? P.resultCurrent(result)); P.download('运行方案-' + task.id + '.json', isCurrent ? result : {origin: 'attachment_reference', solver_executed_now: false, question: task.prompt, ...copy(task.reference_result), source_paths: task.source_paths, verification: task.verified_checks});}
-    if (P.dispatch && ['model','open'].includes(button.dataset.benchmarkAction)) {
-      const openResult = button.dataset.benchmarkAction === 'open';
-      P.dispatch.analyze(task.prompt).then(() => P.dispatch.build()).then(() => openResult ? P.dispatch.run() : null).catch(error => P.toast(error.message));
+    if (button.dataset.benchmarkAction === 'export') {
+      const result = currentVerifiedResult();
+      if (result?.question_id === task.id) P.download('运行方案-' + task.id + '.json', result);
       return;
     }
-    if (button.dataset.benchmarkAction === 'open') {P.state.benchmarkBrowseId = task.id; P.state.benchmarkResultId = task.id; P.go('result', 'benchmark');}
+    if (P.dispatch && button.dataset.benchmarkAction === 'model') {
+      P.dispatch.analyze(task.prompt).then(() => P.dispatch.build()).catch(error => P.toast(error.message));
+      return;
+    }
     if (button.dataset.benchmarkAction === 'model') {P.state.benchmarkBrowseId = null; P.go('model', 'studio'); P.actions?.['dm-example']?.({dataset: {id: task.id}});}
   });
 })(window.PA);

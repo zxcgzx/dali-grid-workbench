@@ -36,8 +36,8 @@ test('all seven original prompts enter editable single-period drafts and recogni
     select(task.id);
     const html = nodes.get('dialog-content').innerHTML;
     assert.ok(html.includes(P.h(task.prompt)));
-    for (const row of task.runs) assert.ok(html.includes(P.h(row.label)) && html.includes(P.h(row.state)));
-    assert.ok(html.includes('历史评测记录（' + task.runs.length + '）'));
+    assert.ok(html.includes('开始评测 ' + task.id));
+    assert.doesNotMatch(html, /历史评测记录|出题人澄清|业务题目与答案/);
     action('fill');
     assert.equal(s.draft, null);
     assert.equal(s.active, null);
@@ -52,6 +52,22 @@ test('all seven original prompts enter editable single-period drafts and recogni
   assert.equal(records.fetch.length, before);
   const q2 = tasks.find(task => task.id === 'Q2');
   assert.equal(P.benchmark.match(q2.prompt.replace('428', '429')), null);
+});
+
+test('the homepage assessment without a solver reports this model without loading or presenting a saved answer', async () => {
+  const {P, action, nodes, scope} = setup();
+  scope.location = {protocol:'file:'};
+  assert.match(P.views.request(), /file16-assessment-entry[^>]*>[\s\S]*?评测建模与求解<\/button>/);
+  let replays = 0;
+  P.workflow.runVerified = async () => { replays++; throw Error('不应载入历史方案'); };
+  await action('open');
+  const report = await action('evaluate');
+  assert.equal(replays, 0);
+  assert.equal(report.model.status, 'pass');
+  assert.equal(report.solve.status, 'unavailable');
+  assert.match(report.solve.scope, /未连接求解服务/);
+  assert.match(nodes.get('dialog-content').innerHTML, /平台测试报告/);
+  assert.equal(P.dispatch.currentResult(), null);
 });
 
 test('polling follows the allocated run, prevents duplicate starts and keeps late grades on their original task', async () => {

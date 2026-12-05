@@ -324,7 +324,6 @@
       await reveal(guard, signal);
       guard();
       d.status = 'ready'; d.stage = 3;
-      if (referenceTask(d.candidate)?.reference_result) message('assistant', d.candidate.level === 'L-Bas' ? '已关联参数调整运行方案。' : '已关联 COPT 已验证方案。', 'reference');
       message('assistant', '模型已生成：' + d.compiled.variables.length + ' 组变量、' + d.compiled.formulas.length + ' 类模型方程。\n确认需求后，继续确认模型。', 'complete');
       P.log('生成动态模型草稿', sourceLabel() + ' · ' + d.candidate.level);
     } catch (error) {
@@ -604,7 +603,6 @@
   function previewHTML() {
     const d = state(), spec = d.candidate, c = d.compiled;
     const service = serviceFailureHTML();
-    if (d.tab === 'reference') return referenceHTML(spec);
     if (!spec) return service + emptyHTML();
     if (d.tab === 'code') return service + (c ? codeHTML(c) : notice('模型编译完成后，构建代码和规格 JSON 会在这里显示。'));
     let output = service + (d.tab === 'model' ? structureHTML() + inspectorHTML() : summaryHTML(spec)) + missingHTML(spec);
@@ -626,18 +624,6 @@
     if (d.visible >= 5) output += conditionsHTML(spec);
     return output;
   }
-  function referenceHTML(spec) {
-    if (!spec) return '<section class="dm-reference-empty">' + icon('objective') + '<h3>先生成业务模型</h3></section>';
-    if (!state().compiled || !['ready', 'applied'].includes(state().status)) return notice('正在生成模型。');
-    const task = referenceTask(spec);
-    if (!task?.reference_result) return '<section class="dm-reference-empty">' + icon('objective') + '<h3>当前模型尚无运行方案</h3><p>请完成模型确认，提交计算。</p>' + button('查看模型方程', 'dm-tab', 'small', false, 'data-value="equations"') + '</section>';
-    if (dormantReference()) return notice('当前显示旧规格，请重新生成模型。', 'warn');
-    return '<div class="dm-reference-panel">' + (P.benchmark.referenceHTML?.(spec) || notice('方案正在载入。')) + '</div>';
-  }
-  function dormantReference() {
-    const d = state();
-    return d.status === 'ready' && !currentCandidate() || d.status === 'applied' && !currentApplied();
-  }
   function footerHTML() {
     const d = state();
     let info = '', actions = '';
@@ -656,7 +642,7 @@
   function view() {
     const d = state(), [label, cls] = statusInfo(), moving = motionAllowed();
     if (d.selectedNode && !inspectable()) d.selectedNode = null;
-    const tabs = [['model', '模型画布'], ['equations', '方程与审核'], ['reference', '运行方案'], ['code', '构建代码']];
+    const tabs = [['model', '模型画布'], ['equations', '方程与审核'], ['code', '构建代码']];
     return '<div class="dm-workspace' + (d.focused ? ' is-focused' : '') + (d.inputCollapsed ? ' is-input-collapsed' : '') + (!moving ? ' is-motion-off' : '') + (running() ? ' is-generating' : '') + '">' +
       '<div class="dm-toolbar"><div class="dm-heading"><h2>动态建模</h2><span class="dm-workspace-badge">V1.0</span></div><div class="dm-toolbar-actions">' + button(d.inputCollapsed ? '展开需求' : '收起需求', 'dm-toggle-input', 'dm-rail-toggle', false, 'id="dm-input-toggle" aria-expanded="' + !d.inputCollapsed + '" aria-controls="dm-assistant-panel"') + button('参数配置', 'dm-config', '', s.busy) + button('模型版本' + (s.versions.length ? ' · ' + s.versions.length : ''), 'dm-versions', '', s.busy) + button(icon('expand') + (d.focused ? '退出沉浸' : '沉浸建模'), 'dm-focus', 'dm-focus-button', false, 'id="dm-focus-toggle" aria-pressed="' + d.focused + '" aria-label="' + (d.focused ? '退出沉浸建模' : '开启沉浸建模') + '"') + '</div></div>' +
       '<div class="dm-layout"><section class="dm-panel dm-assistant" id="dm-assistant-panel" aria-label="建模助手"' + (d.inputCollapsed ? ' hidden' : '') + '><header class="dm-panel-header"><div class="dm-panel-title"><span class="dm-assistant-mark" aria-hidden="true">' + icon('demand') + '</span><h3>建模助手</h3></div><button type="button" class="dm-source" data-action="dm-settings" title="模型服务设置">' + h(d.mode === 'api' ? '模型 API' : '业务建模') + '</button></header>' +
@@ -699,7 +685,7 @@
     'dm-confirm-all': () => { if (state().status !== 'ready' || s.busy) return; effectiveConditions(state().candidate).forEach((_, i) => state().confirmations[i] = true); refresh(); },
     'dm-replay': replay, 'dm-replay-stop': () => cancelReplay(),
     'dm-stage': el => { const d = state(), value = Number(el.dataset.value); if (!Number.isInteger(value) || value < 0 || value > 4 || s.busy || !d.compiled || !['ready', 'applied'].includes(d.status)) return; cancelReplay(false); d.inspectPhase = value; d.tab = 'model'; refresh(); },
-    'dm-tab': el => { cancelReplay(false); state().selectedNode = null; state().tab = ['model', 'equations', 'reference', 'code'].includes(el.dataset.value) ? el.dataset.value : 'model'; refresh(); },
+    'dm-tab': el => { cancelReplay(false); state().selectedNode = null; state().tab = ['model', 'equations', 'code'].includes(el.dataset.value) ? el.dataset.value : 'model'; refresh(); },
     'dm-zoom': el => { const d = state(); d.canvasZoom = el.dataset.value === 'fit' ? 100 : Math.max(80, Math.min(140, (Number(d.canvasZoom) || 100) + (el.dataset.value === 'in' ? 10 : -10))); refresh(); const canvas = P.el('dm-canvas-viewport'); if (canvas?.scrollWidth > canvas.clientWidth) canvas.scrollLeft = (canvas.scrollWidth - canvas.clientWidth) / 2; if (canvas?.scrollHeight > canvas.clientHeight) canvas.scrollTop = (canvas.scrollHeight - canvas.clientHeight) / 2; },
     'dm-toggle-input': () => { state().inputCollapsed = !state().inputCollapsed; refresh(); },
     'dm-focus': () => { state().focused = !state().focused; refresh(); },
@@ -747,9 +733,9 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && active() && state().selectedNode && !document.querySelector('dialog[open]')) { event.preventDefault(); closeInspector(); return; }
     if (event.key === 'Escape' && active() && state().focused && !document.querySelector('dialog[open]')) { event.preventDefault(); state().focused = false; refresh(); }
-    if (active() && /^dm-tab-(model|equations|reference|code)$/.test(event.target.id) && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+    if (active() && /^dm-tab-(model|equations|code)$/.test(event.target.id) && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
       event.preventDefault(); cancelReplay(false); state().selectedNode = null;
-      const keys = ['model', 'equations', 'reference', 'code'], index = keys.indexOf(state().tab);
+      const keys = ['model', 'equations', 'code'], index = keys.indexOf(state().tab);
       state().tab = event.key === 'Home' ? keys[0] : event.key === 'End' ? keys[keys.length - 1] : keys[(index + (event.key === 'ArrowRight' ? 1 : keys.length - 1)) % keys.length];
       refresh(); P.el('dm-tab-' + state().tab)?.focus();
     }

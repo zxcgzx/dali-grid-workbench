@@ -39,20 +39,14 @@
       const title = P.benchmark.task(task.id)?.title || '';
       return '<option value="' + h(task.id) + '"' + (selected === task ? ' selected' : '') + '>' + h(task.id + ' · ' + title) + '</option>';
     }).join('');
-    const answers = selected.clarifications.map(row => '<dt>' + h(row.topic) + '</dt><dd>' + h(row.answer) + '</dd>').join('');
-    const history = selected.runs.map(row => '<li><strong>' + h(row.label) + '</strong> · ' + h(row.state) + '</li>').join('');
-    content.innerHTML = '<section class="file16-agent-panel"><div class="card-head"><h3>Agent 题库</h3>' +
+    content.innerHTML = '<section class="file16-agent-panel"><div class="card-head"><h3>建模与求解评测</h3>' +
       '<button type="button" class="btn small" data-action="close-dialog">关闭</button></div>' +
       '<label for="file16-agent-task">选择题目</label><select id="file16-agent-task">' + options + '</select>' +
       '<blockquote>' + h(selected.prompt) + '</blockquote>' +
-      '<div class="file16-test-actions"><button type="button" class="btn primary" data-action="file16-agent-evaluate">测试平台建模与求解</button>' +
+      '<div class="file16-test-actions"><button type="button" class="btn primary file16-start-assessment" data-action="file16-agent-evaluate">开始评测 ' + h(selected.id) + '</button>' +
       '<button type="button" class="btn" data-action="file16-agent-fill">填入需求（单断面）</button>' +
       (P.file16PlatformTest.last(selected.id) ? '<button type="button" class="btn" data-action="file16-agent-last">查看上次测试报告</button>' : '') + '</div>' +
-      '<p>使用所选题目运行平台，按题面与澄清核对建模规格。Q1、Q2 另有出题人提供的数值基准。</p>' +
-      '<details><summary>出题人澄清（' + selected.clarifications.length + '）</summary>' +
-      (answers ? '<dl>' + answers + '</dl>' : '<p>附件中没有此题的补充说明。</p>') + '</details>' +
-      '<details><summary>历史评测记录（' + selected.runs.length + '）</summary>' +
-      (history ? '<ul>' + history + '</ul>' : '<p>附件中没有此题的历史评测记录。</p>') + '</details>' +
+      '<p>7 道题均可评测建模。Q1、Q2 还可核对求解服务返回的数值结果。</p>' +
       '<details><summary>晓涵 Agent 独立作答</summary><div class="file16-agent-current"><p id="file16-agent-status" role="status"></p>' +
       '<button type="button" id="file16-agent-run" class="btn" data-action="file16-agent-run">运行晓涵 Agent 作答</button></div></details></section>';
     updateStatus();

@@ -181,8 +181,7 @@
     return '<div class="dw-range" role="group" aria-label="计算范围">' + [['single','单断面'],['4h','4小时']].map(([id,label])=>'<button type="button" data-dispatch-range="'+id+'" aria-pressed="'+(D.state.range===id)+'"'+(isBusy()?' disabled':'')+'>'+label+'</button>').join('') + '</div>';
   }
   function examplesHTML() {
-    const bank = '<button type="button" class="file16-agent-entry" data-action="file16-agent-open" aria-haspopup="dialog"'+(isBusy()?' disabled':'')+'>Agent 题库</button>';
-    return '<section class="dw-examples" aria-label="需求例子"><div class="dw-examples-title file16-examples-heading">试试这些需求' + bank + '</div><div class="dw-example-list">' + D.examples().map(item=>'<button type="button" data-dispatch-example="'+h(item.id)+'" title="'+h(item.prompt)+'" aria-label="'+h(item.label+'：'+item.prompt)+'"'+(isBusy()?' disabled':'')+'>'+h(item.label)+'</button>').join('') + '</div></section>';
+    return '<section class="dw-examples" aria-label="需求例子"><div class="dw-examples-title">试试这些需求</div><div class="dw-example-list">' + D.examples().map(item=>'<button type="button" data-dispatch-example="'+h(item.id)+'" title="'+h(item.prompt)+'" aria-label="'+h(item.label+'：'+item.prompt)+'"'+(isBusy()?' disabled':'')+'>'+h(item.label)+'</button>').join('') + '</div></section>';
   }
   function composerActionsHTML() {
     const busy=isBusy();
@@ -214,7 +213,9 @@
     const snapshot=streamSnapshot(), streaming=snapshot.isActive;
     const intro = '<div class="dw-intro"><span class="dw-intro-icon">' + icon('spark') + '</span><h2>用一句话，描述调度需求</h2><p>场景、设备与建模级别自动识别。</p></div>';
     const conversation = streaming ? requestStreamHTML(snapshot) : '<section>'+(messages || intro)+(s.draft ? coreConditionsHTML() : '')+'</section>';
-    const left = panelHTML('需求对话', (!streaming ? historyHTML() : '') + '<div id="dispatch-request-stream">'+conversation+'</div>' + (!streaming ? examplesHTML() : ''), {icon:'message', id:'dispatch-conversation', className:'dw-conversation-panel', tools:streaming||(s.busy&&D.state.status==='analyzing') ? '<span class="dw-pill is-working">正在识别</span>' : '<span class="dw-pill">'+(s.draft&&!D.state.pendingRequest?'已识别':'自然语言')+'</span>'});
+    const assessmentEntry = '<button type="button" class="file16-assessment-entry" data-action="file16-agent-open" aria-haspopup="dialog"' +
+      (isBusy() ? ' disabled' : '') + '>' + icon('check') + '评测建模与求解</button>';
+    const left = panelHTML('需求对话', (!streaming ? historyHTML() : '') + '<div id="dispatch-request-stream">'+conversation+'</div>' + (!streaming ? examplesHTML() : ''), {icon:'message', id:'dispatch-conversation', className:'dw-conversation-panel', tools:streaming||(s.busy&&D.state.status==='analyzing') ? '<span class="dw-pill is-working">正在识别</span>' : assessmentEntry});
     const homeView = ['map','summary'].includes(D.state.requestView) ? D.state.requestView : s.draft ? 'summary' : 'map';
     const homeTabs = '<div class="dw-home-tabs" role="group" aria-label="首页右侧视图">' + [['map','大理地图'],['summary','需求摘要']].map(([id,label])=>'<button type="button" data-dispatch-home-view="'+id+'" aria-pressed="'+(homeView===id)+'"'+(isBusy()?' disabled':'')+'>'+label+'</button>').join('') + '</div>';
     const map = homeView==='map' ? '<div class="dw-home-map" aria-label="大理州县区概览"><div class="dw-home-map-heading"><strong>大理白族自治州</strong><span>区域概览</span></div><div class="dw-home-map-canvas">'+homeMapHTML()+'</div></div>' : '';

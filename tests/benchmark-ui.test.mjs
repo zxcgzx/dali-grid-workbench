@@ -10,6 +10,13 @@ const controlsFor = (html, action) => [...html.matchAll(/<button\b[^>]*>/g)].map
 const foldedSection = (html, title) => [...html.matchAll(/<details\b[\s\S]*?<\/details>/g)].map(match => match[0]).find(section => section.includes('<summary>' + title + '</summary>'));
 const mathNodes = html => [...html.matchAll(/<math\b[\s\S]*?<\/math>/g)].map(match => match[0]);
 
+async function completedView(P) {
+  await P.actions['confirm-and-validate']();
+  P.actions['continue-solve']();
+  await P.actions['run-verified']();
+  return P.benchmark.resultPageHTML();
+}
+
 test('scenario controls expose two levels and dispatch business titles without treating question IDs as levels', () => {
   const {P, s} = harness({benchmark: true});
   const initial = P.dynamic.view();
@@ -47,27 +54,13 @@ for (const id of ['Q1', 'Q3', 'Q4']) {
     assert.equal(records.fetch.length, 0, 'exact catalog generation is independent of upstream');
     const transcript = d.messages.map(message => message.text).join('\n');
     for (const mapping of task.spec.inference_chain) assert.ok(transcript.includes(mapping.mechanism));
-    assert.match(transcript, /已关联 COPT 已验证方案/);
+    assert.doesNotMatch(transcript, /已关联 COPT 已验证方案/);
     assert.doesNotMatch(transcript, /本次求解完成/);
     const equations = panelFor(P, 'equations');
     assert.ok(mathNodes(equations).length >= task.compiled.formulas.length + 1);
     assert.doesNotMatch(equations, /ad-math-unavailable/);
     assert.ok(mathNodes(equations).every(node => !/\\(?:frac|sum|text|begin)/.test(node)));
-    const reference = panelFor(P, 'reference');
-    assert.match(reference, new RegExp('data-benchmark-reference="' + id + '"'));
-    assert.ok(reference.includes(P.num(task.reference_result.proxy_objective, 6)));
-    assert.ok(reference.includes(P.num(task.reference_result.ac_total_score, 6)));
-    assert.ok(reference.includes(P.num(task.reference_result.spill_mwh, 6)));
-    const calculationRecord = foldedSection(reference, '计算记录');
-    assert.ok(calculationRecord, 'calculation provenance remains available in a disclosure');
-    assert.match(calculationRecord, /方案由 COPT 与 MATPOWER 生成/);
-    assert.match(calculationRecord, /未重新调用求解器/);
-    assert.match(calculationRecord, /硬约束通过不等于全部电压达标/);
-    assert.match(reference, /已验证方案/);
-    assert.match(reference, /电压软越限/);
-    assert.doesNotMatch(reference, /全部电压达标<\/span>/);
-    assert.ok(mathNodes(foldedSection(reference, '目标分解') || '').length >= 1, 'reference score remains rendered as math in the objective disclosure');
-    assert.doesNotMatch(reference, /ad-math-unavailable/);
+    assert.doesNotMatch(panelFor(P, 'reference'), /data-benchmark-reference=|dm-tab-reference/);
     await P.dynamic.apply();
     assert.equal(s.versions.length, 1);
     assert.match(records.toasts.at(-1), /勾选/);
@@ -83,14 +76,30 @@ for (const id of ['Q1', 'Q3', 'Q4']) {
     assert.deepEqual(Object.keys(s.reviews), []);
     assert.equal(P.benchmark.forSpec(s.draft).id, id);
     assert.equal(records.fetch.length, 0, 'application recompiles locally');
-    assert.match(panelFor(P, 'reference'), new RegExp('data-benchmark-reference="' + id + '"'));
+    const reference = await completedView(P);
+    assert.match(reference, new RegExp('data-benchmark-reference="' + id + '"'));
+    assert.ok(reference.includes(P.num(task.reference_result.proxy_objective, 6)));
+    assert.ok(reference.includes(P.num(task.reference_result.ac_total_score, 6)));
+    assert.ok(reference.includes(P.num(task.reference_result.spill_mwh, 6)));
+    const calculationRecord = foldedSection(reference, '计算记录');
+    assert.ok(calculationRecord, 'calculation provenance remains available in a disclosure');
+    assert.match(calculationRecord, /方案由 COPT 与 MATPOWER 生成/);
+    assert.match(calculationRecord, /未重新调用求解器/);
+    assert.match(calculationRecord, /硬约束通过不等于全部电压达标/);
+    assert.match(reference, /已验证方案/);
+    assert.match(reference, /电压软越限/);
+    assert.doesNotMatch(reference, /全部电压达标<\/span>/);
+    assert.ok(mathNodes(foldedSection(reference, '目标分解') || '').length >= 1, 'reference score remains rendered as math in the objective disclosure');
+    assert.doesNotMatch(reference, /ad-math-unavailable/);
   });
 }
 
 test('Q2 models maintenance separately from optional switching and carries no renewable penalty', async () => {
   const env = harness({benchmark: true}), {P} = env, task = P.benchmark.task('Q2');
   await generateReady(env, task.prompt);
-  const d = P.dynamic.state(), reference = panelFor(P, 'reference');
+  const d = P.dynamic.state();
+  confirmAll(env); await P.dynamic.apply();
+  const reference = await completedView(P);
   assert.equal(d.candidate.benchmark.id, 'Q2');
   assert.equal(task.reference_result.maintenance, 428);
   assert.equal(task.reference_result.optional_open, 153);
@@ -105,7 +114,6 @@ test('Q2 models maintenance separately from optional switching and carries no re
   assert.match(foldedSection(reference, '计算记录'), /硬约束通过不等于全部电压达标/);
   assert.match(foldedSection(reference, '业务条件'), /检修退出另计/);
   assert.match(foldedSection(reference, '业务条件'), /没有新能源出力覆盖/);
-  assert.equal(env.records.fetch.length, 0);
 });
 
 test('L-Bas templates compile parameter changes and display their own AC results without structural-solver claims', async () => {
@@ -116,7 +124,12 @@ test('L-Bas templates compile parameter changes and display their own AC results
     assert.equal(P.dynamic.state().candidate.level, 'L-Bas');
     assert.equal(P.dynamic.state().candidate.benchmark.id, id);
     assert.ok(P.dynamic.state().candidate.delta_pi.length > 0);
-    const reference = panelFor(P, 'reference');
+    assert.doesNotMatch(panelFor(P, 'reference'), /data-benchmark-reference=|dm-tab-reference/);
+    confirmAll(env); await P.dynamic.apply();
+    assert.equal(s.versions.length, 1);
+    assert.equal(P.benchmark.forSpec(s.draft).id, id);
+    assert.equal(env.records.fetch.length, 0);
+    const reference = await completedView(P);
     assert.match(reference, new RegExp('data-benchmark-reference="' + id + '"'));
     assert.equal(task.reference_result.result_kind, 'parameter_recalculation');
     assert.ok(reference.includes(P.num(task.parameter.before, 6)));
@@ -133,10 +146,6 @@ test('L-Bas templates compile parameter changes and display their own AC results
     assert.doesNotMatch(reference, /data-benchmark-reference="Q[1-4]"|COPT|代理矩阵|矩阵约束行|\bNaN\b|\bundefined\b|ad-math-unavailable|IPOPT|本地打通|\bdemo\b/i);
     assert.doesNotMatch(reference, /候选线路数量|COPT 目标值|弃电惩罚|全部电压达标/);
     assert.ok(mathNodes(reference).every(node => !/\\(?:frac|sum|text|begin)/.test(node)));
-    confirmAll(env); await P.dynamic.apply();
-    assert.equal(s.versions.length, 1);
-    assert.equal(P.benchmark.forSpec(s.draft).id, id);
-    assert.equal(env.records.fetch.length, 0);
   }
 });
 
@@ -220,7 +229,7 @@ test('cancelling a catalog build cannot leak its late events or unlock a newer b
   assert.equal(persistedState(s), before);
   assert.equal(records.fetch.length, 0);
   const reference = panelFor(P, 'reference');
-  assert.match(reference, /data-benchmark-reference="Q4"/);
+  assert.doesNotMatch(reference, /data-benchmark-reference="Q4"/);
   assert.doesNotMatch(reference, /data-benchmark-reference="Q1"/);
 });
 
@@ -228,7 +237,7 @@ test('selecting another question clears the old candidate and answer while prese
   const env = harness({benchmark: true}), {P, s} = env;
   await generateReady(env, P.benchmark.task('Q1').prompt); confirmAll(env); await P.dynamic.apply();
   const before = persistedState(s);
-  assert.match(panelFor(P, 'reference'), /data-benchmark-reference="Q1"/);
+  assert.doesNotMatch(panelFor(P, 'reference'), /data-benchmark-reference="Q1"/);
   selectScenario(P, 'Q4');
   assert.equal(P.dynamic.state().status, 'idle');
   assert.equal(P.dynamic.state().candidate, null);
@@ -244,7 +253,7 @@ test('reference panels are rejected once the task or applied model revision is s
   await generateReady(env, P.benchmark.task('Q3').prompt);
   s.revision++;
   const reference = panelFor(P, 'reference');
-  assert.match(reference, /旧规格/);
+  assert.doesNotMatch(reference, /dm-tab-reference/);
   assert.doesNotMatch(reference, /data-benchmark-reference=/);
   confirmAll(env); await P.dynamic.apply();
   assert.equal(s.versions.length, 0);
