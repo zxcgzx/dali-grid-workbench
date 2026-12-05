@@ -20,11 +20,13 @@ function setup() {
   return {...env, el, select, action};
 }
 
-test('all seven original prompts enter editable single-period drafts and recognize the correct model offline', async () => {
+test('all twenty prompts enter editable single-period drafts and compile the correct model offline', async () => {
   const {P, s, action, select, scope, el, nodes, records} = setup();
   scope.location = {protocol:'file:'};
   const tasks = scope.FILE16_AGENT_TASKS;
-  assert.equal(tasks.length, 7);
+  assert.equal(tasks.length, 20);
+  assert.equal(tasks.filter(task => !task.sourceIds).length, 7);
+  assert.equal(new Set(tasks.map(task => task.id)).size, 20);
   assert.match(P.views.request(), /data-action="file16-agent-open"/);
   assert.doesNotMatch(P.views.model(), /data-action="file16-agent-open"/);
   const before = records.fetch.length;
@@ -38,6 +40,10 @@ test('all seven original prompts enter editable single-period drafts and recogni
     assert.ok(html.includes(P.h(task.prompt)));
     assert.ok(html.includes('开始评测 ' + task.id));
     assert.doesNotMatch(html, /历史评测记录|出题人澄清|业务题目与答案/);
+    if (task.sourceIds) {
+      assert.match(html, /组合题（13）/);
+      assert.doesNotMatch(html, /data-action="file16-agent-run"/);
+    }
     action('fill');
     assert.equal(s.draft, null);
     assert.equal(s.active, null);

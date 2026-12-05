@@ -407,7 +407,7 @@ class DynamicModelingTests(unittest.TestCase):
         catalog = engine.benchmark_model.load_catalog()
         records = {record['id']: record for record in json.loads(
             (ROOT / 'data/lbas-operating-results.json').read_text(encoding='utf-8'))['cases']}
-        for item in catalog['cases'][4:]:
+        for item in (case for case in catalog['cases'] if case['spec']['benchmark']['kind'] == 'parameter_example'):
             x = engine.analyze(item['prompt'])
             self.assertEqual(x['level'], 'L-Bas')
             self.assertEqual(item['reference_result']['result_kind'], 'parameter_recalculation')
@@ -437,7 +437,7 @@ class DynamicModelingTests(unittest.TestCase):
 
     def test_bas_packages_contain_the_matching_ac_record_and_no_other_questions_matrix(self):
         catalog = engine.benchmark_model.load_catalog()
-        for item in catalog['cases'][4:]:
+        for item in (case for case in catalog['cases'] if case['spec']['benchmark']['kind'] == 'parameter_example'):
             with self.subTest(case=item['id']):
                 body = json.dumps({'spec': item['spec']}).encode()
                 request = urllib.request.Request(self.base + '/api/model/package', data=body,

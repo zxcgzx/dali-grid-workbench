@@ -555,13 +555,16 @@
     const number = value => P.num(value, 6);
     const label = id => id.startsWith('B') ? '母线 ' + busLabel(id) : (id.startsWith('G') ? '机组 ' : '线路 ') + id;
     const ids = value => (value || []).join('、');
-    if (task.level === 'L-Bas') {
-      for (const patch of base.delta_pi || []) {
+    const combination = base.benchmark?.kind === 'combination';
+    if (task.level === 'L-Bas' || combination) {
+      for (const patch of (base.delta_pi || []).filter(item => task.level === 'L-Bas' || ['PD','VMAX','RATE_A'].includes(item.field))) {
         const before = patch.baseline_value ?? P.entities?.[patch.entity_id]?.raw?.[patch.field];
         const value = patch.operation === 'scale' ? before * patch.value : patch.operation === 'offset' ? before + patch.value : patch.value;
         add(label(patch.entity_id) + '的' + (fieldLabels[patch.field] || patch.field) + '调整为 ' + number(value) + ' ' + patch.unit + '。', [patch.entity_id]);
       }
-      add('保持现有接线和模型结构，仅更新指定参数。');
+    }
+    if (task.level === 'L-Bas') {
+      add(combination ? '按原模型的开断规则保持全网连通。' : '保持现有接线和模型结构，仅更新指定参数。');
       add('校核母线电压、机组出力与线路运行限额。');
     } else {
       for (const item of constraints) {

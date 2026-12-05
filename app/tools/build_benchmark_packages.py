@@ -22,7 +22,11 @@ def main():
             if archive.testzip() is not None:
                 raise ValueError('Package integrity failed: ' + task['id'])
             compile(archive.read('build.py'), task['id'] + '/build.py', 'exec')
-            if task['level'] == 'L-Bas':
+            if task['spec']['benchmark']['kind'] == 'combination':
+                request = json.loads(archive.read('solver-request.json'))
+                if request['spec'] != task['spec'] or request['spec_hash'] != task['compiled']['spec_hash']:
+                    raise ValueError('Combination package does not match its solver request')
+            elif task['level'] == 'L-Bas':
                 result = json.loads(archive.read('operating-result.json'))
                 if result['id'] != task['id'] or result['parameter'] != task['parameter'] or result['calculation']['status'] != 'feasible':
                     raise ValueError('Parameter result does not match the model')

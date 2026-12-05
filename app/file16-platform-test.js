@@ -35,7 +35,7 @@
       (report.modelVersion ? ' · 模型 ' + P.h(report.modelVersion) : '') + '</p>' +
       section('model', '建模规格', report.model) + section('solve', '本次求解结果', report.solve) +
       (report.receipt ? section('receipt', '外部回执数值对照', report.receipt) : '') +
-      (requests.has(report) && ['Q1','Q2'].includes(report.taskId) ?
+      (requests.has(report) && (['Q1','Q2'].includes(report.taskId) || P.file16AssessmentParts(report.taskId)) ?
         '<details><summary>使用外部求解结果</summary><p>下载本次模型请求，交给求解服务后，在本页选择返回的 JSON 文件核对数值。</p>' +
         '<div class="file16-test-actions"><button type="button" class="btn small" data-action="file16-export-request">下载本次求解请求</button>' +
         '<label>选择求解回执 <input type="file" id="file16-solver-receipt" accept=".json,application/json"></label></div></details>' : '') +
@@ -64,7 +64,8 @@
           report.specHash = current.spec_hash;
           requests.set(report, {...P.dispatch.solverRequest(), evaluation_id:id});
           report.model = P.file16ModelCheck(task.id, draft, current);
-          if (current.spec?.benchmark) report.model.scope = '平台识别原题后使用内置题型模型。以下逐项核对本次编译输出与题面、出题人澄清。';
+          if (task.sourceIds) report.model.scope = '本次编译将所有题设条件应用于同一断面，逐项核对模型参数、约束与方程。';
+          else if (current.spec?.benchmark) report.model.scope = '平台识别原题后使用内置题型模型。以下逐项核对本次编译输出与题面、出题人澄清。';
         }
       });
       report.solve = await P.file16SolveCheck(task.id, result, compiled,

@@ -151,15 +151,22 @@ def check_runtime(project_root):
 
         package_dir = app / 'assets' / 'benchmark-packages'
         packages = sorted(package_dir.glob('*.zip'))
-        expected_names = {'File16-' + name + '.zip' for name in
-                          ['Q1', 'Q2', 'Q3', 'Q4', 'BAS-LOAD', 'BAS-RATING', 'BAS-VOLTAGE']}
-        require({path.name for path in packages} == expected_names, 'The release must include all 7 model packages')
+        scenario_ids = {task['id'] for task in json.loads((app / 'data/scenarios.json').read_text(encoding='utf-8'))}
+        expected_names = {'File16-' + name + '.zip' for name in scenario_ids}
+        require({path.name for path in packages} == expected_names, 'The release must include every model package')
         for package in packages:
             headers, raw = request('/' + package.relative_to(app).as_posix())
             require(headers.get_content_type() == 'application/zip', 'Incorrect ZIP content type: ' + package.name)
             require(raw == package.read_bytes(), 'Downloaded ZIP differs from disk: ' + package.name)
             with zipfile.ZipFile(io.BytesIO(raw)) as archive:
                 require(archive.testzip() is None, 'ZIP failed CRC verification: ' + package.name)
+                if package.stem.startswith('File16-C'):
+                    require(set(archive.namelist()) == {'build.py', 'model-spec.json', 'compiled-model.json', 'solver-request.json'},
+                            'Combination package must contain only the current model and solver request')
+                    request_data = json.loads(archive.read('solver-request.json'))
+                    require(request_data['spec']['benchmark']['id'] == package.stem.removeprefix('File16-')
+                            and request_data['spec_hash'] == json.loads(archive.read('compiled-model.json'))['spec_hash'],
+                            'Combination package is not bound to the requested model')
                 if package.stem.startswith('File16-BAS-'):
                     parameter_record = json.loads(archive.read('operating-result.json'))
                     require(parameter_record['id'] == package.stem.removeprefix('File16-'),
@@ -233,12 +240,13 @@ def check_runtime(project_root):
 
         catalog = api('/api/benchmark')
         tasks = {item['id']: item for item in catalog['cases']}
-        task_ids = ['Q1', 'Q2', 'Q3', 'Q4', 'BAS-LOAD', 'BAS-VOLTAGE', 'BAS-RATING']
+        task_ids = list(tasks)
+        require(set(task_ids) == scenario_ids, 'Model catalogue does not match the available questions')
         for task_id in task_ids:
             task = tasks[task_id]
             spec = api('/api/analyze', {'prompt': task['prompt']})
             require(spec['benchmark']['id'] == task_id, 'Analysis selected the wrong business task')
-            require(spec['level'] == ('L-Bas' if task_id.startswith('BAS-') else 'L-Pro'), 'Analysis selected the wrong modeling level')
+            require(spec['level'] == task['level'], 'Analysis selected the wrong modeling level')
             require(spec['data_sha256'] == operating['source_sha256'], 'Model and result use different network data')
             for condition in spec['conditions']:
                 condition['confirmed'] = True
@@ -247,6 +255,9 @@ def check_runtime(project_root):
             require(compiled['spec_hash'] == task['compiled']['spec_hash'], task_id + ': compiled model changed')
             require(report['spec_hash'] == compiled['spec_hash'], task_id + ': validation is for a different model')
             require(report['counts']['block'] == 0, task_id + ': validation has blocking findings')
+            if spec['benchmark']['kind'] == 'combination':
+                require('reference_result' not in task and not compiled['reference_provenance']['answer_available'],
+                        task_id + ': combination unexpectedly inherited a solved result')
             if task_id.startswith('BAS-'):
                 require(compiled['spec_hash'] == parameter_records[task_id]['spec_hash'], task_id + ': result is for a different model')
                 require(task['reference_result'] == parameter_records[task_id]['reference_result'], task_id + ': reference result changed')

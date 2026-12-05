@@ -10,6 +10,7 @@ const data = JSON.parse(file('data/file16-solve-reference.json'));
 const case905 = JSON.parse(file('data/case905.json'));
 const cases = JSON.parse(file('data/file16-operating-results.json')).cases;
 const P = {case: case905};
+vm.runInNewContext(file('file16-model-check.js').toString(), {window:{PA:P}});
 vm.runInNewContext(file('file16-solve-check.js').toString(), {
   window: {PA: P}, fetch: async url => {
     assert.equal(url, 'data/file16-solve-reference.json');
@@ -154,4 +155,76 @@ test('receipt replay, weak types, conflicting case identities and stale reports 
     assert.notEqual(report.status,'pass',String(mutate));
   }
   assert.equal((await receiptCheck(null)).status,'fail');
+});
+
+function combinationReceipt(id) {
+  const body = receiptFixture();
+  body.question_id = id;
+  delete body.periods[0].business_metrics;
+  body.periods[0].voltage_limits = {vmax:case905.buses.map(bus => bus.vmax)};
+  body.periods[0].voltage_limits.vmax[2] = 1.04;
+  const after = body.periods[0].after;
+  after.branch_status = case905.branches.map(line => line.status);
+  if (['C07','C08'].includes(id)) after.branch_status[427] = 0;
+  after.pg[80] = 5;
+  after.pg[81] = 6;
+  after.pf[234] = 10;
+  after.pt[234] = -10;
+  after.qf[234] = after.qt[234] = 0;
+  after.vm[203] = after.vm[235] = 1;
+  for (const [i,branch] of case905.branches.entries()) if (branch.from === 'B3') after.pf[i] = 0;
+  after.pf[1] = -5.0619701;
+  after.pf[189] = 17;
+  after.pf[190] = -3;
+  return body;
+}
+
+test('all 13 combinations check current mock outputs without awarding a numerical pass absent a reference', async () => {
+  for (let i = 1; i <= 13; i++) {
+    const id = 'C' + String(i).padStart(2, '0');
+    const body = combinationReceipt(id);
+    const receipt = await receiptCheck(body, id);
+    assert.equal(receipt.status, 'unavailable', id);
+    assert.ok(receipt.checks.every(c => c.status === 'pass' || c.label === '独立参考解'), id);
+    body.origin = 'external';
+    const live = await evaluate(id, body);
+    assert.equal(live.source, 'live');
+    assert.equal(live.status, 'unavailable');
+    assert.ok(live.checks.some(c => c.label === '主动开断线路数' && c.status === 'pass'));
+    const absent = await evaluate(id, null);
+    assert.match(absent.scope, /组合题/);
+    assert.equal(absent.status, 'unavailable');
+    body.periods[0].after.branch_status[0] = body.periods[0].after.branch_status[1] = 0;
+    assert.equal((await evaluate(id, body)).status, 'fail', id);
+  }
+});
+
+test('combined business rules use both ends, signed section flows, full generator groups and maintenance status', async () => {
+  for (const [id,mutate] of [
+    ['C01', a => a.pf[107] -= 1], ['C02', a => a.qf[234] = 20], ['C03', a => a.vm[235] = 0.5],
+    ['C05', a => a.pg[80] = 5.5], ['C06', a => a.pt[234] = -15],
+    ['C07', a => a.branch_status[427] = 1], ['C09', a => a.pg[80] = 5.2],
+    ['C10', a => a.pg[81] = -0.5], ['C11', a => a.pg[81] = 7],
+    ['C12', a => a.pf[189] = 18], ['C13', a => a.branch_status[190] = 0]
+  ]) {
+    const body = combinationReceipt(id);
+    mutate(body.periods[0].after);
+    assert.equal((await receiptCheck(body, id)).status, 'fail', id);
+  }
+  const voltage = combinationReceipt('C01');
+  voltage.periods[0].after.vm[2] = 1.055;
+  assert.equal((await receiptCheck(voltage,'C01')).status, 'unavailable');
+  voltage.periods[0].voltage_limits.vmax[2] = 1.05;
+  assert.equal((await receiptCheck(voltage,'C01')).status, 'fail');
+  const id = 'C12';
+  for (const mutate of [
+    body => body.question_id = 'Q4', body => body.spec_hash = 'wrong',
+    body => body.periods[0].business_metrics = {id:'Q4'}, body => body.evaluation_id = 'old-run',
+    body => body.origin = 'verified', body => body.units.active_power = 'kW',
+    body => body.generator_ids.reverse(), body => body.periods[0].after.pf[189] = '3'
+  ]) {
+    const body = combinationReceipt(id);
+    mutate(body);
+    assert.equal((await receiptCheck(body, id)).status, 'fail', String(mutate));
+  }
 });

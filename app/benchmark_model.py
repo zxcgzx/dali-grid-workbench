@@ -337,10 +337,7 @@ def _compile(spec, evidence, case, item):
             formula['expression'] = name + '=' + format(parameter['after'], '.12g') + r'\ \mathrm{' + parameter['unit'] + '}'
     ref = item.get('reference_result')
     return {'spec': copy.deepcopy(spec), 'spec_hash': mathematical_hash(spec),
-            'changes': [{'id': p['id'], 'object': p['entity_id'], 'field': p['field'],
-                         'before': p['baseline_value'], 'after': p['value'], 'unit': p['unit'],
-                         'before_basis': p['before_basis'],
-                         'periods': [1, 1], 'source': p['source']} for p in spec['delta_pi']],
+            'changes': _changes(spec),
             'variables': variables, 'objective': objective, 'formulas': formulas,
             'scale': {'integer': nc, 'integer_breakdown': {'线路状态 z': nc},
                       'continuous': sum(v['size'] for v in variables if v['domain'] == '连续'),
@@ -374,6 +371,77 @@ def _validation_template(spec, item):
     counts = {key: sum(row['status'] == key for row in rows) for key in ['pass', 'warn', 'block', 'info', 'not_run']}
     return {'spec_hash': mathematical_hash(spec), 'rows': rows, 'counts': counts, 'status': 'review',
             'solver_called': False, 'reference_answer_available': bool(item.get('reference_result'))}
+
+
+def _combination(task, originals):
+    sources = [originals[source_id] for source_id in task['sourceIds']]
+    business = [source for source in sources if source['level'] == 'L-Pro']
+    parameters = [source for source in sources if source['level'] == 'L-Bas']
+    if len(business) > 1 or not parameters or len(sources) < 2 or len(set(task['sourceIds'])) != len(sources):
+        raise ValueError('组合题要求不同的参数条件，并且最多包含一道业务题：' + task['id'])
+    base = (business or parameters)[0]
+    spec = copy.deepcopy(base['spec'])
+    spec['prompt'] = task['prompt']
+    spec['benchmark'].update(id=task['id'], kind='combination', source_ids=task['sourceIds'])
+    spec['conditions'] = [_condition(task['prompt'], 1, category='调度需求')]
+    spec['delta_pi'] = spec['delta_pi'] if business else []
+    spec['inference_chain'] = []
+    for patch in spec['delta_pi']:
+        patch['source'] = task['prompt']
+    for constraint in spec['s']['constraints']:
+        if 'entities' in constraint:
+            constraint['source'] = task['prompt']
+    compiled = copy.deepcopy(base['compiled'])
+    compiled['formulas'] = [row for row in compiled['formulas'] if row['id'] != 'BAS-PARAMETER']
+    # Derive the explanations from the active equations. A parent study's
+    # historical dispatch, flows and solved matrix are not combination inputs.
+    for formula in compiled['formulas']:
+        if formula['id'].startswith(base['id'] + '-'):
+            spec['inference_chain'].append({'event': formula['name'], 'mechanism': formula['name'],
+                                            'parameter': formula['expression'], 'direction': 'explicit',
+                                            'source': task['prompt']})
+    for parameter in parameters:
+        patch = copy.deepcopy(parameter['spec']['delta_pi'][0])
+        index = len(spec['conditions']) + 1
+        condition = _condition(parameter['prompt'].split('，')[0] + '。', index, [patch['entity_id']], '参数调整')
+        spec['conditions'].append(condition)
+        patch.update(id='P' + str(len(spec['delta_pi']) + 1), requirement_id=condition['id'], source=condition['text'])
+        spec['delta_pi'].append(patch)
+        formula = copy.deepcopy(next(f for f in parameter['compiled']['formulas'] if f['id'] == 'BAS-PARAMETER'))
+        formula.update(id='BAS-PARAMETER-' + patch['field'], name=parameter['title'])
+        compiled['formulas'].append(formula)
+        spec['inference_chain'].append({'event': condition['text'], 'mechanism': '在同一断面更新参数',
+                                        'parameter': formula['expression'], 'direction': 'explicit', 'source': condition['text']})
+    spec['clarifications'] = '所有条件作用于同一断面；按更新后的参数计算基点、运行状态与约束。'
+    compiled['spec'] = spec
+    compiled['spec_hash'] = mathematical_hash(spec)
+    compiled['changes'] = _changes(spec)
+    compiled['scale'].update(base_constraint_instances=None, scale_source='基准变量布局；约束矩阵待重新构建')
+    compiled['reference_provenance'] = {'case_id': task['id'], 'source_sha256': spec['data_sha256'],
+                                        'answer_available': False, 'solver_called': False,
+                                        'result_kind': None, 'label': '待本题独立求解'}
+    compiled['objective_notes'] = ['电压软越限计入目标。', '代理目标与交流复核总评分分别计算。']
+    compiled['code'] = ("from pathlib import Path\nimport json\n\n"
+                        "root = Path(__file__).resolve().parent\n"
+                        "spec = json.loads((root / 'model-spec.json').read_text(encoding='utf-8'))\n"
+                        "compiled = json.loads((root / 'compiled-model.json').read_text(encoding='utf-8'))\n"
+                        "request = {'solver': 'COPT', 'case_id': spec['case_id'], 'data_sha256': spec['data_sha256'],\n"
+                        "           'spec': spec, 'spec_hash': compiled['spec_hash']}\n"
+                        "(root / 'solver-request.json').write_text(json.dumps(request, ensure_ascii=False, indent=2), encoding='utf-8')\n")
+    compiled['code_language'] = 'Python / MATLAB + COPT 请求'
+    item = {key: task[key] for key in ('id', 'title', 'prompt')}
+    item.update(level=spec['level'], business_type='组合测评', spec=spec, compiled=compiled)
+    validation = _validation_template(spec, item)
+    validation['rows'][-1]['detail'] = '组合规格已生成；需提交本题求解请求并完成交流校核。'
+    item['validation_template'] = validation
+    return item
+
+
+def _changes(spec):
+    return [{'id': p['id'], 'object': p['entity_id'], 'field': p['field'],
+             'before': p['baseline_value'], 'after': p['value'], 'unit': p['unit'],
+             'before_basis': p['before_basis'], 'periods': [1, 1], 'source': p['source']}
+            for p in spec['delta_pi']]
 
 
 def build_catalog(evidence, case):
@@ -421,6 +489,12 @@ def build_catalog(evidence, case):
         entry['compiled'] = _compile(spec, evidence, case, entry)
         entry['validation_template'] = _validation_template(spec, entry)
         catalog['cases'].append(entry)
+    # The browser question bank is a JSON array assigned to one global.
+    # Parse the literal as data without executing application JavaScript.
+    source = (ROOT / 'data/file16-agent-tasks.js').read_text(encoding='utf-8')
+    task_list = json.loads(source.split('window.FILE16_AGENT_TASKS = ', 1)[1].strip().removesuffix(';'))
+    originals = {entry['id']: entry for entry in catalog['cases']}
+    catalog['cases'].extend(_combination(task, originals) for task in task_list if 'sourceIds' in task)
     return catalog
 
 
@@ -457,6 +531,15 @@ def create_package(spec, case=None):
     case = case or json.loads((ROOT / 'data/case905.json').read_text(encoding='utf-8'))
     compiled = compile_spec(spec, case)
     marker = compiled['spec']['benchmark']; qid = marker['id']
+    if marker.get('kind') == 'combination':
+        buffer = io.BytesIO()
+        with ZipFile(buffer, 'w', ZIP_DEFLATED) as archive:
+            for name, value in [('model-spec.json', spec), ('compiled-model.json', compiled),
+                                ('solver-request.json', {'case_id': spec['case_id'], 'data_sha256': spec['data_sha256'],
+                                                         'solver': spec['R']['solver'], 'spec_hash': compiled['spec_hash'], 'spec': spec})]:
+                archive.writestr(name, json.dumps(value, ensure_ascii=False, indent=2))
+            archive.writestr('build.py', compiled['code'])
+        return buffer.getvalue()
     reference = ROOT / 'reference/file16'
     if not reference.is_dir():
         raise ValueError('缺少File16可复现参考实现，不能导出空模型包')

@@ -154,7 +154,7 @@
     const c = task.compiled;
     if (task.level === 'L-Bas') {
       const changes = c.changes || [];
-      return '<div class="bm-reference bm-parameter-configuration">' + panel(task.level + ' · ' + task.title, '<p class="bm-body">' + h(spec.prompt) + '</p>' + table(['配置', '当前值'], [['时域', spec.R.periods + ' 个断面 / ' + spec.R.step_minutes + ' 分钟'], ['模型结构', '保持现有结构'], ['计算方式', '固定拓扑交流状态计算'], ['电压边界', '软边界，越限量计入评分']])) + panel('参数调整', table(['对象', '参数', '调整前', '调整后', '单位'], changes.map(item => [item.object, item.field, num(item.before), num(item.after), item.unit]))) + panel('目标函数', P.mathHTML(c.objective, {label: '当前目标函数'})) + panel('运行约束', '<div class="bm-body">' + c.formulas.map(formula => '<h4>' + h(formula.name) + '</h4>' + P.mathHTML(formula.expression, {label: formula.name})).join('') + '</div>') + '<div class="bm-case-actions">' + action('重新建模', 'model', task.id, true) + '</div></div>';
+      return '<div class="bm-reference bm-parameter-configuration">' + panel(task.level + ' · ' + task.title, '<p class="bm-body">' + h(spec.prompt) + '</p>' + table(['配置', '当前值'], [['时域', spec.R.periods + ' 个断面 / ' + spec.R.step_minutes + ' 分钟'], ['模型结构', '保持现有结构'], ['计算方式', spec.benchmark.kind === 'combination' ? '沿用原开断规则并进行交流校核' : '固定拓扑交流状态计算'], ['电压边界', '软边界，越限量计入评分']])) + panel('参数调整', table(['对象', '参数', '调整前', '调整后', '单位'], changes.map(item => [item.object, item.field, num(item.before), num(item.after), item.unit]))) + panel('目标函数', P.mathHTML(c.objective, {label: '当前目标函数'})) + panel('运行约束', '<div class="bm-body">' + c.formulas.map(formula => '<h4>' + h(formula.name) + '</h4>' + P.mathHTML(formula.expression, {label: formula.name})).join('') + '</div>') + '<div class="bm-case-actions">' + action('重新建模', 'model', task.id, true) + '</div></div>';
     }
     return '<div class="bm-reference">' + panel(task.level + ' · ' + task.title, '<p class="bm-body">' + h(spec.prompt) + '</p>' + table(['配置', '当前值'], [['断面 / 积分时间', '1 个断面 / 15 分钟'], ['优化与复核', 'COPT MIQP / MATPOWER 交流复核'], ['主动开断上限', '至多 1 条，检修停运另计'], ['候选线路数量', c.scale.switch_candidates], ['基准数据', '与原始 File16 SHA-256 一致']])) + panel('目标函数', P.mathHTML(c.objective, {label: '当前基准目标'})) + panel('参数与约束', table(['目标项', '系数'], spec.s.objectives.map(term => [P.objectives[term.kind] || term.kind, term.weight])) + '<div class="bm-body">' + c.formulas.map(formula => '<h4>' + h(formula.name) + '</h4>' + P.mathHTML(formula.expression, {label: formula.name})).join('') + '</div>') + '<div class="bm-case-actions">' + action('载入题目重新建模', 'model', task.id, true) + '</div></div>';
   }
@@ -172,7 +172,8 @@
     if (data?.schema_version !== 'file16-benchmark.1' || !Array.isArray(data.cases) || data.source_sha256 !== P.case?.sha256) throw Error('File16 基准数据与当前断面不一致。');
     if (data.cases.some(task => !['L-Bas', 'L-Pro'].includes(task.level) || !task.spec || !task.compiled || task.compiled.spec_hash == null)) throw Error('基准模型目录不完整。');
     catalog = copy(data);
-    P.scenarios = all().map(({id, level, title, prompt, business_type}) => ({id, level, title, prompt, business_type}));
+    P.scenarios = all().filter(task => task.spec.benchmark?.kind !== 'combination')
+      .map(({id, level, title, prompt, business_type}) => ({id, level, title, prompt, business_type}));
   }
   P.benchmark = {install, match: prompt => {const task = match(prompt); return task && copy(task);}, forSpec: spec => {const task = forSpec(spec); return task && copy(task);}, canHandle, compile, generate, validation, referenceHTML, resultPageHTML, configurationHTML,
     task: id => {const task = all().find(task => task.id === id); return task && copy(task);}, cases: () => all().map(({id, level, title, prompt}) => ({id, level, title, prompt}))};

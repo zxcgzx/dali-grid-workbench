@@ -15,6 +15,48 @@ async function model(env,id='Q3'){
 }
 const json=value=>JSON.parse(JSON.stringify(value));
 
+test('combination questions rebuild and export their simultaneous conditions without reusing a parent answer',async()=>{
+  const env=setup(),{P,s,D,records}=env;
+  P.dispatchStream.configure({enabled:false});
+  const questions=P.benchmark.cases().filter(task=>/^C\d{2}$/.test(task.id));
+  assert.equal(questions.length,13);
+  const identities=new Set();
+  for (const {id,prompt} of questions) {
+    await D.analyze(prompt);
+    await D.build();
+    const request=json(D.solverRequest()),task=P.benchmark.task(id);
+    assert.equal(s.draft.benchmark.id,id);
+    assert.equal(request.spec_hash,task.compiled.spec_hash);
+    assert.equal(D.executionStatus(),'service-required');
+    assert.equal(task.reference_result,undefined);
+    assert.equal(s.compiled.scale.base_constraint_instances,null);
+    assert.equal(s.compiled.reference_provenance.answer_available,false);
+    assert.ok(!identities.has(request.spec_hash));
+    identities.add(request.spec_hash);
+    assert.deepEqual(json(s.compiled.changes).map(row=>[row.object,row.field,row.after]),
+      request.spec.delta_pi.map(row=>[row.entity_id,row.field,row.value]));
+    for (const sourceId of request.spec.benchmark.source_ids) {
+      const source=P.benchmark.task(sourceId);
+      assert.notEqual(request.spec_hash,source.compiled.spec_hash);
+      if(sourceId.startsWith('BAS-')) {
+        const patch=source.spec.delta_pi[0];
+        assert.ok(s.compiled.formulas.some(row=>row.id==='BAS-PARAMETER-'+patch.field));
+        assert.ok(D.conditions().some(row=>row.objects.includes(patch.entity_id) && row.text.includes(P.num(patch.value,6))));
+      }
+    }
+    const changed=json(request.spec);changed.delta_pi.at(-1).value+=1;
+    await assert.rejects(P.api('/api/compile',{spec:changed}));
+  }
+  await assert.rejects(D.run(),/MATLAB \+ COPT/);
+  assert.equal(D.currentResult(),null);
+  const last=json(D.solverRequest());
+  P.actions['dispatch-export-model']();
+  assert.deepEqual(json(records.downloads.at(-1).value.solver_request),last);
+  P.actions['save-work']();
+  await P.actions['restore-work']();
+  assert.deepEqual(json(D.solverRequest()),last);
+});
+
 test('only a built current model can be exported for calculation',async()=>{
   const env=setup(),{P,s,D,records}=env;
   assert.equal(D.executionStatus(),'unprepared');

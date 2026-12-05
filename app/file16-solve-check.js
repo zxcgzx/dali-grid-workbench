@@ -73,6 +73,90 @@
     if (report.status != null) checks.push(exact('数值报告状态', typeof report.status === 'string' ? report.status.toLowerCase() : report.status, ref.status));
   }
 
+  function checkCombination(checks, parts, result, taskId) {
+    const period = result.periods[0], after = period.after;
+    const business = parts.find(id => /^Q[1-4]$/.test(id));
+    const status = typeof result.status === 'string' ? result.status.toLowerCase() : result.status;
+    checks.push(check('求解状态', status == null ? 'unavailable' : ['feasible','optimal'].includes(status) ? 'pass' : 'fail',
+      status ?? '未返回', 'feasible 或 optimal'));
+    for (const report of [result.file16_report, result.periods[0].business_metrics]) {
+      if (report?.id != null) checks.push(exact('数值报告题号', report.id, taskId));
+      if (report?.source_sha256 != null) checks.push(exact('数值报告断面', report.source_sha256, P.case.sha256));
+    }
+    checks.push(orderedIds('母线编号顺序', result.bus_ids, P.case.buses.map(row => row.id)));
+    checks.push(orderedIds('机组编号顺序', result.generator_ids, P.case.generators.map(row => row.id)));
+    if (result.branch_ids != null) checks.push(orderedIds('线路编号顺序', result.branch_ids, P.case.branches.map(row => row.id)));
+    for (const [key,unit] of Object.entries({active_power:'MW', reactive_power:'Mvar', voltage:'p.u.', angle:'rad'})) {
+      checks.push(exact('单位 ' + key, result.units?.[key], unit));
+    }
+    if (checks.some(row => row.status !== 'pass')) return;
+
+    function values(field, devices, binary = false) {
+      const array = after?.[field];
+      const valid = Array.isArray(array) && array.length === devices.length &&
+        Array.from(array).every(item => binary ? item === 0 || item === 1 : Number.isFinite(item));
+      checks.push(check('结果数组 ' + field, array == null ? 'unavailable' : valid ? 'pass' : 'fail',
+        valid ? devices.length + ' 项' : '缺失或数值无效', devices.length + (binary ? ' 项 0/1 状态' : ' 项有限数值')));
+      return valid ? array : null;
+    }
+    function bound(label, value, min, max, tolerance = 0.001) {
+      const target = (min == null ? '≤ ' + format(max) : format(min) + ' 至 ' + format(max)) + '（容差 ' + tolerance + '）';
+      checks.push(check(label, (min == null || value >= min - tolerance) && value <= max + tolerance ? 'pass' : 'fail', format(value), target));
+    }
+    const branches = P.case.branches;
+    const load = parts.includes('BAS-LOAD'), rating = parts.includes('BAS-RATING');
+    const pf = load || rating || business === 'Q1' || business === 'Q4' ? values('pf', branches) : null;
+    const pt = rating || business === 'Q1' ? values('pt', branches) : null;
+    if (load && pf) {
+      // In this fixed source snapshot B3 has no generator or active shunt,
+      // and each of its four incident lines has B3 at its from end.
+      const demand = -branches.reduce((sum, line, i) => sum + (line.from === 'B3' ? pf[i] : 0), 0);
+      checks.push(numeric('B3 潮流反推有功负荷（MW）', demand, 4.601791 * 1.1, 0.001));
+      if (after.pd != null) checks.push(numeric('B3 回执负荷（MW）', after.pd[2], 4.601791 * 1.1, 0.001));
+    }
+    if (parts.includes('BAS-VOLTAGE')) {
+      // Actual voltages may exceed soft bounds. Compare the configured limit.
+      checks.push(numeric('B3 电压软上限（p.u.）', period.voltage_limits?.vmax?.[2], 1.04, 1e-6));
+    }
+    if (rating) {
+      const qf = values('qf', branches), qt = values('qt', branches), vm = values('vm', P.case.buses);
+      const maxA = 300.000001 * 0.8;
+      if (pf && pt && qf && qt && vm) {
+        if (vm[203] <= 0 || vm[235] <= 0) {
+          checks.push(check('L235 两端电压幅值', 'fail', '含非正电压', '两端电压大于零'));
+        } else {
+          const from = Math.hypot(pf[234], qf[234]) / vm[203], to = Math.hypot(pt[234], qt[234]) / vm[235];
+          bound('L235 两端最大电流（A）', Math.max(from, to) * 1000 / (Math.sqrt(3) * 35), null, maxA, 0.05);
+        }
+      }
+      if (period.effective_rate_a_mva != null) checks.push(numeric('L235 有效额定容量（MVA）',
+        period.effective_rate_a_mva[234], Math.sqrt(3) * 35 * maxA / 1000, 0.001));
+    }
+    const online = values('branch_status', branches, true);
+    if (online) {
+      const opens = branches.filter((line,i) => line.status === 1 && online[i] === 0 && !(business === 'Q2' && line.id === 'L428'));
+      bound('主动开断线路数', opens.length, 0, 1, 0);
+      if (business === 'Q1') checks.push(exact('L235 保持投运', online[234], 1));
+      if (business === 'Q2') checks.push(exact('L428 检修停运', online[427], 0));
+      if (business === 'Q4') {
+        checks.push(exact('L190 保持投运', online[189], 1));
+        checks.push(exact('L191 保持投运', online[190], 1));
+      }
+    }
+    if (['Q1','Q3','Q4'].includes(business)) {
+      const pg = values('pg', P.case.generators);
+      if (pg) {
+        bound('G81 出力（MW）', pg[80], 0, 6);
+        bound('G82 出力（MW）', pg[81], 0, 6);
+        if (business === 'Q1') checks.push(numeric('G81 调减后的出力（MW）', pg[80], 5, 0.001));
+        if (business === 'Q3') bound('G81 与 G82 合计出力（MW）', pg[80] + pg[81], null, 11);
+      }
+    }
+    if (business === 'Q1' && pf && pt) bound('L235 两端最大绝对有功（MW）',
+      Math.max(Math.abs(pf[234]), Math.abs(pt[234])), null, 0.8 * Math.sqrt(3) * 35 * 300.000001 / 1000);
+    if (business === 'Q4' && pf) bound('L190 与 L191 首端有向功率和（MW）', pf[189] + pf[190], null, 14);
+  }
+
   P.file16SolveCheck = async function (taskId, result, compiled, {modelVersion, evaluationId, receiptFile = false} = {}) {
     const checks = [];
     const archiveMarkers = ['verified','archive','attachment_reference','calculated_parameter_plan','consistency_recheck'];
@@ -98,7 +182,12 @@
     if (source === 'recheck') {
       checks.push(check('本次求解', 'unavailable', '当前展示已有方案的复核结果', '由本次模型发起新求解'));
     }
-    if (!['Q1','Q2'].includes(taskId)) {
+    const combination = P.file16AssessmentParts?.(taskId);
+    if (combination && !['receipt','live'].includes(source)) {
+      if (source === 'none') checks.push(check('本次求解', 'unavailable', '未收到本题的新求解输出', '当前组合模型的新求解结果'));
+      return finish('unavailable', '组合题尚无独立参考解。取得本题的新求解结果后，可核查回执中的业务约束。');
+    }
+    if (!combination && !['Q1','Q2'].includes(taskId)) {
       checks.push(check('独立参考答案', 'unavailable', '晓涵的原始评测包未提供此题的冻结参考', '同题的参考数值和设备表'));
       return finish('unavailable', '此题可检查平台建模，求解正确性等待独立参考。');
     }
@@ -120,6 +209,17 @@
     const period = periods?.[0], after = period?.after;
     const report = result.file16_report ?? period?.business_metrics ?? {};
     checks.push(exact('题号', result.question_id ?? report.id, taskId));
+    checks.push(exact('算例', result.case_id, 'DALI905'));
+    checks.push(exact('单断面时段数', Array.isArray(periods) ? periods.length : null, 1));
+    checks.push(exact('时段序号', period?.t, 1));
+    if (combination) {
+      if (source !== 'receipt') checks.push(exact('求解结果格式', result.schema_version, '905-result.1'));
+      checks.push(exact('电网断面指纹', result.data_sha256, P.case.sha256));
+      if (checks.every(row => row.status === 'pass')) checkCombination(checks, combination, result, taskId);
+      checks.push(check('独立参考解', 'unavailable', '尚无同题的独立数值基准', '同题的参考数值和设备表'));
+      return finish(checks.some(row => row.status === 'fail') ? 'fail' : 'unavailable',
+        '逐项核查回执归属和结果中可观测的约束。全量数值与最优性仍待独立验证。');
+    }
     let reference;
     try { reference = (await loadReferences())[taskId]; }
     catch {
@@ -127,10 +227,7 @@
       return finish('unavailable', '重新打开评测即可重试参考数据读取。');
     }
     const expected = reference.report;
-    checks.push(exact('算例', result.case_id, 'DALI905'));
     checks.push(exact('电网断面指纹', result.data_sha256, expected.source_sha256));
-    checks.push(exact('单断面时段数', Array.isArray(periods) ? periods.length : null, 1));
-    checks.push(exact('时段序号', period?.t, 1));
     if (checks.some(row => row.status !== 'pass' && row.label !== '本次求解')) {
       return finish(source !== 'recheck' && checks.some(row => row.status === 'fail') ? 'fail' : 'unavailable',
         '归属、来源或时间范围待核对，当前结果无法与选定题目的参考对齐。');

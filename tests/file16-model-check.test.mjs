@@ -11,15 +11,38 @@ function setup() {
   return env;
 }
 
-test('the platform compiler produces model specifications meeting the seven File16 rubrics', async () => {
+test('the platform compiler produces model specifications meeting all 20 assessment rubrics', async () => {
   const {P} = setup();
-  for (const {id, prompt} of P.benchmark.cases()) {
+  const tasks = P.benchmark.cases();
+  assert.equal(new Set(tasks.map(row => row.id)).size, 20);
+  for (const {id, prompt} of tasks) {
     const draft = await P.api('/api/analyze', {prompt});
     const compiled = await P.api('/api/compile', {spec:draft});
     const result = P.file16ModelCheck(id, draft, compiled);
     assert.equal(result.status, 'pass', JSON.stringify(result.checks.filter(check => check.status !== 'pass')));
     assert.ok(result.checks.every(check => typeof check.actual === 'string' && typeof check.expected === 'string'));
     assert.equal(P.file16ModelCheck(id, draft, null).status, 'unavailable');
+  }
+});
+
+test('each combined task grades its parameter fields, formulas and business rules independently', async () => {
+  const {P} = setup();
+  for (const {id,prompt} of P.benchmark.cases().filter(task => /^C\d{2}$/.test(task.id))) {
+    const draft = await P.api('/api/analyze', {prompt});
+    const compiled = await P.api('/api/compile', {spec:draft});
+    function mustFail(mutate) {
+      const changed = structuredClone(compiled);
+      mutate(changed);
+      assert.equal(P.file16ModelCheck(id, draft, changed).status, 'fail', id);
+    }
+    mustFail(model => model.spec.benchmark.source_ids.pop());
+    for (const row of compiled.formulas.filter(item => item.id.startsWith('BAS-PARAMETER-'))) {
+      const field = row.id.slice('BAS-PARAMETER-'.length);
+      mustFail(model => {model.changes.find(item => item.field === field).after += 0.1;});
+      mustFail(model => {model.formulas.find(item => item.id === row.id).expression += '+1';});
+    }
+    const business = compiled.formulas.find(item => /^Q[1-4]-/.test(item.id));
+    if (business) mustFail(model => {model.formulas.find(item => item.id === business.id).expression += '+1';});
   }
 });
 

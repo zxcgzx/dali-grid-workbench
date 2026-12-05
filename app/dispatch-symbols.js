@@ -132,8 +132,8 @@
       }
       if (id==='Q4-SECTION') {const item=constraint('section_cap');index('L_s','有向送出断面线路',item?.entities || baseSpec.s?.protected_branches);parameter(tex`\overline F_s`,'送出断面有功上限','MW',item?.value);return tex`\sum_{\ell\in L_s}PF_\ell\le\overline F_s`;}
       if (id==='Q4-ONLINE') {index('L_s','有向送出断面线路',baseSpec.s?.protected_branches);return tex`\mathrm{BR\_STATUS}_\ell=1,\quad\ell\in L_s`;}
-      if (id==='BAS-PARAMETER') {
-        const patch=list(baseSpec.delta_pi)[0];
+      if (id==='BAS-PARAMETER' || id.startsWith('BAS-PARAMETER-')) {
+        const patch=list(baseSpec.delta_pi).find(item=>id==='BAS-PARAMETER' || id==='BAS-PARAMETER-'+item.field);
         if (patch && ['PD','VMAX','RATE_A'].includes(patch.field)) {
           const line=patch.field==='RATE_A', idx=line?'\\ell_d':'i_d';index(idx,line?'参数调整线路':'参数调整母线',patch.entity_id);
           const lhs=patch.field==='PD'?'P_{D,'+idx+'}':patch.field==='VMAX'?'V_{'+idx+'}^{\\max}':'I_{'+idx+'}^{\\mathrm{rated}}';

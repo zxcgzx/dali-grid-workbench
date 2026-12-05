@@ -3,6 +3,7 @@
   'use strict';
   const tasks = window.FILE16_AGENT_TASKS;
   if (!Array.isArray(tasks) || !tasks.length) return;
+  const originals = tasks.filter(task => !task.sourceIds), combinations = tasks.filter(task => task.sourceIds);
   const h = P.h, dialog = P.el('dialog'), content = P.el('dialog-content');
   const endpoint = '/api/file16-agent', runs = new Map();
   const savedRuns = new Map(), storageKey = 'dali-file16-agent-runs-v1';
@@ -16,7 +17,7 @@
     try {
       const entries = JSON.parse(sessionStorage.getItem(storageKey) || '[]');
       for (const [taskId, id] of entries) {
-        const task = tasks.find(item => item.id === taskId);
+        const task = originals.find(item => item.id === taskId);
         if (!task || typeof id !== 'string' || !/^[\w-]{1,128}$/.test(id)) continue;
         savedRuns.set(taskId, id);
         runs.set(taskId, {taskId, id, state:'running', message:'正在查询上次提交的评测。'});
@@ -35,10 +36,14 @@
   }
 
   function renderTask() {
-    const options = tasks.map(task => {
-      const title = P.benchmark.task(task.id)?.title || '';
-      return '<option value="' + h(task.id) + '"' + (selected === task ? ' selected' : '') + '>' + h(task.id + ' · ' + title) + '</option>';
-    }).join('');
+    function group(label, items) {
+      const options = items.map(task => {
+        const title = task.title || P.benchmark.task(task.id)?.title || task.id;
+        return '<option value="' + h(task.id) + '"' + (selected === task ? ' selected' : '') + '>' + h(task.id + ' · ' + title) + '</option>';
+      }).join('');
+      return '<optgroup label="' + h(label + '（' + items.length + '）') + '">' + options + '</optgroup>';
+    }
+    const options = group('原题', originals) + group('组合题', combinations);
     content.innerHTML = '<section class="file16-agent-panel"><div class="card-head"><h3>建模与求解评测</h3>' +
       '<button type="button" class="btn small" data-action="close-dialog">关闭</button></div>' +
       '<label for="file16-agent-task">选择题目</label><select id="file16-agent-task">' + options + '</select>' +
@@ -46,9 +51,9 @@
       '<div class="file16-test-actions"><button type="button" class="btn primary file16-start-assessment" data-action="file16-agent-evaluate">开始评测 ' + h(selected.id) + '</button>' +
       '<button type="button" class="btn" data-action="file16-agent-fill">填入需求（单断面）</button>' +
       (P.file16PlatformTest.last(selected.id) ? '<button type="button" class="btn" data-action="file16-agent-last">查看上次测试报告</button>' : '') + '</div>' +
-      '<p>7 道题均可评测建模。Q1、Q2 还可核对求解服务返回的数值结果。</p>' +
-      '<details><summary>晓涵 Agent 独立作答</summary><div class="file16-agent-current"><p id="file16-agent-status" role="status"></p>' +
-      '<button type="button" id="file16-agent-run" class="btn" data-action="file16-agent-run">运行晓涵 Agent 作答</button></div></details></section>';
+      '<p>' + h(tasks.length) + ' 道题均可评测建模。Q1、Q2 另有独立数值基准。</p>' +
+      (selected.sourceIds ? '' : '<details><summary>晓涵 Agent 独立作答</summary><div class="file16-agent-current"><p id="file16-agent-status" role="status"></p>' +
+      '<button type="button" id="file16-agent-run" class="btn" data-action="file16-agent-run">运行晓涵 Agent 作答</button></div></details>') + '</section>';
     updateStatus();
   }
 
@@ -108,7 +113,7 @@
   }
 
   async function startRun() {
-    if (!open || !dialog.open || !service.available) return;
+    if (!open || !dialog.open || !service.available || selected.sourceIds) return;
     const id = selected.id, previous = runs.get(id);
     if (previous?.state === 'running') return previous.notice ? refreshRun(id) : undefined;
     if (previous?.state === 'starting') return;
