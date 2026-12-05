@@ -171,7 +171,9 @@ function combinationReceipt(id) {
   after.pf[234] = 10;
   after.pt[234] = -10;
   after.qf[234] = after.qt[234] = 0;
-  after.vm[203] = after.vm[235] = 1;
+  const line = case905.branches[234];
+  after.vm[case905.buses.findIndex(bus => bus.id === line.from)] = 1;
+  after.vm[case905.buses.findIndex(bus => bus.id === line.to)] = 1;
   for (const [i,branch] of case905.branches.entries()) if (branch.from === 'B3') after.pf[i] = 0;
   after.pf[1] = -5.0619701;
   after.pf[189] = 17;
@@ -201,7 +203,8 @@ test('all 13 combinations check current mock outputs without awarding a numerica
 
 test('combined business rules use both ends, signed section flows, full generator groups and maintenance status', async () => {
   for (const [id,mutate] of [
-    ['C01', a => a.pf[107] -= 1], ['C02', a => a.qf[234] = 20], ['C03', a => a.vm[235] = 0.5],
+    ['C01', a => a.pf[107] -= 1], ['C02', a => a.qf[234] = 20],
+    ['C03', a => a.vm[case905.buses.findIndex(bus => bus.id === case905.branches[234].to)] = 0.5],
     ['C05', a => a.pg[80] = 5.5], ['C06', a => a.pt[234] = -15],
     ['C07', a => a.branch_status[427] = 1], ['C09', a => a.pg[80] = 5.2],
     ['C10', a => a.pg[81] = -0.5], ['C11', a => a.pg[81] = 7],

@@ -66,7 +66,16 @@ test('choosing an example only prefills an editable request and does not analyze
   const input=scope.document.createElement('textarea');input.id='dispatch-message';nodes.set(input.id,input);
   const api=P.api,calls=[];
   P.api=async(path,...args)=>{calls.push(path);return api(path,...args);};
-  for(const id of ids){
+  const combos=Array.from({length:13},(_,i)=>'C'+String(i+1).padStart(2,'0'));
+  assert.deepEqual([...D.examples()].map(item=>item.id).sort(),[...ids,...combos].sort());
+  assert.equal((D.examplesHTML().match(/<option value="C\d\d">/g)||[]).length,13);
+  D.setRange('4h');
+  const select={id:'dispatch-combination-example',value:'C13',dataset:{}};
+  for(const listener of env.listeners.get('change')) listener({target:select});
+  assert.equal(D.state.range,'single');
+  assert.equal(input.value,P.benchmark.task('C13').prompt);
+  assert.equal(select.value,'','the same example can be picked again after an edit');
+  for(const id of [...ids,...combos]){
     D.chooseExample(id);
     assert.equal(D.state.input,P.benchmark.task(id).prompt);assert.equal(input.value,D.state.input);
     assert.equal(s.draft,null);assert.equal(s.compiled,null);assert.equal(s.busy,false);assert.equal(S.snapshot().status,'idle');

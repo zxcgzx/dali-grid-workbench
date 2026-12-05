@@ -136,6 +136,13 @@
   "parameter_result_kind": "parameter_recalculation",
   "parameter_calculation_method": "fixed_topology_continuous_ac_adjustment",
   "parameter_results_sha256": "2f110718d2270ec631696f9c81bca25ba502a9cace3cdd638592cc93e16fc441",
-  "build_sha256": "c46c76f0ee6cd8ca837ad3de5111b494a0a57aa7941a0ec8178e9d49734051ed",
-  "html_sha256": "ecf9132ec9d4e13a4fd504d75a804ce320b45d023816d097bce439460b380c06"
+  "build_sha256": "a15a571fc637798d0f59ae89e8bfcf13c94bca1e25de8c605fb4885edb97235b",
+  "html_sha256": "19493a7783d507bc66fd66a3439d63009263a463fdcc02802fedd608969bf337",
+  "one_click_single_snapshot_examples": 20,
+  "combination_results": {
+    "count": 13,
+    "method": "fixed_topology_ac_opf",
+    "solver": "MATPOWER MIPS",
+    "sha256": "08cfa8b04d273016b101f5e5cb828e14b9ad711b518169e3093fe6e797a80ae0"
+  }
 }

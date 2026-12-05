@@ -27,7 +27,7 @@ test('combination questions rebuild and export their simultaneous conditions wit
     const request=json(D.solverRequest()),task=P.benchmark.task(id);
     assert.equal(s.draft.benchmark.id,id);
     assert.equal(request.spec_hash,task.compiled.spec_hash);
-    assert.equal(D.executionStatus(),'service-required');
+    assert.equal(D.executionStatus(),'recheck');
     assert.equal(task.reference_result,undefined);
     assert.equal(s.compiled.scale.base_constraint_instances,null);
     assert.equal(s.compiled.reference_provenance.answer_available,false);
@@ -47,14 +47,44 @@ test('combination questions rebuild and export their simultaneous conditions wit
     const changed=json(request.spec);changed.delta_pi.at(-1).value+=1;
     await assert.rejects(P.api('/api/compile',{spec:changed}));
   }
-  await assert.rejects(D.run(),/MATLAB \+ COPT/);
-  assert.equal(D.currentResult(),null);
   const last=json(D.solverRequest());
   P.actions['dispatch-export-model']();
   assert.deepEqual(json(records.downloads.at(-1).value.solver_request),last);
   P.actions['save-work']();
   await P.actions['restore-work']();
   assert.deepEqual(json(D.solverRequest()),last);
+});
+
+test('every combination one-click example reaches its own precomputed AC result and cannot count as a fresh solve',async()=>{
+  const {P,D,s}=setup();
+  P.dispatchStream.configure({enabled:false});
+  for(const task of P.benchmark.cases().filter(task=>/^C\d{2}$/.test(task.id))){
+    D.fillRequest(task.prompt,'single');
+    const result=await D.autoDispatch(task.prompt);
+    assert.equal(s.page,'result',task.id);
+    assert.equal(result.question_id,task.id);
+    assert.equal(result.spec_hash,P.benchmark.task(task.id).compiled.spec_hash);
+    assert.equal(result.source_origin,'calculated_combination_plan');
+    assert.equal(result.solver_executed_now,false);
+    assert.equal(result.calculation.status,'feasible');
+    assert.ok(Number.isFinite(result.objective));
+    assert.equal(result.periods[0].after.pf.length,1000);
+    assert.equal(result.periods[0].after.vm.length,905);
+    const business=result.verification.checks.find(row=>row.id==='business').detail;
+    if (task.id==='C11') assert.match(business,/合计实发 [\d.]+ MW（上限 11 MW）.*B3 有功负荷.*B3 电压/);
+    if (task.id==='C13') assert.match(business,/送出断面有功 [\d.]+ MW（上限 14 MW）.*最大电流 [\d.]+ A/);
+    if (task.id==='C07') assert.match(business,/L428 已按检修计划退出/);
+    const verdict=await P.file16SolveCheck(task.id,result,s.compiled,{modelVersion:s.active});
+    assert.equal(verdict.source,'recheck');
+    assert.equal(verdict.status,'unavailable');
+  }
+  P.config.solver={baseUrl:'https://solver.example.invalid'};
+  assert.equal(D.executionStatus(),'service-ready');
+  let submitted;
+  P.remote=async(service,payload)=>{submitted=payload;throw Error('test-solver-offline');};
+  await assert.rejects(D.run(),/test-solver-offline/);
+  assert.equal(submitted.spec_hash,P.benchmark.task('C13').compiled.spec_hash);
+  assert.equal(D.currentResult(),null);
 });
 
 test('only a built current model can be exported for calculation',async()=>{

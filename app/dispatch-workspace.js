@@ -181,7 +181,13 @@
     return '<div class="dw-range" role="group" aria-label="计算范围">' + [['single','单断面'],['4h','4小时']].map(([id,label])=>'<button type="button" data-dispatch-range="'+id+'" aria-pressed="'+(D.state.range===id)+'"'+(isBusy()?' disabled':'')+'>'+label+'</button>').join('') + '</div>';
   }
   function examplesHTML() {
-    return '<section class="dw-examples" aria-label="需求例子"><div class="dw-examples-title">试试这些需求</div><div class="dw-example-list">' + D.examples().map(item=>'<button type="button" data-dispatch-example="'+h(item.id)+'" title="'+h(item.prompt)+'" aria-label="'+h(item.label+'：'+item.prompt)+'"'+(isBusy()?' disabled':'')+'>'+h(item.label)+'</button>').join('') + '</div></section>';
+    const examples = D.examples(), disabled = isBusy() ? ' disabled' : '';
+    const shortcuts = examples.filter(item => item.range !== 'single');
+    const combinations = examples.filter(item => item.range === 'single');
+    const buttons = shortcuts.map(item=>'<button type="button" data-dispatch-example="'+h(item.id)+'" title="'+h(item.prompt)+'" aria-label="'+h(item.label+'：'+item.prompt)+'"'+disabled+'>'+h(item.label)+'</button>').join('');
+    const options = combinations.map(item=>'<option value="'+h(item.id)+'">'+h(item.id+' · '+item.label)+'</option>').join('');
+    const select = options ? '<select id="dispatch-combination-example" aria-label="选择单断面组合示例"'+disabled+'><option value="">组合示例（'+combinations.length+' 道 · 单断面）</option>'+options+'</select>' : '';
+    return '<section class="dw-examples" aria-label="需求例子"><div class="dw-examples-title">试试这些需求</div><div class="dw-example-list">' + buttons + select + '</div></section>';
   }
   function composerActionsHTML() {
     const busy=isBusy();

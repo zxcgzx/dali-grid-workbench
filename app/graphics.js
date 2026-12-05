@@ -32,7 +32,9 @@ P.objectDetail=()=>{
   if(!limits&&!Number.isFinite(obj.pmin)&&!Number.isFinite(obj.pmax))rows=rows.filter(row=>row[0]!=='有功范围');
   if(obj.source_generator_ids?.length>1)rows.push(['等值设备',obj.source_generator_ids.join('、')]);
  }else{
-  const i=P.branchIndex[obj.id],rateLimits=P.resultRateLimits?.(),parameter=P.isParameterResult?.(s().result)?s().result.parameter:null,currentRating=parameter?.entity_id===obj.id&&parameter.field==='RATE_A'&&s().mapState==='after'?parameter.after:obj.rate;
+  const i=P.branchIndex[obj.id],rateLimits=P.resultRateLimits?.(),result=s().result;
+  const parameter=P.isParameterResult?.(result)?result.parameter:result?.parameters?.find?.(patch=>patch.entity_id===obj.id && patch.field==='RATE_A');
+  const currentRating=parameter?.entity_id===obj.id&&parameter.field==='RATE_A'&&s().mapState==='after'?parameter.after:obj.rate;
   rows=[['编号',obj.id],['起点 / 终点',obj.from+' / '+obj.to],['高压侧等级',obj.kv+' kV'],['当前状态',P.isOpen(obj.id)?'开断':obj.status===1?'在役':'停运'],['拓扑属性',obj.bridge?'桥支路':'网状支路'],[parameter?'当前额定电流':'源额定电流',currentRating>0?P.num(currentRating)+' A':'0'],['首端有功',Number.isFinite(m.pf?.[i])?P.num(m.pf[i],4)+' MW':'—'],['首端无功',Number.isFinite(m.qf?.[i])?P.num(m.qf[i],4)+' Mvar':'—'],['末端有功',Number.isFinite(m.pt?.[i])?P.num(m.pt[i],4)+' MW':'—'],['电阻 / 电抗',obj.r+' / '+obj.x+' p.u.']];
   if(rateLimits?.[i]>0)rows.splice(6,0,['有效电流限额',P.num(rateLimits[i],6)+' MVA（1 p.u.电压）']);
  }

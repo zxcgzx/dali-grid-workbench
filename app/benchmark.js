@@ -176,7 +176,8 @@
       .map(({id, level, title, prompt, business_type}) => ({id, level, title, prompt, business_type}));
   }
   P.benchmark = {install, match: prompt => {const task = match(prompt); return task && copy(task);}, forSpec: spec => {const task = forSpec(spec); return task && copy(task);}, canHandle, compile, generate, validation, referenceHTML, resultPageHTML, configurationHTML,
-    task: id => {const task = all().find(task => task.id === id); return task && copy(task);}, cases: () => all().map(({id, level, title, prompt}) => ({id, level, title, prompt}))};
+    task: id => {const task = all().find(task => task.id === id); return task && copy(task);},
+    cases: () => all().map(({id, level, title, prompt, spec}) => ({id, level, title, prompt, kind:spec.benchmark?.kind}))};
   const remoteAPI = P.api;
   P.api = async function (path, body, timeout, requestOptions) {
     if (path === '/api/analyze' && !body?.base_spec) {const task = match(body?.prompt); if (task) {const spec = copy(task.spec); spec.prompt = body.prompt.trim(); return spec;}}

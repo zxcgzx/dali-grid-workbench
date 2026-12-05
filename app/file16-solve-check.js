@@ -74,8 +74,7 @@
   }
 
   function checkCombination(checks, parts, result, taskId) {
-    const period = result.periods[0], after = period.after;
-    const business = parts.find(id => /^Q[1-4]$/.test(id));
+    const period = result.periods[0];
     const status = typeof result.status === 'string' ? result.status.toLowerCase() : result.status;
     checks.push(check('求解状态', status == null ? 'unavailable' : ['feasible','optimal'].includes(status) ? 'pass' : 'fail',
       status ?? '未返回', 'feasible 或 optimal'));
@@ -89,8 +88,24 @@
     for (const [key,unit] of Object.entries({active_power:'MW', reactive_power:'Mvar', voltage:'p.u.', angle:'rad'})) {
       checks.push(exact('单位 ' + key, result.units?.[key], unit));
     }
-    if (checks.some(row => row.status !== 'pass')) return;
+    if (checks.every(row => row.status === 'pass')) checkOperatingConditions(checks, parts, period);
+  }
 
+  // BUS_I identifiers need not be consecutive; the voltage array follows case.buses order.
+  function lineCurrentA(after, lineIndex) {
+    const line = P.case.branches[lineIndex];
+    const endCurrent = (busId, active, reactive) => {
+      const index = P.case.buses.findIndex(bus => bus.id === busId);
+      const baseKV = P.case.buses[index]?.kv, voltage = after.vm[index];
+      return baseKV > 0 && voltage > 0 ? Math.hypot(active, reactive) * 1000 / (Math.sqrt(3) * baseKV * voltage) : NaN;
+    };
+    return Math.max(endCurrent(line.from, after.pf[lineIndex], after.qf[lineIndex]),
+      endCurrent(line.to, after.pt[lineIndex], after.qt[lineIndex]));
+  }
+  P.file16LineCurrentA = lineCurrentA;
+
+  function checkOperatingConditions(checks, parts, period) {
+    const after = period.after, business = parts.find(id => /^Q[1-4]$/.test(id));
     function values(field, devices, binary = false) {
       const array = after?.[field];
       const valid = Array.isArray(array) && array.length === devices.length &&
@@ -122,11 +137,11 @@
       const qf = values('qf', branches), qt = values('qt', branches), vm = values('vm', P.case.buses);
       const maxA = 300.000001 * 0.8;
       if (pf && pt && qf && qt && vm) {
-        if (vm[203] <= 0 || vm[235] <= 0) {
+        const amps = lineCurrentA(after, 234);
+        if (!Number.isFinite(amps)) {
           checks.push(check('L235 两端电压幅值', 'fail', '含非正电压', '两端电压大于零'));
         } else {
-          const from = Math.hypot(pf[234], qf[234]) / vm[203], to = Math.hypot(pt[234], qt[234]) / vm[235];
-          bound('L235 两端最大电流（A）', Math.max(from, to) * 1000 / (Math.sqrt(3) * 35), null, maxA, 0.05);
+          bound('L235 两端最大电流（A）', amps, null, maxA, 0.05);
         }
       }
       if (period.effective_rate_a_mva != null) checks.push(numeric('L235 有效额定容量（MVA）',
@@ -157,9 +172,16 @@
     if (business === 'Q4' && pf) bound('L190 与 L191 首端有向功率和（MW）', pf[189] + pf[190], null, 14);
   }
 
+  // The same numerical conditions apply to a saved feasible example and a new solver receipt.
+  P.file16CombinationConditions = (taskId, period) => {
+    const checks = [];
+    checkOperatingConditions(checks, P.file16AssessmentParts(taskId), period);
+    return checks;
+  };
+
   P.file16SolveCheck = async function (taskId, result, compiled, {modelVersion, evaluationId, receiptFile = false} = {}) {
     const checks = [];
-    const archiveMarkers = ['verified','archive','attachment_reference','calculated_parameter_plan','consistency_recheck'];
+    const archiveMarkers = ['verified','archive','attachment_reference','calculated_parameter_plan','calculated_combination_plan','consistency_recheck'];
     const archive = [result?.origin,result?.source_origin,result?.verification?.run_type].some(value => archiveMarkers.includes(value));
     const recheck = result?.solver_executed_now === false || archive;
     const source = receiptFile === true ? 'receipt' : recheck ? 'recheck' :

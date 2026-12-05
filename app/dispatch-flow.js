@@ -155,10 +155,16 @@
     if (s.busy) return;
     state.requestView = value; render();
   }
+  function usesSavedPlan(spec, assessment = false) {
+    if (H.isHorizon(spec)) return false;
+    const task = P.benchmark.forSpec(spec);
+    if ((assessment || task?.spec?.benchmark?.kind === 'combination') && String(P.config.solver?.baseUrl || '').trim()) return false;
+    return P.workflow.hasSavedPlan(task);
+  }
   function executionStatus() {
     const c = s.compiled;
     if (!c || state.pendingRequest || state.pendingConstraint) return 'unprepared';
-    if (H.isArchive(c.spec) || (!H.isHorizon(c.spec) && P.benchmark.forSpec(c.spec)?.reference_result)) return 'recheck';
+    if (H.isArchive(c.spec) || usesSavedPlan(c.spec)) return 'recheck';
     return String(P.config.solver?.baseUrl || '').trim() ? 'service-ready' : 'service-required';
   }
   function solverRequest() {
@@ -184,7 +190,11 @@
   }
   const exampleNames = {'BAS-LOAD':'负荷调整','BAS-VOLTAGE':'电压边界','BAS-RATING':'线路限额',Q1:'新能源大发',Q2:'线路检修',Q3:'机组群限发',Q4:'送出断面'};
   function examples() {
-    const list = Object.entries(exampleNames).map(([id,label]) => ({id,label,prompt:P.benchmark.task(id)?.prompt})).filter(item => item.prompt);
+    const cases = P.benchmark.cases();
+    const list = Object.entries(exampleNames).map(([id,label]) => ({id,label,prompt:cases.find(item=>item.id===id)?.prompt})).filter(item => item.prompt);
+    for (const item of cases) {
+      if (item.kind === 'combination') list.push({id:item.id, label:item.title, prompt:item.prompt, range:'single'});
+    }
     if (state.range === '4h') list.unshift({id:'PLAN-4H',label:'4小时运行计划',prompt:H.archivePrompt});
     return list;
   }
@@ -197,9 +207,9 @@
   }
   function chooseExample(id) {
     if (s.busy || isAutoRunning()) return;
-    const item = id === 'PLAN-4H' ? {id,prompt:H.archivePrompt} : examples().find(value=>value.id===id);
+    const item = id === 'PLAN-4H' ? {id,prompt:H.archivePrompt,range:'4h'} : examples().find(value=>value.id===id);
     if (!item) throw Error('未找到该需求例子。');
-    fillRequest(item.prompt, id === 'PLAN-4H' ? '4h' : undefined);
+    fillRequest(item.prompt, item.range);
   }
   const navigationTargets = new Map([
     ...['首页','调度台','调度工作台','工作台','需求输入','需求对话','需求'].map(name=>[name,{page:'request'}]),
@@ -457,8 +467,7 @@
           state.progress.stages[3].label='核对16时段状态';state.progress.stages[4].label='核对目标与运行边界';
           result=await H.runArchive({spec:c.spec,modelVersion:version,onProgress:event=>{guard(revision,taskId,version);if(event.index===1)display.waiting('读取4小时运行计划');else if(event.index===2)display.milestone(3,'运行数据已载入',event.detail);else if(event.index===3)display.milestone(4,'16时段状态核对完成',event.detail);else if(event.index===4)display.milestone(5,'目标与运行边界核对完成',event.detail);}});
         }
-        else if (!(assessment && String(P.config.solver?.baseUrl || '').trim()) &&
-                 !H.isHorizon(c.spec) && P.benchmark.forSpec(c.spec)?.reference_result) {
+        else if (usesSavedPlan(c.spec, assessment)) {
           result=await P.workflow.runVerified({onProgress});
         }
         else {
@@ -473,7 +482,7 @@
               upstream?.spec_hash !== hash || upstream?.solver_executed_now !== true ||
               ['verified','archive','imported'].includes(upstream?.origin) ||
               upstream?.verification?.run_type === 'consistency_recheck' ||
-              ['attachment_reference','calculated_parameter_plan'].includes(upstream?.source_origin) ||
+              ['attachment_reference','calculated_parameter_plan','calculated_combination_plan'].includes(upstream?.source_origin) ||
               typeof upstream?.computation_id !== 'string' || !upstream.computation_id.trim())) {
             const error = Error('求解服务回执缺少本次实算记录，或测试编号、模型版本、模型哈希不匹配。');
             error.name = 'EvaluationReceiptError';
@@ -761,6 +770,12 @@
   if(typeof document!=='undefined') {
     document.addEventListener('submit',event=>{if(event.target.id==='dispatch-composer'){event.preventDefault();P.actions['dispatch-submit']();}});
     document.addEventListener('input',event=>{if(event.target.id==='dispatch-message')state.input=event.target.value;});
+    document.addEventListener('change',event=>{
+      const select=event.target;
+      if(select.id!=='dispatch-combination-example' || !select.value)return;
+      const id=select.value;select.value='';
+      chooseExample(id);
+    });
     document.addEventListener('keydown',event=>{if(event.target.id==='dispatch-message'&&event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();P.actions['dispatch-submit']();}});
     document.addEventListener('click',event=>{
       if(s.busy || isAutoRunning())return;

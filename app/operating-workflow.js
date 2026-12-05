@@ -5,14 +5,24 @@
   const DATA_URL = 'data/file16-operating-results.json';
   const LBAS_DATA_SHA256 = '2f110718d2270ec631696f9c81bca25ba502a9cace3cdd638592cc93e16fc441';
   const LBAS_DATA_URL = 'data/lbas-operating-results.json';
+  const COMBINATION_DATA_SHA256 = '08cfa8b04d273016b101f5e5cb828e14b9ad711b518169e3093fe6e797a80ae0';
+  const COMBINATION_DATA_URL = 'data/file16-combination-results.json';
   const copy = value => JSON.parse(JSON.stringify(value));
   const sum = values => values.reduce((total, value) => total + value, 0);
   const ids = value => Array.isArray(value) ? value : Number.isFinite(value) ? [value] : [];
   const stable = value => value === null || typeof value !== 'object' ? JSON.stringify(value)
     : Array.isArray(value) ? '[' + value.map(stable).join(',') + ']'
     : '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + stable(value[key])).join(',') + '}';
-  let dataCache = null;
-  let parameterDataCache = null;
+  const datasets = {
+    original: {url: DATA_URL, hash: DATA_SHA256, schema: 'file16-operating.1', count: 4},
+    parameter: {url: LBAS_DATA_URL, hash: LBAS_DATA_SHA256, schema: 'lbas-operating.1', count: 3},
+    combination: {url: COMBINATION_DATA_URL, hash: COMBINATION_DATA_SHA256, schema: 'file16-combination-operating.1', count: 13},
+  };
+  function datasetFor(task) {
+    if (task?.spec?.benchmark?.kind === 'combination' && P.file16AssessmentParts(task.id)) return datasets.combination;
+    if (!task?.reference_result) return null;
+    return task.reference_result.result_kind === 'parameter_recalculation' ? datasets.parameter : datasets.original;
+  }
 
   function canRun() {
     const state = P.state, compiled = state.compiled;
@@ -20,7 +30,7 @@
     const fail = (code, reason, nextPage, action = '') => ({ok: false, reason, taskId: task?.id || null, code, nextPage, action});
     if (!state.draft) return fail('model_required', '请先生成调度模型', 'model', 'dm-open');
     if (!task) return fail('unsupported_model', '当前模型没有对应的已验证方案', 'model', 'dm-open');
-    if (!task.reference_result) return fail('computation_required', '当前模型没有对应的已验证方案', 'solve');
+    if (!datasetFor(task)) return fail('computation_required', '当前模型没有对应的已验证方案', 'solve');
     if (!compiled || compiled.spec_hash !== task.compiled.spec_hash || P.benchmark.forSpec(compiled.spec)?.id !== task.id) return fail('compile_required', '请先生成当前模型', 'model', 'dm-open');
     if (compiled.objective !== task.compiled.objective || stable(compiled.formulas) !== stable(task.compiled.formulas)) return fail('model_changed', '模型方程已改变，请重新建模', 'model', 'dm-open');
     if (!state.active || !Array.isArray(state.versions) || !state.versions.some(version => version.id === state.active && version.hash === compiled.spec_hash)) return fail('version_required', '请先保存当前模型版本', 'model', 'dm-open');
@@ -67,24 +77,20 @@
     return hash.map(value => value.toString(16).padStart(8, '0')).join('');
   }
 
-  async function loadData(signal, parameter = false) {
-    if (parameter ? parameterDataCache : dataCache) return parameter ? parameterDataCache : dataCache;
-    const response = await fetch(parameter ? LBAS_DATA_URL : DATA_URL, {credentials: 'same-origin', signal});
+  async function loadData(signal, dataset) {
+    if (dataset.cache) return dataset.cache;
+    const response = await fetch(dataset.url, {credentials: 'same-origin', signal});
     if (!response.ok) throw Error('运行方案数据暂时无法载入');
     const raw = await response.arrayBuffer();
     const digest = typeof crypto !== 'undefined' && crypto?.subtle?.digest
       ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', raw)), value => value.toString(16).padStart(2, '0')).join('')
       : portableSHA256(raw);
-    if (digest !== (parameter ? LBAS_DATA_SHA256 : DATA_SHA256)) throw Error('运行方案数据校验失败，请刷新页面');
+    if (digest !== dataset.hash) throw Error('运行方案数据校验失败，请刷新页面');
     const parsed = JSON.parse(new TextDecoder().decode(raw));
-    if (parsed.schema_version !== (parameter ? 'lbas-operating.1' : 'file16-operating.1') || parsed.source_sha256 !== P.case.sha256 || parsed.cases.length !== (parameter ? 3 : 4)) throw Error('运行方案与当前断面不一致');
-    if (parameter) {
-      if (parsed.cases.map(item => item.id).sort().join(',') !== 'BAS-LOAD,BAS-RATING,BAS-VOLTAGE') throw Error('参数调整方案目录不完整');
-      parameterDataCache = parsed;
-      return parameterDataCache;
-    }
-    dataCache = parsed;
-    return dataCache;
+    if (parsed.schema_version !== dataset.schema || parsed.source_sha256 !== P.case.sha256 || parsed.cases?.length !== dataset.count) throw Error('运行方案与当前断面不一致');
+    if (dataset === datasets.parameter && parsed.cases.map(item => item.id).sort().join(',') !== 'BAS-LOAD,BAS-RATING,BAS-VOLTAGE') throw Error('参数调整方案目录不完整');
+    dataset.cache = parsed;
+    return parsed;
   }
 
   function finiteArray(values, length, name) {
@@ -235,6 +241,55 @@
     return {metrics, checks};
   }
 
+  function combinationSummary(task, record) {
+    const after = record.after, info = record.business_metrics, parts = task.spec.benchmark.source_ids, out = [];
+    const show = value => Number(value.toFixed(4)).toString();
+    if (parts.includes('Q1')) out.push('G81 实发 ' + show(after.pg[80]) + ' MW，L235 两端最大有功 ' +
+      show(Math.max(Math.abs(after.pf[234]), Math.abs(after.pt[234]))) + ' MW（上限 ' + show(info.alarm_cap_mw) + ' MW）');
+    if (parts.includes('Q2')) out.push('L428 已按检修计划退出');
+    if (parts.includes('Q3')) out.push('G81 与 G82 合计实发 ' + show(after.pg[80] + after.pg[81]) + ' MW（上限 ' + show(info.group_limit_mw) + ' MW）');
+    if (parts.includes('Q4')) out.push('L190 与 L191 送出断面有功 ' + show(after.pf[189] + after.pf[190]) + ' MW（上限 ' + show(info.section_limit_mw) + ' MW）');
+    if (parts.includes('BAS-LOAD')) out.push('B3 有功负荷 ' + show(record.network.pd[2]) + ' MW');
+    if (parts.includes('BAS-VOLTAGE')) out.push('B3 电压 ' + show(after.vm[2]) + ' p.u.（软上限 ' + show(record.bounds.vmax[2]) + ' p.u.）');
+    if (parts.includes('BAS-RATING')) {
+      const current = P.file16LineCurrentA(after, 234);
+      const rated = task.spec.delta_pi.find(patch => patch.field === 'RATE_A').value;
+      out.push('L235 两端最大电流 ' + show(current) + ' A（额定 ' + show(rated) + ' A）');
+    }
+    return out.join('；') + '。';
+  }
+
+  function verifyCombination(task, record) {
+    if (record.spec_hash !== task.compiled.spec_hash || record.source_sha256 !== P.case.sha256 ||
+      record.calculation?.status !== 'feasible' || !record.calculation?.solver) throw Error('组合题结果与当前模型或计算记录不一致');
+    const metrics = electricalMetrics(record), checks = [];
+    function check(id, label, passed, detail) {
+      if (!passed) throw Error(label + '核对失败：' + detail);
+      checks.push({id, label, status:'pass', detail});
+    }
+    const optional = ids(record.optional_open), maintenance = ids(record.maintenance);
+    const open = record.after.branch_status.flatMap((status, index) => status === 0 ? [index + 1] : []);
+    const expected = [...maintenance, ...optional].sort((a,b) => a-b);
+    const candidates = task.spec.R.candidate_ids;
+    check('equipment', '投退与网络连通', metrics.islands === 1 && stable(open) === stable(expected) &&
+      optional.every(id => candidates.includes('L' + id)), '退出线路 ' + open.length + ' 条，全网连通');
+    check('balance', '交流功率平衡', metrics.max_mismatch_mw < 0.001 && metrics.max_mismatch_mvar < 0.001,
+      '有功偏差 ' + metrics.max_mismatch_mw.toExponential(2) + ' MW，无功偏差 ' + metrics.max_mismatch_mvar.toExponential(2) + ' Mvar');
+    check('limits', '设备运行限额', metrics.generator_bound_excess < 0.001 && metrics.thermal_excess < 0.001, '机组边界与支路有效电流限额');
+    const period = {after: record.after, voltage_limits: record.bounds, effective_rate_a_mva: record.bounds.effective_rate_mva};
+    const conditions = P.file16CombinationConditions(task.id, period);
+    const failed = conditions.find(row => row.status !== 'pass');
+    check('business', '调度要求', !failed, failed ? failed.label + '，' + failed.actual : combinationSummary(task, record));
+    const renewables = task.spec.s.constraints.find(item => item.kind === 'renewable_bounds');
+    metrics.spill_mwh = renewables ? renewables.entities.reduce((spill, id, i) => spill + renewables.upper_mw[i] - record.after.pg[P.genIndex[id]], 0) * task.spec.R.period_hours : null;
+    const weights = Object.fromEntries(task.spec.s.objectives.map(item => [item.kind, item.weight]));
+    metrics.objective = metrics.loss_mw + weights.voltage_slack * metrics.voltage_violation_pu + weights.switching * optional.length + (weights.renewable || 0) * (metrics.spill_mwh || 0);
+    check('objective', '交流评分', Math.abs(metrics.objective - record.after.objective) <= 0.001 &&
+      Math.abs(metrics.loss_mw - record.after.loss_mw) <= 0.001, metrics.objective.toFixed(6) + ' 目标单位');
+    checks.push({id:'voltage', label:'电压软边界', status:metrics.voltage_violation_pu > 1e-6 ? 'warn' : 'pass', detail:'越限量合计 ' + metrics.voltage_violation_pu.toFixed(6) + ' p.u.'});
+    return {metrics, checks};
+  }
+
   async function runVerified({onProgress, signal} = {}) {
     const gate = canRun();
     if (!gate.ok) throw Error(gate.reason);
@@ -242,26 +297,27 @@
     const task = P.benchmark.forSpec(P.state.draft);
     function progress(index, label, detail) {assertActive(snapshot, signal); onProgress?.({index, total: 5, label, detail});}
     progress(1, '模型匹配', task.title);
-    const parameter = task.reference_result.result_kind === 'parameter_recalculation';
-    const data = await loadData(signal, parameter);
+    const dataset = datasetFor(task), parameter = dataset === datasets.parameter, combination = dataset === datasets.combination;
+    const data = await loadData(signal, dataset);
     assertActive(snapshot, signal);
     const record = data.cases.find(item => item.id === task.id);
     if (!record) throw Error('当前业务方案数据缺失');
     progress(2, '载入运行方案', '905母线 · 237机组 · 1000支路');
     validateArrays(record);
     progress(3, '复核交流状态', '节点平衡、设备限额与网络连通');
-    const verified = parameter ? verifyParameterSolution(task, record) : verifySolution(task, record);
+    const verified = combination ? verifyCombination(task, record) : parameter ? verifyParameterSolution(task, record) : verifySolution(task, record);
     progress(4, '核对调度要求', verified.checks.find(item => item.id === 'business').detail);
-    const reference = task.reference_result, at = new Date().toISOString();
+    const reference = combination ? {...record.business_metrics, status:record.calculation.status, ac_total_score:record.after.objective, maintenance:record.maintenance, optional_open:record.optional_open} : task.reference_result;
+    const at = new Date().toISOString();
     const result = {
       id: 'F16-' + task.id + '-' + snapshot.version + '-' + snapshot.hash.slice(0, 10),
       schema_version: 'operating-result.1', case_id: 'DALI905', data_sha256: P.case.sha256,
       title: task.title, origin: 'verified', status: 'verified', question_id: task.id,
       model_version: snapshot.version, spec_hash: snapshot.hash, revision: snapshot.revision,
-      solver: parameter ? '交流参数调整' : 'COPT / MATPOWER', solver_executed_now: false, source_origin: parameter ? 'calculated_parameter_plan' : 'attachment_reference',
+      solver: combination ? record.calculation.solver : parameter ? '交流参数调整' : 'COPT / MATPOWER', solver_executed_now: false, source_origin: combination ? 'calculated_combination_plan' : parameter ? 'calculated_parameter_plan' : 'attachment_reference',
       reference_status: reference.status, model_scope: '单断面', series_label: '15分钟',
       objective: reference.ac_total_score, objective_unit: '目标单位', period_minutes: 15,
-      candidate_ids: reference.candidates.map(id => 'L' + id),
+      candidate_ids: copy(task.spec.R.candidate_ids),
       periods: [{t: 1, before: copy(record.before), after: copy(record.after),
         open_branches: [...ids(reference.maintenance), ...ids(reference.optional_open)].sort((a,b) => a-b).map(id => 'L' + id),
         maintenance_branches: ids(reference.maintenance).map(id => 'L' + id),
@@ -271,8 +327,18 @@
         recorded: {loss_no_opening_MW: record.before.loss_mw, loss_MW: record.after.loss_mw},
         business_metrics: copy(reference)}],
       verification: {status: 'passed', executed_at: at, run_type: 'consistency_recheck', checks: verified.checks, metrics: verified.metrics,
-        source_path: record.source_path, source_ac_sha256: record.source_ac_sha256, runtime_data_sha256: parameter ? LBAS_DATA_SHA256 : DATA_SHA256},
+        source_path: record.source_path, source_ac_sha256: record.source_ac_sha256, runtime_data_sha256: dataset.hash},
     };
+    if (combination) {
+      result.result_kind = 'combination_recalculation';
+      result.calculation = copy(record.calculation);
+      result.parameters = task.spec.delta_pi.filter(patch => ['PD','VMAX','RATE_A'].includes(patch.field)).map(patch =>
+        ({entity_id:patch.entity_id, field:patch.field, unit:patch.unit, before:patch.baseline_value, after:patch.value}));
+      const period = result.periods[0];
+      period.voltage_limits = {vmin:copy(record.bounds.vmin), vmax:copy(record.bounds.vmax)};
+      period.before.pd = copy(record.network.pd);
+      period.after.pd = copy(record.network.pd);
+    }
     if (parameter) {
       result.result_kind = 'parameter_recalculation';
       result.parameter = copy(record.parameter);
@@ -297,5 +363,5 @@
     return '<div class="wf-check-list">' + result.verification.checks.map(item => '<div class="wf-check-row"><span class="bm-status ' + (item.status === 'warn' ? 'is-warn' : 'is-pass') + '">' + (item.status === 'warn' ? '关注' : '通过') + '</span><strong>' + P.h(item.label) + '</strong><span>' + P.h(item.detail) + '</span></div>').join('') + '</div>';
   }
 
-  P.workflow = {canRun, runVerified, summaryHTML};
+  P.workflow = {canRun, runVerified, summaryHTML, hasSavedPlan: task => Boolean(datasetFor(task))};
 })(window.PA);

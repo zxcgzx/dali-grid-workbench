@@ -166,7 +166,9 @@
         return '<li class="dr-stage is-' + status + (stage.tone === 'warn' ? ' has-warning' : '') + '" data-dispatch-stage="' + h(stage.id || String(index)) + '"><span class="dr-stage-mark">' + (status === 'done' ? icon('check') : status === 'error' ? icon('alert') : '<span>' + (index + 1) + '</span>') + '</span><div><div class="dr-stage-title"><strong>' + h(stage.label) + '</strong><span>' + ({pending:'待处理',running:'进行中',done:'已完成',error:'需处理'}[status]) + '</span></div>' + (stage.detail && (status === 'error' || stage.tone === 'warn') ? '<p>' + numericText(stage.detail) + '</p>' : '') + '</div></li>';
       }).join('') + '</ol>' +
       ((D.state.error || state.failed) ? '<div class="dr-error" role="alert">' + icon('alert') + '<p>' + h(D.state.error || D.state.progress?.error || '请处理当前提示后重新运行。') + '</p></div>' : '') +
-      (result?.solver_executed_now === false ? '<div class="dr-run-kind">本次完成运行方案与当前模型的一致性复核。</div>' : '');
+      (result?.solver_executed_now === false ? '<div class="dr-run-kind">' + (result.result_kind === 'combination_recalculation'
+        ? '本题示例采用 ' + h(result.solver) + ' 预先计算的固定拓扑交流可行方案，本次已复核。'
+        : '本次完成运行方案与当前模型的一致性复核。') + '</div>' : '');
     const action = solve ? (result && state.done ? D.workspaceUI.nextButton('dispatch-open-result','查看方案结果') : D.workspaceUI.nextButton('dispatch-run','运行方案计算')) : result ? button('调整模型','dispatch-back-model') : button('返回建模','dispatch-back-model');
     return '<section class="dw-panel dr-process-panel"><header class="dw-panel-head"><div class="dw-panel-title">' + icon('wait') + '<h3>计算过程</h3></div>' + pill(D.rangeLabel()) + '</header><div class="dw-panel-body dr-process-body">' + body + '</div><footer class="dw-panel-footer dr-panel-footer">' + (result && state.done ? '<span class="dr-ready">' + icon('check') + '方案已就绪</span>' : '<span>' + h(s().compiled ? '当前模型 ' + (s().active || '') : '尚未生成模型') + '</span>') + action + '</footer></section>';
   }
@@ -181,9 +183,9 @@
   function deviceAdjustments(result) {
     const cached=derived(result);if(cached.adjustments)return cached.adjustments;
     const period=result?.periods?.[s().period || 0], before=period?.before?.pg, after=period?.after?.pg;
-    const parameter=result?.parameter;
-    const parameters=parameter && typeof parameter.entity_id==='string' && Number.isFinite(parameter.before) && Number.isFinite(parameter.after)
-      ? [{id:parameter.entity_id,label:({PD:'有功负荷',VMAX:'电压上限',RATE_A:'额定电流'})[parameter.field] || parameter.field,unit:parameter.unit || '',before:parameter.before,after:parameter.after,delta:parameter.after-parameter.before,digits:adjustmentDigits(parameter.before,parameter.after,parameter.after-parameter.before)}] : [];
+    const parameters=(Array.isArray(result?.parameters) ? result.parameters : result?.parameter ? [result.parameter] : [])
+      .filter(parameter => typeof parameter?.entity_id === 'string' && Number.isFinite(parameter.before) && Number.isFinite(parameter.after))
+      .map(parameter => ({id:parameter.entity_id,label:({PD:'有功负荷',VMAX:'电压上限',RATE_A:'额定电流'})[parameter.field] || parameter.field,unit:parameter.unit || '',before:parameter.before,after:parameter.after,delta:parameter.after-parameter.before,digits:adjustmentDigits(parameter.before,parameter.after,parameter.after-parameter.before)}));
     if (!Array.isArray(before) || !Array.isArray(after)) return cached.adjustments=parameters;
     const generators=P.resultGenerators?.(result) || P.case?.generators || [];
     const involved=new Set((D.objects?.() || []).map(item=>item.id));
