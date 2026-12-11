@@ -27,7 +27,7 @@ test('all twenty prompts enter editable single-period drafts and compile the cor
   assert.equal(tasks.length, 20);
   assert.equal(tasks.filter(task => !task.sourceIds).length, 7);
   assert.equal(new Set(tasks.map(task => task.id)).size, 20);
-  assert.doesNotMatch(P.views.request(), /data-action="file16-agent-open"/);
+  assert.match(P.views.request(), /data-action="file16-agent-open"[^>]*>[\s\S]*?建模与求解评测/);
   assert.match(P.views['model-config'](), /data-action="file16-agent-open"/);
   assert.doesNotMatch(P.views.model(), /data-action="file16-agent-open"/);
   const before = records.fetch.length;
@@ -39,7 +39,7 @@ test('all twenty prompts enter editable single-period drafts and compile the cor
     select(task.id);
     const html = nodes.get('dialog-content').innerHTML;
     assert.ok(html.includes(P.h(task.prompt)));
-    assert.ok(html.includes('开始校核'));
+    assert.ok(html.includes('开始本次评测'));
     const visible = html.replace(/<[^>]*>/g, ' ');
     assert.ok(visible.includes(P.benchmark.task(task.id).title));
     assert.doesNotMatch(visible, /\b(?:Q[1-4]|C\d{2}|BAS-(?:LOAD|VOLTAGE|RATING))\b/);
@@ -67,7 +67,7 @@ test('all twenty prompts enter editable single-period drafts and compile the cor
 test('the technical check without a solver reports this model without loading or presenting a saved answer', async () => {
   const {P, action, nodes, scope} = setup();
   scope.location = {protocol:'file:'};
-  assert.match(P.views['model-config'](), /data-action="file16-agent-open"[^>]*>建模与求解校核<\/button>/);
+  assert.match(P.views['model-config'](), /data-action="file16-agent-open"[^>]*>建模与求解评测<\/button>/);
   let replays = 0;
   P.workflow.runVerified = async () => { replays++; throw Error('不应载入历史方案'); };
   await action('open');
@@ -89,13 +89,25 @@ test('archive details identify their source and retain batch timing, disagreemen
   assert.ok(content.innerHTML.includes(P.h(scope.FILE16_HISTORY.archive)));
   assert.ok(content.innerHTML.includes(P.h(scope.FILE16_HISTORY.model)));
   assert.match(content.innerHTML, /初次运行 · 批次时间/);
-  assert.match(content.innerHTML, /运行超时 · 校核未通过/);
+  assert.match(content.innerHTML, /运行超时 · 超时结束/);
   assert.match(content.innerHTML, /已提交 · 校核通过/);
   select('C03');
   assert.match(content.innerHTML, /初版批次汇总记为未通过，归档复核记为通过/);
+  assert.equal((content.innerHTML.match(/class="file16-archive-row"/g) || []).length,20);
+  assert.match(content.innerHTML, /共 30 次运行/);
+  assert.match(content.innerHTML, /通过<\/dt><dd>16/);
+  assert.match(content.innerHTML, /运行超时<\/dt><dd>2/);
+  assert.match(content.innerHTML, /数值未通过<\/dt><dd>2/);
+  P.actions['file16-agent-history']({dataset:{id:'C10'}});
+  assert.match(content.innerHTML, /最终归档结论 · <strong>数值未通过/);
+  assert.match(content.innerHTML, /未通过项：目标值、设备决策、报告指标/);
+  assert.match(content.innerHTML, /设备决策<\/dt><dd>未通过/);
   select('C13');
-  assert.match(content.innerHTML, /归档结论：未通过/);
-  assert.match(content.innerHTML, /运行超时 · 校核未通过/);
+  assert.match(content.innerHTML, /最终归档结论 · <strong>运行超时/);
+  assert.match(content.innerHTML, /回放结果比对 · 通过/);
+  assert.match(content.innerHTML, /运行超时 · 超时结束/);
+  select('C06');
+  assert.match(content.innerHTML, /<td>未取得<\/td>/);
   assert.equal(P.dispatch.currentResult(), null);
   assert.equal(P.file16PlatformTest.last('C13'), undefined);
 });

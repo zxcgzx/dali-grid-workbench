@@ -285,7 +285,9 @@
     const intro = '<div class="dw-intro"><span class="dw-intro-icon">' + icon('spark') + '</span><h2>用一句话，描述调度需求</h2><p>场景、设备与建模级别自动识别。</p></div>';
     const retained = snapshot.status==='complete' && snapshot.kind==='analyze' && !!s.draft;
     const conversation = streaming || retained ? requestStreamHTML(snapshot) : '<section>'+(messages || intro)+(s.draft ? coreConditionsHTML() : '')+'</section>';
-    const left = panelHTML('需求对话', (!streaming ? historyHTML() : '') + '<div id="dispatch-request-stream">'+conversation+'</div>' + (!streaming ? examplesHTML() : ''), {icon:'message', id:'dispatch-conversation', className:'dw-conversation-panel', tools:streaming||(s.busy&&D.state.status==='analyzing') ? '<span class="dw-pill is-working">正在识别</span>' : ''});
+    const assessmentEntry='<button type="button" class="file16-assessment-entry" data-action="file16-agent-open" aria-haspopup="dialog"'+
+      (isBusy()?' disabled':'')+'>'+icon('check')+'建模与求解评测</button>';
+    const left = panelHTML('需求对话', (!streaming ? historyHTML() : '') + '<div id="dispatch-request-stream">'+conversation+'</div>' + (!streaming ? examplesHTML() : ''), {icon:'message', id:'dispatch-conversation', className:'dw-conversation-panel', tools:streaming||(s.busy&&D.state.status==='analyzing') ? '<span class="dw-pill is-working">正在识别</span>' : assessmentEntry});
     const homeView = ['map','summary'].includes(D.state.requestView) ? D.state.requestView : s.draft ? 'summary' : 'map';
     const homeTabs = '<div class="dw-home-tabs" role="group" aria-label="首页右侧视图">' + [['map','大理地图'],['summary','需求摘要']].map(([id,label])=>'<button type="button" data-dispatch-home-view="'+id+'" aria-pressed="'+(homeView===id)+'"'+(isBusy()?' disabled':'')+'>'+label+'</button>').join('') + '</div>';
     const map = homeView==='map' ? '<div class="dw-home-map" aria-label="大理州县区概览"><div class="dw-home-map-heading"><strong>大理白族自治州</strong><span>区域概览</span></div><div class="dw-home-map-canvas">'+homeMapHTML()+'</div></div>' : '';
