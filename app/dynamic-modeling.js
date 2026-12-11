@@ -228,8 +228,8 @@
       const task = referenceTask(spec);
       if (['L-Bas', 'L-Pro'].includes(spec.level)) d.levelFilter = spec.level;
       d.selectedScenario = task?.id || null;
-      message('assistant', (task ? task.id + ' · ' + task.title + '\n' : '') + spec.level + ' · ' + effectiveConditions(spec).length + ' 条需求 · ' + spec.delta_pi.length + ' 项参数修改' + (missing.length ? '\n待补充 ' + missing.length + ' 项信息。' : ''));
-      if (task) (spec.inference_chain || []).filter(item => item && typeof item.mechanism === 'string').forEach(item => message('assistant', String(item.event || '业务口径') + '\n' + item.mechanism, 'mapping'));
+      message('assistant', (task ? task.title + '\n' : '') + spec.level + ' · ' + effectiveConditions(spec).length + ' 条需求 · ' + spec.delta_pi.length + ' 项参数修改' + (missing.length ? '\n待补充 ' + missing.length + ' 项信息。' : ''));
+      if (task) (spec.inference_chain || []).filter(item => item && typeof item.mechanism === 'string').forEach(item => message('assistant', P.benchmark.displayNote(item.event || '业务口径') + '\n' + P.benchmark.displayNote(item.mechanism), 'mapping'));
       refresh(true);
     }
     if (event.type === 'compiled') {
@@ -434,9 +434,8 @@
     const selected = (P.scenarios || []).find(q => q.prompt === input);
     const levelPicker = '<div class="dm-level-picker" role="group" aria-label="业务场景层级">' + levels.map(([key, title]) => button('<b>' + key + '</b><span>' + title + '</span>', 'dm-level', 'dm-level-option' + (selectedLevel === key ? ' is-selected' : ''), lock, 'data-value="' + key + '" aria-pressed="' + (selectedLevel === key) + '"')).join('') + '</div>';
     const examplesHTML = '<div class="dm-business-examples" aria-label="' + selectedLevel + ' 业务场景">' + examples.map(q => {
-      const taskId = /(?:^|[-_])(Q[1-4])(?:$|[-_])/.exec(q.id)?.[1] || (/^Q[1-4]$/.test(q.id) ? q.id : '');
-      const shortTitle = q.short_title || q.business_type || ({Q1: '新能源大发', Q2: '线路检修', Q3: '机组群限发', Q4: '断面限额'})[taskId] || q.title;
-      return '<button type="button" class="dm-business-example' + (selected?.id === q.id ? ' is-selected' : '') + '" data-action="dm-example" data-id="' + h(q.id) + '" title="' + h(q.prompt) + '" aria-label="' + h(q.level + ' · ' + (taskId ? taskId + ' · ' : '') + q.title) + '" aria-pressed="' + (selected?.id === q.id) + '" ' + (lock ? 'disabled' : '') + '>' + (taskId ? '<b>' + taskId + '</b>' : '') + '<span>' + h(shortTitle) + '</span></button>';
+      const shortTitle = q.short_title || q.business_type || ({Q1: '新能源大发', Q2: '线路检修', Q3: '机组群限发', Q4: '断面限额'})[q.id] || q.title;
+      return '<button type="button" class="dm-business-example' + (selected?.id === q.id ? ' is-selected' : '') + '" data-action="dm-example" data-id="' + h(q.id) + '" title="' + h(q.prompt) + '" aria-label="' + h(q.level + ' · ' + q.title) + '" aria-pressed="' + (selected?.id === q.id) + '" ' + (lock ? 'disabled' : '') + '>' + '<span>' + h(shortTitle) + '</span></button>';
     }).join('') + '</div>';
     return '<div class="dm-composer">' + levelPicker + examplesHTML + '<div class="dm-mode-row"><label class="dm-sr-only" for="dm-mode">生成方式</label><select id="dm-mode" ' + (lock ? 'disabled' : '') + '><option value="rules" ' + (d.mode === 'rules' ? 'selected' : '') + '>业务建模</option><option value="api" ' + (d.mode === 'api' ? 'selected' : '') + '>模型 API 建模</option></select><select id="dm-intent" aria-label="建模操作" ' + (lock ? 'disabled' : '') + '><option value="new" ' + (d.intent === 'new' ? 'selected' : '') + '>新建模型</option><option value="edit" ' + (d.intent === 'edit' ? 'selected' : '') + (!s.draft && !d.transferBaseSpec ? ' disabled' : '') + '>修改当前模型</option></select></div>' +
       (d.mode === 'api' ? '<div class="dm-mode-row dm-api-row"><label class="dm-sr-only" for="dm-model-service">模型服务</label><select id="dm-model-service" ' + (lock ? 'disabled' : '') + '>' + ['primary', 'qwen', 'proopf', 'topic2Model'].map(id => '<option value="' + id + '" ' + (s.apiProfile === id ? 'selected' : '') + '>' + h(P.config[id]?.label || id) + '</option>').join('') + '</select></div>' : '') +
@@ -450,7 +449,10 @@
     const rendered = P.mathHTML ? P.mathHTML(text, {compiled: state().compiled, id, label}) : h(text);
     return '<details class="dm-formula" data-detail="' + h(id) + '" ' + (open ? 'open' : '') + '><summary>' + h(label) + '</summary><div class="dm-formula-body">' + rendered + '</div></details>';
   }
-  function formulaDetail(item) { return item.detail ? supportingDetail('计算说明', '<p class="dm-equation-detail">' + h(item.detail) + '</p>', 'note-' + item.id) : ''; }
+  function noteText(spec, value) {
+    return spec?.benchmark ? (P.benchmark?.displayNote?.(value) ?? value) : value;
+  }
+  function formulaDetail(item) { return item.detail ? supportingDetail('计算说明', '<p class="dm-equation-detail">' + h(noteText(state().candidate, item.detail)) + '</p>', 'note-' + item.id) : ''; }
   function supportingDetail(label, body, id) {
     return '<details class="dm-supporting-detail" data-detail="' + h(id) + '"' + (state().details[id] === true ? ' open' : '') + '><summary>' + h(label) + '</summary>' + body + '</details>';
   }
@@ -465,8 +467,8 @@
     const d = state(), applied = d.status === 'applied', items = effectiveConditions(spec);
     const rows = items.map((item, i) => {
       const id = 'condition-text-' + i;
-      const text = '<p class="dm-condition-text" id="' + id + '">' + h(item.text) + '</p>';
-      const heading = item.text.match(/^([^：:。]{2,30})[：:]/)?.[1];
+      const text = '<p class="dm-condition-text" id="' + id + '">' + h(noteText(spec, item.text)) + '</p>';
+      const heading = noteText(spec, item.text).match(/^([^：:。]{2,30})[：:]/)?.[1];
       const content = heading ? supportingDetail(heading, text, 'condition-' + i) : text;
       return '<div class="dm-condition"><input type="checkbox" id="dm-condition-' + i + '" data-dm-condition="' + i + '" aria-label="确认' + h(heading || '调度需求') + '" aria-describedby="' + id + '" ' + (applied || d.confirmations[i] ? 'checked ' : '') + (s.busy || applied || d.status !== 'ready' ? 'disabled ' : '') + '><div>' + content + '</div></div>';
     }).join('');
@@ -517,7 +519,7 @@
     if (target === 'dm-conditions') {
       const conditions = effectiveConditions(spec);
       count = conditions.length + ' 条有效需求';
-      content = list(conditions.map((item, i) => '<li><span class="dm-inspector-label">' + h(item.category || '需求') + '<small>' + (d.status === 'applied' || d.confirmations[i] ? '已核对' : '待核对') + '</small></span><p>' + h(item.text) + '</p>' + ((item.objects || []).length ? '<small>' + h(item.objects.join(' · ')) + '</small>' : '') + '</li>'));
+      content = list(conditions.map((item, i) => '<li><span class="dm-inspector-label">' + h(item.category || '需求') + '<small>' + (d.status === 'applied' || d.confirmations[i] ? '已核对' : '待核对') + '</small></span><p>' + h(noteText(spec, item.text)) + '</p>' + ((item.objects || []).length ? '<small>' + h(item.objects.join(' · ')) + '</small>' : '') + '</li>'));
     }
     if (target === 'dm-parameters') {
       const changes = c.changes || [];

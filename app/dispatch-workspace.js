@@ -182,12 +182,45 @@
   }
   function examplesHTML() {
     const examples = D.examples(), disabled = isBusy() ? ' disabled' : '';
-    const shortcuts = examples.filter(item => item.range !== 'single');
-    const combinations = examples.filter(item => item.range === 'single');
+    const homeIds = D.state.range === '4h' ? ['PLAN-4H','BAS-LOAD','Q2','Q4'] : ['BAS-LOAD','Q1','Q2','Q4'];
+    const shortcuts = homeIds.map(id => examples.find(item => item.id === id)).filter(Boolean);
     const buttons = shortcuts.map(item=>'<button type="button" data-dispatch-example="'+h(item.id)+'" title="'+h(item.prompt)+'" aria-label="'+h(item.label+'：'+item.prompt)+'"'+disabled+'>'+h(item.label)+'</button>').join('');
-    const options = combinations.map(item=>'<option value="'+h(item.id)+'">'+h(item.id+' · '+item.label)+'</option>').join('');
-    const select = options ? '<select id="dispatch-combination-example" aria-label="选择单断面组合示例"'+disabled+'><option value="">组合示例（'+combinations.length+' 道 · 单断面）</option>'+options+'</select>' : '';
-    return '<section class="dw-examples" aria-label="需求例子"><div class="dw-examples-title">试试这些需求</div><div class="dw-example-list">' + buttons + select + '</div></section>';
+    return '<section class="dw-examples" aria-label="调度需求快捷输入"><div class="dw-examples-title">常用调度场景</div><div class="dw-example-list">' + buttons + '<button type="button" class="dw-more-scenarios" data-ad-route="scenarios"'+disabled+'>更多调度场景</button></div></section>';
+  }
+  const scenarioDescriptions = {
+    'BAS-LOAD':'评估母线负荷增长后的运行状态。',
+    'BAS-VOLTAGE':'调整母线电压边界，复核运行电压。',
+    'BAS-RATING':'调整线路额定电流，复核热稳限额。',
+    Q1:'新能源大发时，通过机组调减缓解线路重载。',
+    Q2:'按检修后的接线复核潮流与运行方式。',
+    Q3:'按合计装机容量设置机组群出力上限。',
+    Q4:'按送出方向控制多条线路的合计有功。',
+    C01:'核查负荷增长时的电压与潮流。',
+    C02:'在负荷增长时复核线路降额后的运行方案。',
+    C03:'按新的电压和电流边界校核同一断面。',
+    C04:'联合调整负荷、电压上限和线路额定电流。',
+    C05:'在负荷增长时协调新能源调减和重载控制。',
+    C06:'变更母线电压边界后复核新能源调减方案。',
+    C07:'评估线路检修期间负荷增长的影响。',
+    C08:'在检修后的网架上复核母线电压边界。',
+    C09:'按增长后的负荷协调机组群合计出力。',
+    C10:'在线路降额条件下控制机组群合计出力。',
+    C11:'在负荷和电压边界变化时安排机组群限发。',
+    C12:'同时约束母线电压和送出断面潮流。',
+    C13:'在负荷增长和线路降额条件下复核送出能力。'
+  };
+  function scenarioCard(item) {
+    const disabled = isBusy() ? ' disabled' : '';
+    return '<article class="dw-scenario-card"><h4>'+h(item.title)+'</h4><p>'+h(scenarioDescriptions[item.id])+'</p>'+
+      '<details><summary>需求模板</summary><p>'+h(item.prompt)+'</p></details>'+
+      '<button type="button" class="dw-button" data-dispatch-example="'+h(item.id)+'" aria-label="'+h('使用模板 · '+item.title)+'"'+disabled+'>使用模板</button></article>';
+  }
+  function scenariosView() {
+    const cases = P.benchmark.cases();
+    const sections = [['L-Bas','设备参数调整'],['L-Pro','调度运行方式']].map(([level,label]) =>
+      '<section class="dw-scenario-group"><h3>'+label+' <small>'+level+'</small></h3><div class="dw-scenario-cards">'+
+      cases.filter(item => item.level === level).map(scenarioCard).join('')+'</div></section>').join('');
+    return '<section class="dw-scenario-library"><header class="section-head"><div><h2>常用调度场景</h2><p>选择模板填入需求对话，可继续修改设备、参数和运行条件。</p></div></header>'+sections+'</section>';
   }
   function composerActionsHTML() {
     const busy=isBusy();
@@ -219,9 +252,7 @@
     const snapshot=streamSnapshot(), streaming=snapshot.isActive;
     const intro = '<div class="dw-intro"><span class="dw-intro-icon">' + icon('spark') + '</span><h2>用一句话，描述调度需求</h2><p>场景、设备与建模级别自动识别。</p></div>';
     const conversation = streaming ? requestStreamHTML(snapshot) : '<section>'+(messages || intro)+(s.draft ? coreConditionsHTML() : '')+'</section>';
-    const assessmentEntry = '<button type="button" class="file16-assessment-entry" data-action="file16-agent-open" aria-haspopup="dialog"' +
-      (isBusy() ? ' disabled' : '') + '>' + icon('check') + '评测建模与求解</button>';
-    const left = panelHTML('需求对话', (!streaming ? historyHTML() : '') + '<div id="dispatch-request-stream">'+conversation+'</div>' + (!streaming ? examplesHTML() : ''), {icon:'message', id:'dispatch-conversation', className:'dw-conversation-panel', tools:streaming||(s.busy&&D.state.status==='analyzing') ? '<span class="dw-pill is-working">正在识别</span>' : assessmentEntry});
+    const left = panelHTML('需求对话', (!streaming ? historyHTML() : '') + '<div id="dispatch-request-stream">'+conversation+'</div>' + (!streaming ? examplesHTML() : ''), {icon:'message', id:'dispatch-conversation', className:'dw-conversation-panel', tools:streaming||(s.busy&&D.state.status==='analyzing') ? '<span class="dw-pill is-working">正在识别</span>' : ''});
     const homeView = ['map','summary'].includes(D.state.requestView) ? D.state.requestView : s.draft ? 'summary' : 'map';
     const homeTabs = '<div class="dw-home-tabs" role="group" aria-label="首页右侧视图">' + [['map','大理地图'],['summary','需求摘要']].map(([id,label])=>'<button type="button" data-dispatch-home-view="'+id+'" aria-pressed="'+(homeView===id)+'"'+(isBusy()?' disabled':'')+'>'+label+'</button>').join('') + '</div>';
     const map = homeView==='map' ? '<div class="dw-home-map" aria-label="大理州县区概览"><div class="dw-home-map-heading"><strong>大理白族自治州</strong><span>区域概览</span></div><div class="dw-home-map-canvas">'+homeMapHTML()+'</div></div>' : '';
@@ -315,6 +346,9 @@
   Object.assign(D, {composerHTML,panelHTML,emptyHTML,summaryHTML,rangeHTML,examplesHTML});
   D.workspaceUI = {nextButton,requestStreamHTML,formulasHTML,streamSnapshot,composerActionsHTML};
   P.views.request = requestView;
+  P.views.scenarios = scenariosView;
+  P.nav.push(['scenarios','常用调度场景','']);
+  P.titles.scenarios = '常用调度场景';
   P.views.model = modelView;
   function updateNextHint(input) {
     const action = nextAction(input);

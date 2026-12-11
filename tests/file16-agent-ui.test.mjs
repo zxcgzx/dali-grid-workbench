@@ -27,7 +27,8 @@ test('all twenty prompts enter editable single-period drafts and compile the cor
   assert.equal(tasks.length, 20);
   assert.equal(tasks.filter(task => !task.sourceIds).length, 7);
   assert.equal(new Set(tasks.map(task => task.id)).size, 20);
-  assert.match(P.views.request(), /data-action="file16-agent-open"/);
+  assert.doesNotMatch(P.views.request(), /data-action="file16-agent-open"/);
+  assert.match(P.views['model-config'](), /data-action="file16-agent-open"/);
   assert.doesNotMatch(P.views.model(), /data-action="file16-agent-open"/);
   const before = records.fetch.length;
   P.dispatch.setRange('4h');
@@ -38,10 +39,13 @@ test('all twenty prompts enter editable single-period drafts and compile the cor
     select(task.id);
     const html = nodes.get('dialog-content').innerHTML;
     assert.ok(html.includes(P.h(task.prompt)));
-    assert.ok(html.includes('开始评测 ' + task.id));
+    assert.ok(html.includes('开始校核'));
+    const visible = html.replace(/<[^>]*>/g, ' ');
+    assert.ok(visible.includes(P.benchmark.task(task.id).title));
+    assert.doesNotMatch(visible, /\b(?:Q[1-4]|C\d{2}|BAS-(?:LOAD|VOLTAGE|RATING))\b/);
     assert.doesNotMatch(html, /历史评测记录|出题人澄清|业务题目与答案/);
     if (task.sourceIds) {
-      assert.match(html, /组合题（13）/);
+      assert.match(html, /组合业务场景（13）/);
       assert.doesNotMatch(html, /data-action="file16-agent-run"/);
     }
     action('fill');
@@ -60,10 +64,10 @@ test('all twenty prompts enter editable single-period drafts and compile the cor
   assert.equal(P.benchmark.match(q2.prompt.replace('428', '429')), null);
 });
 
-test('the homepage assessment without a solver reports this model without loading or presenting a saved answer', async () => {
+test('the technical check without a solver reports this model without loading or presenting a saved answer', async () => {
   const {P, action, nodes, scope} = setup();
   scope.location = {protocol:'file:'};
-  assert.match(P.views.request(), /file16-assessment-entry[^>]*>[\s\S]*?评测建模与求解<\/button>/);
+  assert.match(P.views['model-config'](), /data-action="file16-agent-open"[^>]*>建模与求解校核<\/button>/);
   let replays = 0;
   P.workflow.runVerified = async () => { replays++; throw Error('不应载入历史方案'); };
   await action('open');
@@ -72,8 +76,28 @@ test('the homepage assessment without a solver reports this model without loadin
   assert.equal(report.model.status, 'pass');
   assert.equal(report.solve.status, 'unavailable');
   assert.match(report.solve.scope, /未连接求解服务/);
-  assert.match(nodes.get('dialog-content').innerHTML, /平台测试报告/);
+  assert.match(nodes.get('dialog-content').innerHTML, /新能源大发与线路重载消除 · 校核报告/);
   assert.equal(P.dispatch.currentResult(), null);
+});
+
+test('archive details identify their source and retain batch timing, disagreements and timeouts', async () => {
+  const {P, action, nodes, scope, select} = setup();
+  scope.location = {protocol:'file:'};
+  await action('open');
+  const content = nodes.get('dialog-content');
+  assert.match(content.innerHTML, /历史 Agent 校核记录（3 次）/);
+  assert.ok(content.innerHTML.includes(P.h(scope.FILE16_HISTORY.archive)));
+  assert.ok(content.innerHTML.includes(P.h(scope.FILE16_HISTORY.model)));
+  assert.match(content.innerHTML, /初次运行 · 批次时间/);
+  assert.match(content.innerHTML, /运行超时 · 校核未通过/);
+  assert.match(content.innerHTML, /已提交 · 校核通过/);
+  select('C03');
+  assert.match(content.innerHTML, /初版批次汇总记为未通过，归档复核记为通过/);
+  select('C13');
+  assert.match(content.innerHTML, /归档结论：未通过/);
+  assert.match(content.innerHTML, /运行超时 · 校核未通过/);
+  assert.equal(P.dispatch.currentResult(), null);
+  assert.equal(P.file16PlatformTest.last('C13'), undefined);
 });
 
 test('polling follows the allocated run, prevents duplicate starts and keeps late grades on their original task', async () => {
@@ -101,7 +125,7 @@ test('polling follows the allocated run, prevents duplicate starts and keeps lat
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(el('status').textContent, '已配置');
   select('Q1');
-  assert.match(el('status').textContent, /判分未通过.*Q1 判分细节/);
+  assert.match(el('status').textContent, /校核未通过.*新能源大发与线路重载消除 校核细节/);
   assert.equal(el('run').disabled, false);
 });
 
@@ -119,10 +143,10 @@ test('a polling error can be refreshed without launching another run', async () 
   clock.advance(2000);
   await new Promise(resolve => setImmediate(resolve));
   assert.match(el('status').textContent, /不匹配/);
-  assert.equal(el('run').textContent, '刷新评测状态');
+  assert.equal(el('run').textContent, '刷新运行状态');
   await action('run');
   assert.equal(starts, 1);
-  assert.match(el('status').textContent, /未取得判分/);
+  assert.match(el('status').textContent, /缺少校核结论/);
 });
 
 test('a refreshed tab checks its saved run, drops an expired ID and can start again', async () => {

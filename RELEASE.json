@@ -41,7 +41,8 @@
     "model_option": false
   },
   "file16_agent": {
-    "entry": "request",
+    "entry": "model-config",
+    "offline_history": "app/data/file16-history.js",
     "task_count": 20,
     "original_task_count": 7,
     "runtime": "external_linux_mini_swe_agent",
@@ -136,8 +137,8 @@
   "parameter_result_kind": "parameter_recalculation",
   "parameter_calculation_method": "fixed_topology_continuous_ac_adjustment",
   "parameter_results_sha256": "2f110718d2270ec631696f9c81bca25ba502a9cace3cdd638592cc93e16fc441",
-  "build_sha256": "a15a571fc637798d0f59ae89e8bfcf13c94bca1e25de8c605fb4885edb97235b",
-  "html_sha256": "19493a7783d507bc66fd66a3439d63009263a463fdcc02802fedd608969bf337",
+  "build_sha256": "299f6f9ea90cfb9b0c3d73a9dfd2b86cfde282c7d88a1942558c85cc99924195",
+  "html_sha256": "345b5b93331fa4cc44a20d831554d8648e1e0ca67e7227dbce1ce8528873f0df",
   "one_click_single_snapshot_examples": 20,
   "combination_results": {
     "count": 13,

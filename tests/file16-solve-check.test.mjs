@@ -194,7 +194,7 @@ test('all 13 combinations check current mock outputs without awarding a numerica
     assert.equal(live.status, 'unavailable');
     assert.ok(live.checks.some(c => c.label === '主动开断线路数' && c.status === 'pass'));
     const absent = await evaluate(id, null);
-    assert.match(absent.scope, /组合题/);
+    assert.match(absent.scope, /组合场景/);
     assert.equal(absent.status, 'unavailable');
     body.periods[0].after.branch_status[0] = body.periods[0].after.branch_status[1] = 0;
     assert.equal((await evaluate(id, body)).status, 'fail', id);

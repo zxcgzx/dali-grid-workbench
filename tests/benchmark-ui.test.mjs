@@ -107,7 +107,7 @@ test('Q2 models maintenance separately from optional switching and carries no re
   assert.equal(task.reference_result.spill_score, 0);
   assert.match(reference, /检修退出另计/);
   assert.match(reference, /没有新能源出力覆盖/);
-  assert.match(reference, /本题不含此项/);
+  assert.match(reference, /本场景未计入此项/);
   assert.match(reference, /运行约束通过/);
   assert.match(reference, /电压软越限/);
   assert.match(foldedSection(reference, '计算记录'), /未重新调用求解器/);
@@ -274,14 +274,14 @@ test('target definitions stay separate from operating constraints and their mode
   for (const item of definitions) assert.ok(!constraintPanel.includes(P.h(item.name)));
   for (const item of constraints) {
     assert.ok(constraintPanel.includes(P.h(item.name)));
-    if (item.detail) assert.ok(constraintPanel.includes(P.h(item.detail)), item.id + ' detail is visible in the inspector');
+    if (item.detail) assert.ok(constraintPanel.includes(P.h(P.benchmark.displayNote(item.detail))), item.id + ' detail is visible in the inspector');
   }
   assert.match(constraintPanel, /矩阵行数以模型规模为准/);
   P.actions['dm-node-inspect']({dataset: {target: 'dm-objective'}});
   const objectivePanel = P.dynamic.view().match(/<section class="dm-node-inspector"[\s\S]*?<\/section>/)?.[0];
   for (const item of definitions) {
     assert.ok(objectivePanel.includes(P.h(item.name)));
-    assert.ok(objectivePanel.includes(P.h(item.detail)));
+    assert.ok(objectivePanel.includes(P.h(P.benchmark.displayNote(item.detail))));
   }
   const equations = panelFor(P, 'equations');
   assert.match(equations, /目标与辅助定义/);
@@ -290,7 +290,7 @@ test('target definitions stay separate from operating constraints and their mode
   assert.match(equations, /<span>模型方程<\/span>/);
   const operatingSection = equations.slice(equations.indexOf('id="dm-constraints"'));
   for (const item of definitions) assert.ok(!operatingSection.includes(P.h(item.name)));
-  for (const item of task.compiled.formulas) if (item.detail) assert.ok(equations.includes(P.h(item.detail)), item.id + ' units and boundary notes are visible');
+  for (const item of task.compiled.formulas) if (item.detail) assert.ok(equations.includes(P.h(P.benchmark.displayNote(item.detail))), item.id + ' units and boundary notes are visible');
   assert.doesNotMatch(equations, /ad-math-unavailable/);
 });
 
@@ -330,7 +330,7 @@ test('compact model panels retain full conditions and calculation notes behind e
   await generateReady(env, task.prompt);
   const html = panelFor(P, 'equations');
   assert.doesNotMatch(html, /demo|依据|单断面演示/i);
-  for (const item of task.spec.conditions) assert.ok(html.includes(P.h(item.text)), 'full confirmation text retained');
+  for (const item of task.spec.conditions) assert.ok(html.includes(P.h(P.benchmark.displayNote(item.text))), 'full confirmation text retained');
   const noteTags = [...html.matchAll(/<details class="dm-supporting-detail"[^>]*>/g)].map(match => match[0]);
   assert.ok(noteTags.some(tag => tag.includes('data-detail="note-')));
   assert.ok(noteTags.some(tag => tag.includes('data-detail="condition-')));

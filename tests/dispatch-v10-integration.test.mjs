@@ -68,13 +68,23 @@ test('choosing an example only prefills an editable request and does not analyze
   P.api=async(path,...args)=>{calls.push(path);return api(path,...args);};
   const combos=Array.from({length:13},(_,i)=>'C'+String(i+1).padStart(2,'0'));
   assert.deepEqual([...D.examples()].map(item=>item.id).sort(),[...ids,...combos].sort());
-  assert.equal((D.examplesHTML().match(/<option value="C\d\d">/g)||[]).length,13);
+  assert.equal((D.examplesHTML().match(/data-dispatch-example=/g)||[]).length,4);
+  assert.match(D.examplesHTML(), /data-ad-route="scenarios"[^>]*>更多调度场景/);
+  const library = P.views.scenarios();
+  assert.equal((library.match(/data-dispatch-example=/g)||[]).length,20);
+  assert.doesNotMatch(library.replace(/<[^>]+>/g,''), /\b(?:Q\d+|C\d{2}|BAS-[A-Z]+)\b|参考答案|题库/);
+  for (const id of [...ids,...combos]){
+    const task=P.benchmark.task(id);
+    assert.ok(library.includes(P.h(task.title)) && library.includes(P.h(task.prompt)));
+  }
   D.setRange('4h');
-  const select={id:'dispatch-combination-example',value:'C13',dataset:{}};
-  for(const listener of env.listeners.get('change')) listener({target:select});
+  P.go('scenarios');
+  const card={dataset:{dispatchExample:'C13'}};
+  const clickTarget={closest:selector=>selector==='[data-dispatch-example]'?card:null};
+  for(const listener of env.listeners.get('click')) listener({target:clickTarget});
   assert.equal(D.state.range,'single');
+  assert.equal(s.page,'request');
   assert.equal(input.value,P.benchmark.task('C13').prompt);
-  assert.equal(select.value,'','the same example can be picked again after an edit');
   for(const id of [...ids,...combos]){
     D.chooseExample(id);
     assert.equal(D.state.input,P.benchmark.task(id).prompt);assert.equal(input.value,D.state.input);

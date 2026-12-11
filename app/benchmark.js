@@ -16,6 +16,12 @@
     return stable(result);
   }
   function all() { return catalog?.cases || []; }
+  // Adapt legacy wording only when displaying catalog text. Model and export data retain their original values.
+  function displayNote(value) {
+    return String(value ?? '').replaceAll('本题没有Q3的机组群55%约束', '本场景未设置机组群55%限发约束')
+      .replaceAll('参考答案', '历史计算结果').replaceAll('本题', '本场景').replaceAll('各题', '各场景')
+      .replaceAll('原题', '原始场景').replaceAll('题目', '调度需求').replaceAll('题面', '需求描述');
+  }
   function prompts(task) { return [task.prompt, task.original_prompt, ...(task.aliases || [])].filter(value => typeof value === 'string').map(normalizePrompt); }
   function match(prompt) { const key = normalizePrompt(prompt); return key ? all().find(task => prompts(task).includes(key)) || null : null; }
   function forSpec(spec) {
@@ -31,14 +37,14 @@
   }
   async function compile(spec) {
     const task = forSpec(spec);
-    if (!task) throw Error('模型内容已偏离所选题目，请重新建模；附件答案仅适用于原始题目与口径。');
+    if (!task) throw Error('当前模型与所选场景的条件不一致，请重新建模。');
     const compiled = copy(task.compiled);
     compiled.spec = copy(spec);
     return compiled;
   }
   function assertActive(signal) { if (signal?.aborted) throw new DOMException('已停止', 'AbortError'); }
   async function generate({prompt, baseSpec, spec, signal, onEvent}) {
-    if (!canHandle({prompt, baseSpec, spec})) throw Error('此需求不是已收录的完整基准题目，请使用建模服务或下载版重新建模。');
+    if (!canHandle({prompt, baseSpec, spec})) throw Error('当前需求需要通过建模服务或本地版重新建模。');
     const task = spec ? forSpec(spec) : match(prompt), draft = copy(spec || task.spec);
     if (!spec) { draft.prompt = String(prompt).trim(); draft.conditions.forEach(condition => condition.confirmed = false); }
     const events = [
@@ -52,9 +58,9 @@
   }
   function validation(spec) {
     const task = forSpec(spec);
-    if (!task) throw Error('当前规格与基准题目不一致，不能沿用基准检查。');
+    if (!task) throw Error('当前规格与调度场景不一致，请重新校验模型。');
     const result = task.validation_template ? copy(task.validation_template) : {rows: [
-      {id: 'F16-SOURCE', layer: '规格合法', status: 'pass', title: '断面与模型口径一致', detail: '与附件 File16 题目、澄清和数学规格逐项一致。', objects: []},
+      {id: 'F16-SOURCE', layer: '规格合法', status: 'pass', title: '断面与模型口径一致', detail: '与 File16 场景需求、业务口径和数学规格一致。', objects: []},
       {id: 'F16-EXEC', layer: '可执行', status: 'not_run', title: '本次 COPT 求解', detail: '模型规格已整理；实际优化需要配置 COPT 与交流复核环境。', objects: []}
     ]};
     result.rows = result.rows.filter(row => row.id !== 'F16-CONFIRM');
@@ -130,13 +136,13 @@
     const generatorRows = renew ? [81, 82].map((id, i) => [id + '号机组', num(r.before_pg_mw[i]) + ' MW', num(r.after_pg_mw[i]) + ' MW', num(r.after_pg_mw[i] - r.before_pg_mw[i]) + ' MW']) : [];
     let taskDetail = renew ? panel('机组出力', table(['设备', '调整前', '调整后', '变化量'], generatorRows), '<span class="bm-status">消纳率 ' + num(r.consumption_pct, 4) + '%</span>') : '';
     if (task.id === 'Q4') taskDetail += panel('断面潮流', table(['线路', '调整前 MW', '调整后 MW'], r.section_rows.map((id, i) => [id + '号线', num(r.section_before_components_mw[i]), num(r.section_after_components_mw[i])])));
-    const objectiveDetails = (P.mathHTML ? P.mathHTML(score, {label: '交流复核综合评分'}) : h(score)) + table(['评分项', '数值', '系数'], [['交流网损 / MW', num(r.ac_loss_mw), '1'], ['电压越限量 / p.u.', num(r.ac_voltage_violation_pu), '100'], ['主动开断', optional.length + ' 条', '0.01 / 条'], ['弃电惩罚', num(r.spill_score || 0), renew ? '10 / MWh' : '本题不含此项']]);
+    const objectiveDetails = (P.mathHTML ? P.mathHTML(score, {label: '交流复核综合评分'}) : h(score)) + table(['评分项', '数值', '系数'], [['交流网损 / MW', num(r.ac_loss_mw), '1'], ['电压越限量 / p.u.', num(r.ac_voltage_violation_pu), '100'], ['主动开断', optional.length + ' 条', '0.01 / 条'], ['弃电惩罚', num(r.spill_score || 0), renew ? '10 / MWh' : '本场景未计入此项']]);
     const sourceDetails = '<p>方案由 COPT 与 MATPOWER 生成。' + (currentResult ? '本次已完成数据和运行条件一致性复核，未重新调用求解器。' : '这里查看已保存的计算结果，未重新调用求解器。') + '</p>' +
       (currentResult && P.workflow ? P.workflow.summaryHTML(currentResult) : '') +
       table(['模型与计算', '记录'], [['COPT 状态', r.status], ['候选线路', r.candidates.length + ' 条'], ['变量 / 二进制变量', r.variable_count + ' / ' + r.binary_count], ['矩阵约束行', r.row_count], ['COPT 相对间隙', r.relative_gap.toExponential(3)], ['最大有功平衡残差', r.max_mismatch_mw.toExponential(4) + ' MW'], ['最大无功平衡残差', r.max_mismatch_mvar.toExponential(4) + ' Mvar'], ['有效热稳限额超出量', num(r.ac_effective_thermal_excess)], ['机组边界超出量', r.ac_gen_bound_excess.toExponential(4)], ['代理矩阵最大行残差', (evidence?.max_row_residual ?? r.proxy_max_row_residual).toExponential(4)], ['附件重放一致性', task.replay?.pass === true ? '通过' : '待核对']]) +
       '<p>电压采用软边界，越限量计入目标惩罚；硬约束通过不等于全部电压达标。COPT 代理最优状态不代表非凸交流模型的全局最优。</p>' +
-      '<p>文件：' + h((task.source_paths || []).filter(path => /result\.json$|replay\.json$/.test(path)).join('；')) + '</p><p>断面 SHA-256：<code>' + h(catalog.source_sha256) + '</code></p>';
-    const businessDetails = (task.id === 'Q2' ? '<p>检修退出另计，不占主动开断名额。本题没有新能源出力覆盖，也没有弃电惩罚。</p>' : '') + (task.id === 'Q4' ? '<p>首端 PF 从204母线外送为正；权重均为 +1；有向代数和不取绝对值，不叠加 Q3 的机组群限发约束。</p>' : '') + Object.entries(task.clarifications || {}).map(([title, detail]) => '<div><h4>' + h(title) + '</h4><p>' + h(detail) + '</p></div>').join('');
+      '<p>文件：' + h((task.source_paths || []).filter(path => /result\.json$|replay\.json$/.test(path)).map(path => path.split('/').pop()).join('、')) + '</p><p>断面 SHA-256：<code>' + h(catalog.source_sha256) + '</code></p>';
+    const businessDetails = (task.id === 'Q2' ? '<p>检修退出另计，不占主动开断名额。本场景沿用原新能源出力，不计弃电惩罚。</p>' : '') + (task.id === 'Q4' ? '<p>首端 PF 从204母线外送为正；权重均为 +1；有向代数和不取绝对值，本场景仅限制断面有功合计。</p>' : '') + Object.entries(task.clarifications || {}).map(([title, detail]) => '<div><h4>' + h(displayNote(title)) + '</h4><p>' + h(displayNote(detail)) + '</p></div>').join('');
     return '<div class="bm-reference" data-benchmark-reference="' + h(task.id) + '"><header class="bm-reference-head"><div><h2>' + h(task.title) + '</h2></div>' + action('导出方案', 'export', task.id) + '</header>' +
       '<div class="bm-status-row"><span class="bm-status">已验证方案</span><span class="bm-status ' + (hardOK ? 'is-pass' : 'is-warn') + '">' + (hardOK ? '运行约束通过' : '待核对') + '</span><span class="bm-status is-warn">电压软越限</span></div>' +
       '<blockquote class="bm-question">' + h(task.prompt) + '</blockquote><div class="bm-metrics bm-two">' + mainOutcome(task) + '</div>' +
@@ -150,13 +156,13 @@
   }
   function configurationHTML(spec) {
     const task = forSpec(spec);
-    if (!task) return P.empty('模型已偏离原题口径', '请回到动态建模重新整理需求，再生成当前规格。');
+    if (!task) return P.empty('模型条件与原始场景不一致', '请回到动态建模重新整理需求，再生成当前规格。');
     const c = task.compiled;
     if (task.level === 'L-Bas') {
       const changes = c.changes || [];
       return '<div class="bm-reference bm-parameter-configuration">' + panel(task.level + ' · ' + task.title, '<p class="bm-body">' + h(spec.prompt) + '</p>' + table(['配置', '当前值'], [['时域', spec.R.periods + ' 个断面 / ' + spec.R.step_minutes + ' 分钟'], ['模型结构', '保持现有结构'], ['计算方式', spec.benchmark.kind === 'combination' ? '沿用原开断规则并进行交流校核' : '固定拓扑交流状态计算'], ['电压边界', '软边界，越限量计入评分']])) + panel('参数调整', table(['对象', '参数', '调整前', '调整后', '单位'], changes.map(item => [item.object, item.field, num(item.before), num(item.after), item.unit]))) + panel('目标函数', P.mathHTML(c.objective, {label: '当前目标函数'})) + panel('运行约束', '<div class="bm-body">' + c.formulas.map(formula => '<h4>' + h(formula.name) + '</h4>' + P.mathHTML(formula.expression, {label: formula.name})).join('') + '</div>') + '<div class="bm-case-actions">' + action('重新建模', 'model', task.id, true) + '</div></div>';
     }
-    return '<div class="bm-reference">' + panel(task.level + ' · ' + task.title, '<p class="bm-body">' + h(spec.prompt) + '</p>' + table(['配置', '当前值'], [['断面 / 积分时间', '1 个断面 / 15 分钟'], ['优化与复核', 'COPT MIQP / MATPOWER 交流复核'], ['主动开断上限', '至多 1 条，检修停运另计'], ['候选线路数量', c.scale.switch_candidates], ['基准数据', '与原始 File16 SHA-256 一致']])) + panel('目标函数', P.mathHTML(c.objective, {label: '当前基准目标'})) + panel('参数与约束', table(['目标项', '系数'], spec.s.objectives.map(term => [P.objectives[term.kind] || term.kind, term.weight])) + '<div class="bm-body">' + c.formulas.map(formula => '<h4>' + h(formula.name) + '</h4>' + P.mathHTML(formula.expression, {label: formula.name})).join('') + '</div>') + '<div class="bm-case-actions">' + action('载入题目重新建模', 'model', task.id, true) + '</div></div>';
+    return '<div class="bm-reference">' + panel(task.level + ' · ' + task.title, '<p class="bm-body">' + h(spec.prompt) + '</p>' + table(['配置', '当前值'], [['断面 / 积分时间', '1 个断面 / 15 分钟'], ['优化与复核', 'COPT MIQP / MATPOWER 交流复核'], ['主动开断上限', '至多 1 条，检修停运另计'], ['候选线路数量', c.scale.switch_candidates], ['基准数据', '与原始 File16 SHA-256 一致']])) + panel('目标函数', P.mathHTML(c.objective, {label: '当前基准目标'})) + panel('参数与约束', table(['目标项', '系数'], spec.s.objectives.map(term => [P.objectives[term.kind] || term.kind, term.weight])) + '<div class="bm-body">' + c.formulas.map(formula => '<h4>' + h(formula.name) + '</h4>' + P.mathHTML(formula.expression, {label: formula.name})).join('') + '</div>') + '<div class="bm-case-actions">' + action('载入场景重新建模', 'model', task.id, true) + '</div></div>';
   }
   function currentVerifiedResult() {
     const result = P.currentModelResult?.() || (!P.isOperatingResult?.(P.state.result) ? P.state.result : null);
@@ -175,14 +181,14 @@
     P.scenarios = all().filter(task => task.spec.benchmark?.kind !== 'combination')
       .map(({id, level, title, prompt, business_type}) => ({id, level, title, prompt, business_type}));
   }
-  P.benchmark = {install, match: prompt => {const task = match(prompt); return task && copy(task);}, forSpec: spec => {const task = forSpec(spec); return task && copy(task);}, canHandle, compile, generate, validation, referenceHTML, resultPageHTML, configurationHTML,
+  P.benchmark = {install, displayNote, match: prompt => {const task = match(prompt); return task && copy(task);}, forSpec: spec => {const task = forSpec(spec); return task && copy(task);}, canHandle, compile, generate, validation, referenceHTML, resultPageHTML, configurationHTML,
     task: id => {const task = all().find(task => task.id === id); return task && copy(task);},
     cases: () => all().map(({id, level, title, prompt, spec}) => ({id, level, title, prompt, kind:spec.benchmark?.kind}))};
   const remoteAPI = P.api;
   P.api = async function (path, body, timeout, requestOptions) {
     if (path === '/api/analyze' && !body?.base_spec) {const task = match(body?.prompt); if (task) {const spec = copy(task.spec); spec.prompt = body.prompt.trim(); return spec;}}
     if (body?.spec?.benchmark) {
-      if (!forSpec(body.spec)) throw Error('所选基准模型的参数或结构已改变，不能继续使用原题答案；请重新建模。');
+      if (!forSpec(body.spec)) throw Error('所选模型的参数或结构已改变，请重新建模并计算。');
       if (path === '/api/compile') return compile(body.spec);
       if (path === '/api/validate') return validation(body.spec);
       if (path === '/api/build') return {status: 'not_run', reason: '参考模型与构建入口已提供；本次 COPT 构建和交流复核需在配置环境中执行。', solver_called: false};
@@ -195,8 +201,8 @@
       }
     }
     if (path === '/api/evaluate' && Array.isArray(body?.cases) && body.cases.every(item => match(item.prompt))) {
-      const rows = body.cases.map((item, index) => ({id: item.id || String(index + 1), prompt: item.prompt, expected_level: item.expected_level, predicted_level: match(item.prompt).level, correct: item.expected_level ? item.expected_level === match(item.prompt).level : null, hallucinations: 0, unresolved_objects: 0, mode: '基准题目映射'}));
-      return {mode: '基准题目映射（非独立模型能力评测）', rows, total: rows.length, labelled: rows.filter(row => row.correct !== null).length, by_level: ['L-Bas', 'L-Pro'].map(level => {const selected = rows.filter(row => row.expected_level === level); return {level, labelled: selected.length, correct: selected.filter(row => row.correct).length, accuracy: selected.length ? selected.filter(row => row.correct).length / selected.length : null, hallucinations: 0};})};
+      const rows = body.cases.map((item, index) => ({id: item.id || String(index + 1), prompt: item.prompt, expected_level: item.expected_level, predicted_level: match(item.prompt).level, correct: item.expected_level ? item.expected_level === match(item.prompt).level : null, hallucinations: 0, unresolved_objects: 0, mode: '调度场景匹配'}));
+      return {mode: '调度场景匹配（非独立模型能力评测）', rows, total: rows.length, labelled: rows.filter(row => row.correct !== null).length, by_level: ['L-Bas', 'L-Pro'].map(level => {const selected = rows.filter(row => row.expected_level === level); return {level, labelled: selected.length, correct: selected.filter(row => row.correct).length, accuracy: selected.length ? selected.filter(row => row.correct).length / selected.length : null, hallucinations: 0};})};
     }
     return remoteAPI(path, body, timeout, requestOptions);
   };

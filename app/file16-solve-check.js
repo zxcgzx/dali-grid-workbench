@@ -68,7 +68,7 @@
       ordered ? '编号与断面行序一致' : '缺失或顺序不同', expected.length + ' 个原始设备编号');
   }
   function checkedReportIdentity(checks, report, ref) {
-    if (report.id != null) checks.push(exact('数值报告题号', report.id, ref.id));
+    if (report.id != null) checks.push(exact('数值报告场景', report.id, ref.id));
     if (report.source_sha256 != null) checks.push(exact('数值报告断面', report.source_sha256, ref.source_sha256));
     if (report.status != null) checks.push(exact('数值报告状态', typeof report.status === 'string' ? report.status.toLowerCase() : report.status, ref.status));
   }
@@ -79,7 +79,7 @@
     checks.push(check('求解状态', status == null ? 'unavailable' : ['feasible','optimal'].includes(status) ? 'pass' : 'fail',
       status ?? '未返回', 'feasible 或 optimal'));
     for (const report of [result.file16_report, result.periods[0].business_metrics]) {
-      if (report?.id != null) checks.push(exact('数值报告题号', report.id, taskId));
+      if (report?.id != null) checks.push(exact('数值报告场景', report.id, taskId));
       if (report?.source_sha256 != null) checks.push(exact('数值报告断面', report.source_sha256, P.case.sha256));
     }
     checks.push(orderedIds('母线编号顺序', result.bus_ids, P.case.buses.map(row => row.id)));
@@ -206,12 +206,12 @@
     }
     const combination = P.file16AssessmentParts?.(taskId);
     if (combination && !['receipt','live'].includes(source)) {
-      if (source === 'none') checks.push(check('本次求解', 'unavailable', '未收到本题的新求解输出', '当前组合模型的新求解结果'));
-      return finish('unavailable', '组合题尚无独立参考解。取得本题的新求解结果后，可核查回执中的业务约束。');
+      if (source === 'none') checks.push(check('本次求解', 'unavailable', '未收到本场景的新求解输出', '当前组合模型的新求解结果'));
+      return finish('unavailable', '组合场景尚无独立参考解。取得本场景的新求解结果后，可核查回执中的业务约束。');
     }
     if (!combination && !['Q1','Q2'].includes(taskId)) {
-      checks.push(check('独立参考答案', 'unavailable', '晓涵的原始评测包未提供此题的冻结参考', '同题的参考数值和设备表'));
-      return finish('unavailable', '此题可检查平台建模，求解正确性等待独立参考。');
+      checks.push(check('独立数值基准', 'unavailable', '晓涵提供的基准资料中，此场景缺少冻结数值', '同一场景的参考数值和设备表'));
+      return finish('unavailable', '此场景可检查平台建模，求解正确性等待独立参考。');
     }
     if (source === 'none') {
       checks.push(check('本次求解', 'unavailable', '未收到本次求解服务的计算结果', '当前模型的新求解结果'));
@@ -230,7 +230,7 @@
     const periods = result.periods;
     const period = periods?.[0], after = period?.after;
     const report = result.file16_report ?? period?.business_metrics ?? {};
-    checks.push(exact('题号', result.question_id ?? report.id, taskId));
+    checks.push(exact('调度场景', result.question_id ?? report.id, taskId));
     checks.push(exact('算例', result.case_id, 'DALI905'));
     checks.push(exact('单断面时段数', Array.isArray(periods) ? periods.length : null, 1));
     checks.push(exact('时段序号', period?.t, 1));
@@ -238,21 +238,21 @@
       if (source !== 'receipt') checks.push(exact('求解结果格式', result.schema_version, '905-result.1'));
       checks.push(exact('电网断面指纹', result.data_sha256, P.case.sha256));
       if (checks.every(row => row.status === 'pass')) checkCombination(checks, combination, result, taskId);
-      checks.push(check('独立参考解', 'unavailable', '尚无同题的独立数值基准', '同题的参考数值和设备表'));
+      checks.push(check('独立参考解', 'unavailable', '尚无同一场景的独立数值基准', '同一场景的参考数值和设备表'));
       return finish(checks.some(row => row.status === 'fail') ? 'fail' : 'unavailable',
         '逐项核查回执归属和结果中可观测的约束。全量数值与最优性仍待独立验证。');
     }
     let reference;
     try { reference = (await loadReferences())[taskId]; }
     catch {
-      checks.push(check('独立参考答案', 'unavailable', '未能读取冻结参考', '题目 ' + taskId + ' 的冻结参考'));
-      return finish('unavailable', '重新打开评测即可重试参考数据读取。');
+      checks.push(check('独立数值基准', 'unavailable', '未能读取冻结参考', '当前场景的冻结参考'));
+      return finish('unavailable', '重新打开校核即可重试参考数据读取。');
     }
     const expected = reference.report;
     checks.push(exact('电网断面指纹', result.data_sha256, expected.source_sha256));
     if (checks.some(row => row.status !== 'pass' && row.label !== '本次求解')) {
       return finish(source !== 'recheck' && checks.some(row => row.status === 'fail') ? 'fail' : 'unavailable',
-        '归属、来源或时间范围待核对，当前结果无法与选定题目的参考对齐。');
+        '归属、来源或时间范围待核对，当前结果无法与选定场景的参考对齐。');
     }
     const statusValue = source === 'recheck' ? result.reference_status : result.status;
     checks.push(exact('求解状态', typeof statusValue === 'string' ? statusValue.toLowerCase() : statusValue, expected.status));
@@ -320,7 +320,7 @@
       checks.push(check('页面目标值口径', 'unavailable', metric, 'ac_total_score 或 proxy_objective'));
     }
     if (source === 'recheck') {
-      return finish('unavailable', '以下偏差用于核对平台展示的已有方案。本题尚无本次新解。' + referenceScope);
+      return finish('unavailable', '以下偏差用于核对平台展示的已有方案。本场景尚无本次新解。' + referenceScope);
     }
     const status = checks.some(row => row.status === 'fail') ? 'fail' :
       checks.some(row => row.status === 'unavailable') ? 'unavailable' : 'pass';

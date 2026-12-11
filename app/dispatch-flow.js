@@ -208,11 +208,12 @@
   function chooseExample(id) {
     if (s.busy || isAutoRunning()) return;
     const item = id === 'PLAN-4H' ? {id,prompt:H.archivePrompt,range:'4h'} : examples().find(value=>value.id===id);
-    if (!item) throw Error('未找到该需求例子。');
+    if (!item) throw Error('未找到该调度场景。');
     fillRequest(item.prompt, item.range);
   }
   const navigationTargets = new Map([
     ...['首页','调度台','调度工作台','工作台','需求输入','需求对话','需求'].map(name=>[name,{page:'request'}]),
+    ['常用调度场景',{page:'scenarios'}],
     ['需求摘要',{page:'request',requestView:'summary'}],
     ...['大理地图','首页地图','地图'].map(name=>[name,{page:'request',requestView:'map'}]),
     ...['动态建模','建模','模型'].map(name=>[name,{page:'model',tab:'studio'}]),
@@ -770,12 +771,6 @@
   if(typeof document!=='undefined') {
     document.addEventListener('submit',event=>{if(event.target.id==='dispatch-composer'){event.preventDefault();P.actions['dispatch-submit']();}});
     document.addEventListener('input',event=>{if(event.target.id==='dispatch-message')state.input=event.target.value;});
-    document.addEventListener('change',event=>{
-      const select=event.target;
-      if(select.id!=='dispatch-combination-example' || !select.value)return;
-      const id=select.value;select.value='';
-      chooseExample(id);
-    });
     document.addEventListener('keydown',event=>{if(event.target.id==='dispatch-message'&&event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();P.actions['dispatch-submit']();}});
     document.addEventListener('click',event=>{
       if(s.busy || isAutoRunning())return;

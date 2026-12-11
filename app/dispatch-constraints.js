@@ -137,7 +137,7 @@
     }
   }
   function inspect(spec) {
-    if (!isDerived(spec) || spec.benchmark) fail('这不是有效的派生模型，不能沿用标准任务的答案。', 'invalid_derived');
+    if (!isDerived(spec) || spec.benchmark) fail('派生模型无效，请按当前调度条件重新建模。', 'invalid_derived');
     const marker = spec.derived_from;
     if (Object.keys(marker).sort().join(',') !== 'base_id,base_spec_hash,schema_version') fail('派生模型来源字段不正确。');
     const task = getTask(marker.base_id);
@@ -201,7 +201,7 @@
     if (isDerived(baseSpec)) {const base=inspect(baseSpec);task=base.task;previous=base.additions;}
     else {
       const matched=P.benchmark?.forSpec?.(baseSpec);
-      if (!matched) fail('基础模型已经改变，不能在旧答案上直接追加约束。','invalid_base');
+      if (!matched) fail('基础模型已经改变，请重新建模后再追加约束。','invalid_base');
       task=getTask(matched.id);
     }
     const parsed=parseInput(text), additions=canonicalAdditions([...previous,...parsed]);

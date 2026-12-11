@@ -72,8 +72,8 @@
     const businessId = parts.find(id => Object.hasOwn(extraKinds, id));
     const parameterIds = parts.filter(id => Object.hasOwn(parameters, id));
     if ((!parameterIds.length && !businessId) || !spec || !compiled.spec_hash) {
-      return {status:'unavailable', checks:[{label:'编译产物', expected:'已收录题目的本次编译模型',
-        actual: !spec || !compiled.spec_hash ? '尚未取得完整编译产物' : '尚无此题的验收规则', status:'unavailable'}]};
+      return {status:'unavailable', checks:[{label:'编译产物', expected:'当前调度场景的编译模型',
+        actual: !spec || !compiled.spec_hash ? '尚未取得完整编译产物' : '当前场景的校核规则待补充', status:'unavailable'}]};
     }
     const r = spec.R || {}, policy = spec.s || {}, options = array(r.candidate_ids);
     const constraints = array(policy.constraints);
@@ -82,7 +82,7 @@
     const protectedLines = businessId === 'Q1' ? ['L235'] : businessId === 'Q4' ? ['L190', 'L191'] : [];
 
     if (combination) {
-      check('组合题编号 / 母题', [spec.benchmark?.id, sorted(array(spec.benchmark?.source_ids))], [taskId, sorted(parts)]);
+      check('组合场景及其基础场景', [spec.benchmark?.id, sorted(array(spec.benchmark?.source_ids))], [taskId, sorted(parts)]);
     }
     check('原始断面 SHA-256', spec.data_sha256, sourceHash);
     check('建模层级', spec.level, businessId ? 'L-Pro' : 'L-Bas');
@@ -132,7 +132,7 @@
         [maintenance.entities, maintenance.value, maintenance.counts_as_optional_open, maintenance.optional_open_cost],
         [['L428'], 0, false, 0]);
       check('线性化基点', r.linearization, 'maintenance_topology_acopf_first');
-      check('检修题新能源覆盖数量', array(r.renewable_rows).length, 0);
+      check('检修场景新能源覆盖数量', array(r.renewable_rows).length, 0);
       expectedPatches.push(['L428', 'BR_STATUS', 1, 0, 'binary']);
     }
     if (businessId === 'Q3') {

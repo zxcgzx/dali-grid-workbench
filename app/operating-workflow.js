@@ -261,7 +261,7 @@
 
   function verifyCombination(task, record) {
     if (record.spec_hash !== task.compiled.spec_hash || record.source_sha256 !== P.case.sha256 ||
-      record.calculation?.status !== 'feasible' || !record.calculation?.solver) throw Error('组合题结果与当前模型或计算记录不一致');
+      record.calculation?.status !== 'feasible' || !record.calculation?.solver) throw Error('组合场景的方案与当前模型或计算记录不一致');
     const metrics = electricalMetrics(record), checks = [];
     function check(id, label, passed, detail) {
       if (!passed) throw Error(label + '核对失败：' + detail);
