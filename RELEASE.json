@@ -137,8 +137,8 @@
   "parameter_result_kind": "parameter_recalculation",
   "parameter_calculation_method": "fixed_topology_continuous_ac_adjustment",
   "parameter_results_sha256": "2f110718d2270ec631696f9c81bca25ba502a9cace3cdd638592cc93e16fc441",
-  "build_sha256": "299f6f9ea90cfb9b0c3d73a9dfd2b86cfde282c7d88a1942558c85cc99924195",
-  "html_sha256": "345b5b93331fa4cc44a20d831554d8648e1e0ca67e7227dbce1ce8528873f0df",
+  "build_sha256": "fc3e60048122352ec2777e2a8560cebb301e14671b8ba5587cc37f24c4cc22e5",
+  "html_sha256": "220de15011ec0591b5628ff019b1fb6459012afb56829e8394a18b2326454cd7",
   "one_click_single_snapshot_examples": 20,
   "combination_results": {
     "count": 13,

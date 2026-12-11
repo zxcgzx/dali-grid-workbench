@@ -114,7 +114,7 @@ test('stopping queued calculation updates never publishes the verified candidate
   };
   const run=D.run(),stopped=assert.rejects(run,{name:'AbortError'});
   await verified.promise;await flush();
-  assert.equal(D.state.progress.percent,17,'Verification proceeds independently of the row animation');
+  assert.equal(D.state.progress.percent,0,'The initial local thinking state can still be visible after verification has returned');
   assert.equal(clock.pending,1);assert.equal(D.currentResult(),null);
   D.stop();await stopped;clock.advance(5000);await flush();
   assert.equal(clock.pending,0);assert.equal(s.result,null);assert.equal(D.state.progress.done,false);

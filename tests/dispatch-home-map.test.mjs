@@ -146,6 +146,11 @@ test('a validated summary is visible while the automatic request is still stream
   const run = D.autoDispatch(P.benchmark.task('Q1').prompt);
   const stopped = assert.rejects(run, error => error.name === 'AbortError');
   assertHomeView(nodes.get('view').innerHTML, 'map');
+  // The built-in scenario spends the remainder of its short local thinking
+  // interval on the manual clock before its first narrated condition.
+  for(let attempt=0;attempt<80 && !env.clock.pending;attempt++)await Promise.resolve();
+  assert.ok(env.clock.pending);
+  env.clock.advance(900);
   await firstFrame.promise;
   assert.equal(s.page, 'request');
   assert.equal(s.busy, true);

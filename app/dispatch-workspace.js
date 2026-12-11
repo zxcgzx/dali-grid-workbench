@@ -45,8 +45,7 @@
   function sectionTabs(items, current, kind) {
     return '<div class="dw-section-tabs" role="group" aria-label="' + (kind === 'view' ? '建模视图' : '模型内容') + '">' + items.map(([id, label]) => '<button type="button" data-dispatch-' + kind + '="' + h(id) + '" aria-pressed="' + (current === id) + '"' + (isBusy() ? ' disabled' : '') + '>' + h(label) + '</button>').join('') + '</div>';
   }
-  function summaryHTML() {
-    const summary = D.summary?.() || {};
+  function summaryHTML(summary=D.summary?.() || {}) {
     const cells = [
       ['业务场景', summary.scenario || '待识别'],
       ['建模级别', summary.level || '自动判定'],
@@ -103,25 +102,40 @@
     if (/校核母线电压、机组出力与线路运行限额/.test(value)) return {title:'安全校核',text:'母线电压\n机组出力\n线路运行限额'};
     return {title:'条件 '+(index+1),text:value};
   }
-  function coreConditionsHTML(snapshot = null) {
+  let requestGroupsCache;
+  function requestGroups(snapshot) {
+    if (snapshot?.runId && requestGroupsCache?.runId===snapshot.runId && requestGroupsCache.spec===s.draft) return requestGroupsCache.groups;
     const rows = array(D.conditions?.());
-    if (!rows.length) return '';
-    const groups = rows.length > 4 ? [...rows.slice(0, 3).map(row => [row]), rows.slice(3)] : rows.map(row => [row]);
+    const buckets = rows.length > 4 ? [...rows.slice(0, 3).map(row => [row]), rows.slice(3)] : rows.map(row => [row]);
+    const groups = buckets.map((rows,index) => {
+      const compact=rows.length===1 ? coreConditionPreview(rows[0],index) : {title:'其他约束',text:rows.length+' 项运行约束\n展开查看完整要求'};
+      return {rows,compact,letters:Array.from(compact.text),size:rows.reduce((sum,row)=>sum+Math.max(1,Array.from(row.text).length),0)};
+    });
+    if (snapshot?.runId) requestGroupsCache={spec:s.draft,runId:snapshot.runId,groups};
+    return groups;
+  }
+  function previewText(group, visible) {
+    const count=visible.reduce((sum,row)=>sum+Array.from(row.text).length,0);
+    return group.letters.slice(0,Math.ceil(group.letters.length*count/group.size)).join('');
+  }
+  function requestPreviewText(snapshot) {
+    const index=snapshot.currentCondition?.index;
+    if (!Number.isInteger(index)) return '';
+    const group=requestGroups(snapshot)[Math.min(index,3)];
+    if (!group) return '';
+    const start=Math.min(index,3);
+    return previewText(group,[...snapshot.visibleConditions.slice(start),{text:snapshot.currentText}]);
+  }
+  function coreConditionsHTML(snapshot = null) {
+    const groups=requestGroups(snapshot);
+    if (!groups.length) return '';
     const revealed = snapshot ? new Map(array(snapshot.visibleConditions).map(row => [row.id, row])) : null;
     const visibleRow = row => !snapshot ? row : revealed.get(row.id) || (snapshot.currentCondition?.id === row.id ? {...row, text:snapshot.currentText, current:true} : null);
     return '<section class="dw-core-review" data-dom-key="request-review" aria-label="核心调度条件"><h4 class="dw-subheading">核心条件</h4><ol class="dw-core-conditions" style="--dw-core-count:'+groups.length+'">' + groups.map((group,index) => {
-      const visible = group.map(visibleRow).filter(Boolean);
-      const compact = group.length === 1 ? coreConditionPreview(group[0],index) :
-        {title:'其他约束',text:group.length+' 项运行约束\n展开查看完整要求'};
-      const title = compact.title;
+      const visible = group.rows.map(visibleRow).filter(Boolean);
+      const title = group.compact.title;
       const current = visible.some(row => row.current);
-      let preview = compact.text;
-      if (snapshot && (visible.length < group.length || current)) {
-        const total = group.reduce((sum,row)=>sum + Math.max(1, Array.from(row.text).length),0);
-        const shown = visible.reduce((sum,row)=>sum + Array.from(row.text).length,0);
-        const chars = Array.from(compact.text);
-        preview = chars.slice(0, Math.ceil(chars.length * shown / total)).join('');
-      }
+      const preview = snapshot && (visible.length<group.rows.length || current) ? previewText(group,visible) : group.compact.text;
       const head = '<span class="dw-core-heading"><span class="dw-condition-number">'+(index+1)+'</span><strong>'+h(title)+'</strong></span>';
       const previewHTML = '<span class="dw-core-preview">'+numericText(preview)+(current?'<span class="ds-cursor" aria-hidden="true"></span>':'')+'</span>';
       const full = visible.map(row => '<div class="dw-core-detail" data-dispatch-condition="'+h(row.id)+'"><p>'+numericText(row.text)+'</p>'+(array(row.objects).length?'<div class="dw-object-chips">'+row.objects.map(object=>'<span>'+h(typeof object==='string'?object:object.id||object.name||'')+'</span>').join('')+'</div>':'')+'</div>').join('');
@@ -129,8 +143,12 @@
     }).join('')+'</ol></section>';
   }
   function requestStreamHTML(snapshot) {
+    const complete = snapshot.status==='complete';
     const source = snapshot.sourceText ? '<article class="ds-source"><span>调度需求</span><p>'+numericText(snapshot.sourceText)+'</p></article>' : '';
-    return '<section class="ds-conversation dw-request-stream" aria-label="需求识别输出" aria-busy="true">'+source+S.statusHTML()+coreConditionsHTML(snapshot)+'</section>';
+    const paragraph=(row,current)=>'<p data-dispatch-condition="'+h(row.id)+'"'+(current?' class="is-current"':'')+'><span data-stream-text>'+numericText(row.text)+'</span>'+(current?'<span class="ds-cursor" aria-hidden="true"></span>':'')+'</p>';
+    const transcript=array(snapshot.visibleConditions).map(row=>paragraph(row,false)).join('')+(snapshot.currentCondition?paragraph({id:snapshot.currentCondition.id,text:snapshot.currentText},true):'');
+    return '<section class="ds-conversation dw-request-stream" aria-label="需求识别输出" aria-busy="'+!complete+'">'+source+S.statusHTML()+coreConditionsHTML(snapshot)+'<div class="dw-condition-transcript" data-dom-key="recognition-text">'+transcript+'</div></section>';
+
   }
   // Only the action that advances the current manual task receives the tap cue.
   function nextAction(input = D.state.input) {
@@ -158,8 +176,8 @@
     return '<button type="button" class="' + classes + '" data-action="' + action + '" title="' + h(description) + '"' +
       (disabled || isBusy() ? ' disabled' : '') + '>下一步' + tapGuide + '</button>';
   }
-  function objectsHTML() {
-    const rows = array(D.objects?.());
+  function objectsHTML(rows=array(D.objects?.()), revealing=false) {
+    if (revealing && !rows.length) return '<div class="dw-object-table"></div>';
     if (!rows.length) return emptyHTML(s.draft ? '等待补充对象' : '对象与参数将显示在这里', s.draft ? '在下方补充设备编号或调整数值。' : '输入需求后，自动提取设备与调整参数。', 'object');
     return '<div class="dw-object-table"><table><thead><tr><th scope="col">对象</th><th scope="col">参数</th><th scope="col">数值</th></tr></thead><tbody>' + rows.map(item => {
       const name = item.name || item.id || '未识别对象';
@@ -168,7 +186,7 @@
       else if (typeof value === 'number' && Number.isFinite(value)) value = P.num ? P.num(value, 6) : value;
       else if (Array.isArray(value)) value = value.join('、');
       else if (typeof value === 'object') value = '已识别';
-      return '<tr><td><strong>' + h(name) + '</strong>' + (item.id && item.id !== name ? '<span>' + h(item.id) + '</span>' : '') + '</td><td>' + h(fieldNames[item.field] || item.field || '运行约束') + '</td><td class="dw-object-value">' + numericText(value) + (item.unit && value !== '待补充' ? '<span>' + h(item.unit) + '</span>' : '') + '</td></tr>';
+      return '<tr data-dom-key="parameter-'+h(item.id+'-'+item.field)+'"><td><strong>' + h(name) + '</strong>' + (item.id && item.id !== name ? '<span>' + h(item.id) + '</span>' : '') + '</td><td>' + h(fieldNames[item.field] || item.field || '运行约束') + '</td><td class="dw-object-value">' + numericText(value) + (item.unit && value !== '待补充' ? '<span>' + h(item.unit) + '</span>' : '') + '</td></tr>';
     }).join('') + '</tbody></table></div>';
   }
   function missingHTML() {
@@ -246,17 +264,32 @@
     if (!homeMapCache || homeMapCache.source !== P.geo) homeMapCache = {source:P.geo,html:P.geoPreview({fit:true})};
     return homeMapCache.html;
   }
+  function requestSummaryHTML(snapshot=null) {
+    const streaming=!!snapshot?.isActive;
+    const summary=snapshot?.summary || D.summary?.() || {};
+    const all=array(D.objects?.());
+    let rows=all;
+    if (streaming && snapshot.percent!==100) {
+      const described=new Set([...array(snapshot.visibleConditions),snapshot.currentCondition].filter(Boolean)
+        .flatMap(row=>array(row.objects).map(object=>typeof object==='string'?object:object?.id)));
+      rows=all.filter(item=>described.has(item.id));
+    }
+    return summaryHTML(summary)+'<div class="dw-subheading-row"><h4>对象与参数</h4>'+
+      (s.draft && Number.isFinite(summary.objectCount)?'<span>'+summary.objectCount+' 个对象</span>':'')+'</div>'+
+      objectsHTML(rows,streaming)+missingHTML();
+  }
   function requestView() {
     const summary = D.summary?.() || {};
     const messages = messagesHTML({compact:!!s.draft});
     const snapshot=streamSnapshot(), streaming=snapshot.isActive;
     const intro = '<div class="dw-intro"><span class="dw-intro-icon">' + icon('spark') + '</span><h2>用一句话，描述调度需求</h2><p>场景、设备与建模级别自动识别。</p></div>';
-    const conversation = streaming ? requestStreamHTML(snapshot) : '<section>'+(messages || intro)+(s.draft ? coreConditionsHTML() : '')+'</section>';
+    const retained = snapshot.status==='complete' && snapshot.kind==='analyze' && !!s.draft;
+    const conversation = streaming || retained ? requestStreamHTML(snapshot) : '<section>'+(messages || intro)+(s.draft ? coreConditionsHTML() : '')+'</section>';
     const left = panelHTML('需求对话', (!streaming ? historyHTML() : '') + '<div id="dispatch-request-stream">'+conversation+'</div>' + (!streaming ? examplesHTML() : ''), {icon:'message', id:'dispatch-conversation', className:'dw-conversation-panel', tools:streaming||(s.busy&&D.state.status==='analyzing') ? '<span class="dw-pill is-working">正在识别</span>' : ''});
     const homeView = ['map','summary'].includes(D.state.requestView) ? D.state.requestView : s.draft ? 'summary' : 'map';
     const homeTabs = '<div class="dw-home-tabs" role="group" aria-label="首页右侧视图">' + [['map','大理地图'],['summary','需求摘要']].map(([id,label])=>'<button type="button" data-dispatch-home-view="'+id+'" aria-pressed="'+(homeView===id)+'"'+(isBusy()?' disabled':'')+'>'+label+'</button>').join('') + '</div>';
     const map = homeView==='map' ? '<div class="dw-home-map" aria-label="大理州县区概览"><div class="dw-home-map-heading"><strong>大理白族自治州</strong><span>区域概览</span></div><div class="dw-home-map-canvas">'+homeMapHTML()+'</div></div>' : '';
-    const details = summaryHTML() + '<div class="dw-subheading-row"><h4>对象与参数</h4>' + (s.draft && Number.isFinite(summary.objectCount) ? '<span>' + summary.objectCount + ' 个对象</span>' : '') + '</div>' + objectsHTML() + missingHTML();
+    const details = homeView==='summary' ? '<div id="dispatch-summary-stream">'+requestSummaryHTML(streaming?snapshot:null)+'</div>' : '';
     const ready = !!D.canBuild?.() && !isBusy();
     const right = panelHTML(homeView==='map'?'大理地图':'需求摘要', homeView==='map'?map:details, {icon:homeView==='map'?'map':'object', id:'dispatch-home-content', tools:homeTabs, className:'dw-summary-panel'+(homeView==='map'?' is-map-view':''), footer:'<span class="dw-footer-status">' + (streaming && s.draft ? '正在整理条件' : s.draft ? summary.ready ? icon('check') + '需求已整理' : '补充必要信息后继续' : '填写需求后点击「下一步」') + '</span>' + nextButton('dispatch-build', '生成调度模型', !ready)});
     return '<section class="dispatch-workspace dw-workspace dw-request-workspace"><div class="dw-split">' + left + right + '</div>' + composerHTML() + '</section>';
@@ -293,6 +326,18 @@
       return '<article class="dw-symbol-card" data-dispatch-variable="'+h(item.symbol || item.name)+'" data-symbol-kind="'+h(kind)+'"><div class="dw-symbol-heading"><div class="dw-symbol-expression">'+math(item.symbol || item.name,item.name || kind)+'</div><h4>'+h(item.name || kind)+'</h4><span class="dw-pill">'+h(kind)+'</span></div>'+(item.description && item.description!==item.name?'<p class="dw-symbol-description">'+h(item.description)+'</p>':'')+'<dl class="dw-symbol-meta"><div><dt>类型</dt><dd>'+h(item.domain || kind)+'</dd></div><div><dt>单位</dt><dd>'+h(item.unit || '—')+'</dd></div>'+(current?'<div class="dw-symbol-current"><dt>当前映射</dt><dd>'+numericText(current)+'</dd></div>':'')+'</dl></article>';
     }).join('') + '</div>';
   }
+  function formulaCardHTML(id, snapshot) {
+    const display=displayModel(snapshot.previewCompiled);
+    const row=id==='objective' ? {id,name:'目标函数',expression:display.objective} : display.formulas.find(item=>item.id===id);
+    if (!row) return '';
+    return '<article class="ds-model-card'+(id==='objective'?' is-objective':'')+(snapshot.activeFormulaIds?.includes(id)?' dw-linked-formula':'')+'" data-dispatch-formula="'+h(id)+'"><h4>'+h(row.name)+'</h4>'+math(row.expression,row.name)+'</article>';
+  }
+  function streamSymbolsHTML(snapshot) {
+    if (!snapshot.previewCompiled || !snapshot.visibleVariableCount) return '';
+    const display=displayModel(snapshot.previewCompiled);
+    if (snapshot.visibleFormulaIds?.length<1+array(display.formulas).length) return '';
+    return '<h4 class="dw-subheading">变量与参数</h4>'+symbolsHTML(display,snapshot.visibleVariableCount);
+  }
   function streamedFormulasHTML(snapshot, section) {
     if (!snapshot.previewCompiled) return S.modelHTML(section);
     const display=displayModel(snapshot.previewCompiled);
@@ -302,14 +347,13 @@
     const visibleIds=Array.isArray(snapshot.visibleFormulaIds)?new Set(snapshot.visibleFormulaIds):null;
     const isVisible=row=>visibleIds?visibleIds.has(row.id):row.index<snapshot.visibleFormulaCount;
     let visible=selected.filter(isVisible);
-    const pending=selected.filter(row=>!isVisible(row));
     if(section==='all'&&Array.isArray(snapshot.displayFormulaIds)){
       const positions=new Map(snapshot.displayFormulaIds.map((id,index)=>[id,index]));
       visible=visible.slice().sort((a,b)=>(positions.get(a.id)??rows.length+a.index)-(positions.get(b.id)??rows.length+b.index));
     }
     // The fixed panel header already announces building. A second status row
     // below the equations moves every time a card arrives and disrupts reading.
-    return '<div class="ds-model-grid'+(section==='objective'?' is-objective':section==='all'?' is-complete-model':'')+'">'+visible.map(row=>'<article class="ds-model-card'+(row.id==='objective'?' is-objective':'')+(snapshot.activeFormulaIds?.includes(row.id)?' dw-linked-formula':'')+'" data-dispatch-formula="'+h(row.id)+'"><h4>'+h(row.name)+'</h4>'+math(row.expression,row.name)+'</article>').join('')+'</div>'+(section==='all'&&!pending.length&&snapshot.visibleVariableCount>0?'<h4 class="dw-subheading">变量与参数</h4>'+symbolsHTML(display,snapshot.visibleVariableCount):'');
+    return '<div class="ds-model-grid'+(section==='objective'?' is-objective':section==='all'?' is-complete-model':'')+'">' + visible.map(row=>formulaCardHTML(row.id,snapshot)).join('')+'</div>'+(section==='all'?'<div id="dispatch-stream-symbols">'+streamSymbolsHTML(snapshot)+'</div>':'');
   }
   function formulasHTML() {
     const snapshot=streamSnapshot(), section=snapshot.isActive?'all':(D.state.modelSection||'all');
@@ -344,7 +388,7 @@
   }
 
   Object.assign(D, {composerHTML,panelHTML,emptyHTML,summaryHTML,rangeHTML,examplesHTML});
-  D.workspaceUI = {nextButton,requestStreamHTML,formulasHTML,streamSnapshot,composerActionsHTML};
+  D.workspaceUI = {nextButton,requestStreamHTML,requestSummaryHTML,requestPreviewText,formulaCardHTML,streamSymbolsHTML,formulasHTML,streamSnapshot,composerActionsHTML};
   P.views.request = requestView;
   P.views.scenarios = scenariosView;
   P.nav.push(['scenarios','常用调度场景','']);

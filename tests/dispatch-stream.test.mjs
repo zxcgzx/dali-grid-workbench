@@ -106,7 +106,7 @@ test('real conditions stream progressively and whole MathML blocks preserve the 
   assert.match(renders.at(-1).constraints,/<mn>5<\/mn>/);
   assert.match(renders.at(-1).objective,/弃电量/);
   assert.doesNotMatch(renders.at(-1).constraints,/弃电量/);
-  assert.ok(H.totalDelay>0 && H.totalDelay<=90);
+  assert.ok(H.totalDelay>=140 && H.totalDelay<=260);
   H.S.complete(token);
   assert.equal(H.S.snapshot().status,'complete');
   assert.equal(H.S.conversationHTML(),'');assert.equal(H.S.modelHTML(),'');
@@ -174,7 +174,7 @@ test('large condition sets use a bounded animation budget and preserve Unicode',
   await H.drain();await promise;
   assert.equal(H.S.snapshot().visibleConditions.length,500);
   assert.deepEqual(clone(H.S.snapshot().visibleConditions),rows);
-  assert.ok(H.timerCount<=63);assert.ok(H.totalDelay<=630);
+  assert.ok(H.timerCount<=270);assert.ok(H.totalDelay<=2700);
   for(const s of H.updates){
     // Code points are revealed atomically; no dangling UTF-16 high surrogate.
     assert.doesNotMatch(s.currentText,/[\uD800-\uDBFF]$/);

@@ -5,8 +5,9 @@
   const supported = new Set(['request','model','solve','result']);
   const keys = ['id','data-dom-key','data-dispatch-formula','data-dispatch-variable','data-dispatch-pending','data-dispatch-condition','data-core-condition','data-dispatch-stage','data-dispatch-section','data-dispatch-view','data-dispatch-result-tab','data-dispatch-home-view','data-dispatch-range','data-dispatch-example','data-period'];
   const markup = new WeakMap(), scrollIntent = new WeakMap(), renderedInputs = new WeakMap();
-  let formulaStamp = '', formulaSource = null;
-  const usable = () => supported.has(P.state.page) && typeof document.createElement('template').content?.cloneNode === 'function';
+  let streamLayout = null, formulaLayout = null, resultLayout = null, renderedPage = '';
+  const supportsTemplates = typeof document.createElement('template').content?.cloneNode === 'function';
+  const usable = () => supported.has(P.state.page) && supportsTemplates;
   const report = kind => g.DaliPerformanceDiagnostics?.recordRender(kind,{phase:P.state.page});
   function key(node) {
     if (node.nodeType !== 1) return '';
@@ -36,6 +37,7 @@
     // retain actual MathML/SVG nodes when their content has not changed.
     const editable = target.localName === 'textarea' || target.localName === 'input';
     if (!editable && target.isEqualNode(source)) return;
+    markup.delete(target);
     attributes(target,source);
     if (editable) {
       const desired = source.value;
@@ -95,7 +97,7 @@
     if (!panel) return null;
     let record = scrollIntent.get(panel);
     if (!record) {
-      record = {follow:panel.scrollHeight-panel.clientHeight-panel.scrollTop<48,programmatic:false};
+      record = {follow:panel.scrollHeight-panel.clientHeight-panel.scrollTop<48,programmatic:false,scheduled:false};
       scrollIntent.set(panel,record);
       panel.addEventListener('wheel',event=>{if(event.deltaY<0)record.follow=false;},{passive:true});
       panel.addEventListener('scroll',()=>{
@@ -106,68 +108,168 @@
     return record;
   }
   function withScroll(panel, callback, followOutput = false) {
-    const record = scrollRecord(panel), before=panel?.scrollTop || 0;
-    const follow=record?.follow, changed=callback();
-    if (changed && panel) {
-      const after=followOutput && follow ? Math.max(0,panel.scrollHeight-panel.clientHeight) : before;
-      if (panel.scrollTop !== after) {record.programmatic=true;panel.scrollTop=after;}
+    const record = scrollRecord(panel), changed=callback();
+    if (changed && followOutput && record?.follow && !record.scheduled) {
+      record.scheduled=true;
+      g.requestAnimationFrame(()=>{
+        record.scheduled=false;
+        if (!panel.isConnected || !record.follow) return;
+        const bottom=Math.max(0,panel.scrollHeight-panel.clientHeight);
+        if (Math.abs(panel.scrollTop-bottom)>1) {record.programmatic=true;panel.scrollTop=bottom;}
+      });
     }
     return changed;
   }
   function render(host, html) {
-    if (!usable() || !host || !html.includes('dispatch-workspace')) {if(host)markup.delete(host);return false;}
+    if (!usable() || !host || !html.includes('dispatch-workspace')) {if(host)markup.delete(host);renderedPage='';return false;}
     patch(host,html);
+    if (renderedPage && renderedPage!==P.state.page && !g.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      host.querySelector('.dw-split')?.animate?.([{opacity:.96,transform:'translateY(2px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+    }
+    renderedPage=P.state.page;
     host.querySelectorAll('.dw-panel-body,.dw-history-scroll').forEach(scrollRecord);
-    formulaStamp='';formulaSource=null;
+    streamLayout=null;formulaLayout=null;resultLayout=null;
     report('view');
     return true;
   }
-  function update() {
+  function updateConversation(target, snapshot, request) {
+    const ui=P.dispatch.workspaceUI, row=snapshot.currentCondition;
+    const structure=[snapshot.runId,snapshot.status,snapshot.phase,snapshot.label,snapshot.visibleConditions.length,row?.index].join('|');
+    if (streamLayout?.target!==target || streamLayout.structure!==structure) {
+      const changed=patch(target,request ? ui.requestStreamHTML(snapshot) : P.dispatchStream.conversationHTML());
+      const group=request && row ? target.querySelector('[data-core-condition="'+Math.min(row.index+1,4)+'"]') : null;
+      streamLayout={target,structure,active:target.querySelector('.is-current [data-stream-text]'),
+        detail:group && [...group.querySelectorAll('.dw-core-detail')].find(node=>node.dataset.dispatchCondition===row.id)?.querySelector('p'),
+        preview:group?.querySelector('.dw-core-preview'),percent:target.querySelector('.ds-progress-value'),bar:target.querySelector('.ds-progress')};
+      return changed;
+    }
+    let changed=false;
+    if (row) {
+      const text=P.dispatchNumericText(snapshot.currentText);
+      changed=patch(streamLayout.active,text);
+      if (streamLayout.detail) changed=patch(streamLayout.detail,text)||changed;
+      if (streamLayout.preview) {
+        const preview=P.dispatchNumericText(ui.requestPreviewText(snapshot));
+        changed=patch(streamLayout.preview,preview+'<span class="ds-cursor" aria-hidden="true"></span>')||changed;
+      }
+    }
+    if (streamLayout.percent && streamLayout.percent.textContent!==snapshot.percent+'%') {
+      streamLayout.percent.textContent=snapshot.percent+'%';
+      streamLayout.bar?.setAttribute('aria-valuenow',String(snapshot.percent));
+      if (streamLayout.bar?.firstElementChild) streamLayout.bar.firstElementChild.style.width=snapshot.percent+'%';
+    }
+    // A structural patch must compare against the live, incrementally edited children.
+    markup.delete(target);
+    return changed;
+  }
+  function updateFormulas(target,snapshot) {
+    if (!target) return;
+    const ui=P.dispatch.workspaceUI;
+    const grid=target.querySelector('.ds-model-grid.is-complete-model');
+    if (!grid || !formulaLayout || formulaLayout.source!==snapshot.previewCompiled || formulaLayout.grid!==grid) {
+      patch(target,ui.formulasHTML());
+      formulaLayout={source:snapshot.previewCompiled,grid:target.querySelector('.ds-model-grid.is-complete-model'),variables:snapshot.visibleVariableCount};
+    } else {
+      const ids=snapshot.displayFormulaIds;
+      for(let i=grid.childElementCount;i<ids.length;i++) grid.insertAdjacentHTML('beforeend',ui.formulaCardHTML(ids[i],snapshot));
+      const linked=new Set(snapshot.activeFormulaIds);
+      for(const card of grid.children) card.classList.toggle('dw-linked-formula',linked.has(card.dataset.dispatchFormula));
+      const complete=ids.length===snapshot.formulaCount;
+      if (formulaLayout.variables!==snapshot.visibleVariableCount || formulaLayout.complete!==complete) {
+        patch(P.el('dispatch-stream-symbols'),ui.streamSymbolsHTML(snapshot));
+        formulaLayout.variables=snapshot.visibleVariableCount;
+        formulaLayout.complete=complete;
+      }
+      markup.delete(target);
+    }
+  }
+  function update(change = {}) {
     if (!usable()) return false;
     const D=P.dispatch, S=P.dispatchStream, page=P.state.page;
     const view=P.el('view');
     if (!view?.querySelector('.dispatch-workspace')) return false;
-    const actions=view.querySelector('.dw-composer-actions');
-    const controlsChanged=actions && D.workspaceUI?.composerActionsHTML && patch(actions,D.workspaceUI.composerActionsHTML());
+    markup.delete(view);
     if (page==='request' || page==='model') {
       const snapshot=S.viewSnapshot?.() || S.snapshot();
-      if (!snapshot.isActive) return !!controlsChanged;
+      if (!snapshot.isActive) return false;
       const target=P.el(page==='request'?'dispatch-request-stream':'dispatch-model-stream');
       if (!target) return false;
       const panel=P.el(page==='request'?'dispatch-conversation':'dispatch-model-conversation');
-      withScroll(panel,()=>patch(target,page==='request'?D.workspaceUI.requestStreamHTML(snapshot):S.conversationHTML()),true);
+      const previous=streamLayout;
+      withScroll(panel,()=>updateConversation(target,snapshot,page==='request'),true);
+      if (previous?.runId!==snapshot.runId || previous?.target!==target) {
+        patch(view.querySelector('.dw-composer-actions'),D.workspaceUI.composerActionsHTML());
+      }
+      streamLayout.runId=snapshot.runId;
+      if (page==='request' && previous!==streamLayout) {
+        const summary=P.el('dispatch-summary-stream');
+        if (summary) patch(summary,D.workspaceUI.requestSummaryHTML(snapshot));
+      }
       if (page==='model') {
-        const section='all';
-        const stamp=JSON.stringify([snapshot.runId,snapshot.status,section,snapshot.visibleFormulaIds,snapshot.displayFormulaIds,snapshot.activeFormulaIds,snapshot.visibleVariableCount]);
-        if (stamp!==formulaStamp || formulaSource!==snapshot.previewCompiled) {
-          const math=P.el('dispatch-model-formulas');
-          if (math) withScroll(P.el('dispatch-model-math'),()=>patch(math,D.workspaceUI.formulasHTML()));
-          view.querySelectorAll('[data-dispatch-section]').forEach(button=>{
-            const value=String(button.dataset.dispatchSection===section);
-            if(button.getAttribute('aria-pressed')!==value)button.setAttribute('aria-pressed',value);
-          });
-          formulaStamp=stamp;formulaSource=snapshot.previewCompiled;
+        const stamp=[snapshot.runId,snapshot.displayFormulaIds.length,snapshot.activeFormulaIds.join(','),snapshot.visibleVariableCount].join('|');
+        if (formulaLayout?.stamp!==stamp || formulaLayout.source!==snapshot.previewCompiled) {
+          updateFormulas(P.el('dispatch-model-formulas'),snapshot);
+          if (formulaLayout) formulaLayout.stamp=stamp;
         }
       }
       report('stream');return true;
     }
     if (page==='solve' && D.resultUI?.processHTML) {
+      if (change.solveStage) {
+        const stage=D.state.progress.stages.find(row=>row.id===change.solveStage);
+        const line=view.querySelector('[data-solve-narration="'+change.solveStage+'"]');
+        if (stage && line) patch(line,D.resultUI.narrationLineHTML(stage.narration));
+        return true;
+      }
       const process=view.querySelector('.dr-process-panel'), result=D.resultUI.current();
       if (!process) return false;
       const template=document.createElement('template');template.innerHTML=D.resultUI.processHTML(result,true);
       reconcile(process,template.content.firstElementChild);
+      const progress=P.el('dispatch-solve-progress');
+      if (progress) patch(progress,D.resultUI.solveProgressHTML());
       report('partial');return true;
     }
     if (page==='result' && D.resultUI?.overviewHTML) {
       const result=D.resultUI.current(),content=P.el('dispatch-result-content');
       const tab=view.querySelector('[data-dispatch-result-tab][aria-pressed="true"]')?.dataset.dispatchResultTab || D.state.resultTab || 'overview';
-      if(result&&content&&tab==='overview'){
-        const changed=withScroll(content,()=>patch(content,D.resultUI.overviewHTML(result)));
-        if(changed)report('partial');
+      if(result&&content){
+        const snapshot=D.resultUI.presentationSnapshot(result);
+        const narration=P.el('dispatch-analysis-narration');
+        if (resultLayout?.narration!==narration || resultLayout.content!==content) {
+          resultLayout={narration,content,lastText:new Map(),visibleCount:-1};
+        }
+        for (const row of snapshot.lines || []) {
+          if (resultLayout.lastText.get(row.id)!==row.text) {
+            patch(narration?.querySelector('[data-analysis-line="'+row.id+'"]'),D.resultUI.narrationLineHTML(row.text));
+            resultLayout.lastText.set(row.id,row.text);
+          }
+        }
+        if(tab==='overview' && (resultLayout.visibleCount!==snapshot.visibleGroups.length || resultLayout.status!==snapshot.status)){
+          const visible=new Set(snapshot.visibleGroups);
+          content.querySelectorAll('[data-result-reveal]').forEach(group=>{
+            if(!visible.has(group.dataset.resultReveal) || group.classList.contains('is-visible')) return;
+            group.classList.replace('is-pending','is-visible');
+            group.setAttribute('aria-busy','false');
+            const body=group.querySelector('.dr-reveal-content');
+            body?.removeAttribute('inert');body?.removeAttribute('aria-hidden');
+            const placeholder=group.querySelector('.dr-reveal-placeholder');
+            if(placeholder)placeholder.hidden=true;
+          });
+          const status=P.el('dispatch-result-reveal-status');
+          if(status){
+            status.classList.toggle('is-thinking',!snapshot.visibleGroups.length && !snapshot.complete);
+            status.classList.toggle('is-complete',snapshot.complete);
+            const label=status.querySelector('strong');
+            if(label && label.textContent!==snapshot.label)label.textContent=snapshot.label;
+          }
+          resultLayout.visibleCount=snapshot.visibleGroups.length;
+          resultLayout.status=snapshot.status;
+        }
+        report('partial');
         return true;
       }
     }
-    return !!controlsChanged;
+    return false;
   }
   document.addEventListener('input',event=>{
     const target=event.target;

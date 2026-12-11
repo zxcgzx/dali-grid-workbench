@@ -50,18 +50,39 @@
   let presentations = new WeakMap(), presentationEpoch = 0;
   const revealNames = {voltage:'最低运行点电压',metrics:'功率与目标指标',business:'调度条件核对',adjustments:'设备调整方案',analysis:'运行状态分析',boundaries:'运行边界分析'};
   const revealOrder = Object.keys(revealNames);
+  function readingRecord(result) {
+    const m=metrics(result), groups=revealOrder.filter(id=>overviewFragmentsCached(result)[id]);
+    const measured=(label,value,unit,digits)=>Number.isFinite(value)?label+'为 '+fmt(value,digits)+' '+unit:'';
+    const power=[measured('机组总出力',m.generation,'MW'),measured('交流网损',m.loss,'MW')].filter(Boolean);
+    const voltage=measured('最低运行点电压',m.minimum,'p.u.',5);
+    const descriptions={
+      voltage:voltage?voltage+(m.minimumBus?'，位于'+busName(m.minimumBus):'')+'。':'本时段缺少最低运行点电压记录。',
+      metrics:power.length?power.join('，')+'。':'本时段缺少出力和网损记录。',
+      business:result.verification?.checks?.some(row=>row.id==='business')?'本次调度要求的核对记录已列入调度结果。':'已汇总当前运行方案。',
+      adjustments:'右侧列出本次方案中的设备调整量。',
+      analysis:(measured('最高运行点电压',m.maximum,'p.u.',5)||'本时段缺少最高运行点电压记录')+'。',
+      boundaries:Number.isFinite(m.low)&&Number.isFinite(m.high)?'电压低于下限的母线有 '+m.low+' 个，高于上限的有 '+m.high+' 个。':'本时段缺少完整电压边界记录。'
+    };
+    const chars=Object.fromEntries(groups.map(id=>[id,Array.from(descriptions[id])]));
+    return {period:m.period,groups,chars,counts:{},visible:new Set(),status:'ready',complete:false,label:'正在整理关键运行指标',view:null,run:0};
+  }
   function presentationSnapshot(result = current()) {
-    const record = result && presentations.get(result);
-    if (!record) return Object.freeze({status:'idle',complete:false,visibleGroups:Object.freeze([]),totalGroups:0,label:''});
-    if (!record.view) record.view=Object.freeze({status:record.status,complete:record.complete,visibleGroups:Object.freeze([...record.visible]),totalGroups:record.groups.length,label:record.label});
+    let record = result && presentations.get(result);
+    if(record?.complete && record.period!==result.periods?.[s().period||0]) {
+      record=readingRecord(result);
+      record.complete=true;record.status='complete';record.label='结果分析已完成';
+      for(const id of record.groups){record.visible.add(id);record.counts[id]=record.chars[id].length;}
+      presentations.set(result,record);
+    }
+    if (!record) return Object.freeze({status:'idle',complete:false,visibleGroups:Object.freeze([]),totalGroups:0,label:'',lines:Object.freeze([])});
+    if (!record.view) record.view=Object.freeze({status:record.status,complete:record.complete,visibleGroups:Object.freeze([...record.visible]),totalGroups:record.groups.length,label:record.label,lines:Object.freeze(record.groups.map(id=>Object.freeze({id,text:record.chars[id].slice(0,record.counts[id]||0).join('')})))});
     return record.view;
   }
   function preparePresentation(result = current()) {
     if (!result) throw Error('当前任务尚无可分析的运行结果。');
     let record=presentations.get(result);
     if (!record) {
-      const fragments=overviewFragments(result);
-      record={groups:revealOrder.filter(id=>fragments[id]),visible:new Set(),status:'ready',complete:false,label:'正在整理关键运行指标',view:null,run:0};
+      record=readingRecord(result);
       presentations.set(result,record);
     }
     return presentationSnapshot(result);
@@ -85,13 +106,23 @@
     };
     record.status='running';
     try {
-      const pending=record.groups.filter(id=>!record.visible.has(id));
-      for (const id of pending) {
-        if (record.visible.size && clock && token) await clock.nextFrame(token, 800);
-        assertActive();
-        record.visible.add(id);
-        record.label = revealNames[id] + '已整理';
-        if (record.visible.size < record.groups.length) updatePresentation(result,record);
+      const animate=clock && token && clock.motionEnabled();
+      for (const id of record.groups) {
+        const full=record.chars[id].length, prior=record.counts[id]||0;
+        if(prior===full)continue;
+        const advance=count=>{
+          assertActive();
+          if(count<=0)return;
+          record.visible.add(id);
+          record.counts[id]=prior+count;
+          record.label='正在整理'+revealNames[id];
+          updatePresentation(result,record);
+        };
+        if(animate) {
+          // The first word and its matching, complete metric card appear together.
+          const delay=!record.visible.size && result.solver_executed_now===false?900:0;
+          await P.dispatchStream.playText(full-prior,advance,{signal:clock.signal(token),initialDelayMs:delay});
+        } else advance(full-prior);
       }
       assertActive();record.complete=true;record.status='complete';record.label='结果分析已完成';updatePresentation(result,record);
       return presentationSnapshot(result);
@@ -102,13 +133,13 @@
   }
   function revealGroup(result,id,content) {
     if(!content)return '';
-    const record=presentations.get(result),visible=!record || record.visible.has(id);
+    const record=presentations.get(result),visible=!record || record.complete || record.visible.has(id);
     return '<div class="dr-result-group'+(visible?' is-visible':' is-pending')+'" data-dom-key="result-group-'+id+'" data-result-reveal="'+id+'" aria-busy="'+!visible+'"><div class="dr-reveal-content"'+(visible?'':' aria-hidden="true" inert')+'>'+content+'</div><div class="dr-reveal-placeholder"'+(visible?' hidden':'')+'><span>'+h(revealNames[id])+'</span><span>正在整理</span></div></div>';
   }
   function revealStatusHTML(result) {
     const record=presentations.get(result);
     if(!record)return '';
-    return '<div class="dr-reveal-status'+(record.complete?' is-complete':'')+'" id="dispatch-result-reveal-status" role="status" aria-live="polite"><span>'+icon(record.complete?'check':'chart')+'</span><strong>'+h(record.label)+'</strong></div>';
+    return '<div class="dr-reveal-status'+(record.complete?' is-complete':!record.visible.size?' is-thinking':'')+'" id="dispatch-result-reveal-status" role="status" aria-live="polite"><span>'+icon(record.complete?'check':'chart')+'</span><strong>'+h(record.label)+'</strong></div>';
   }
   function metrics(result) {
     const cached=derived(result);if(cached.metrics)return cached.metrics;
@@ -157,13 +188,27 @@
     const done = !!p.done || (!!result && percent === 100);
     return {stages,failed,percent,done,label:p.label || (done ? '方案已就绪' : s().busy ? s().busyText || '正在处理' : '等待开始')};
   }
+  function analysisNarration(result) {
+    const snapshot=presentationSnapshot(result);
+    if(!snapshot.totalGroups)return '';
+    return '<section class="dr-narration" aria-label="运行分析说明"><h4>运行分析</h4><div id="dispatch-analysis-narration">'+
+      snapshot.lines.map(row=>'<p data-analysis-line="'+h(row.id)+'">'+numericText(row.text)+'</p>').join('')+'</div></section>';
+  }
+  function solveProgressHTML() {
+    const state=calculationState(null);
+    const completed=state.stages.filter(item=>item.status==='done').length;
+    return '<div class="dr-live-progress"><h3>'+h(state.failed?'计算需要处理':state.label)+'</h3><p>已完成 '+completed+' / '+state.stages.length+' 项处理</p>'+
+      (completed?'':'<span class="ds-thinking" aria-hidden="true"><i></i><i></i><i></i></span>')+
+      '<div class="dr-live-steps">'+state.stages.map(stage=>'<span class="is-'+h(stage.status)+'">'+h(stage.label)+'</span>').join('')+'</div></div>';
+  }
   function processHTML(result, solve) {
     const state = calculationState(result), prompt = s().draft?.prompt || s().prompt || '';
     const body = '<div class="dr-request"><span>调度需求</span><p>' + numericText(prompt || '请先输入调度需求并生成模型。') + '</p></div>' +
+      (!solve&&result?analysisNarration(result):'')+
       '<div class="dr-progress-block' + (state.failed ? ' is-error' : state.done ? ' is-complete' : '') + '"><div class="dr-progress-label"><strong aria-live="polite">' + h(state.label) + '</strong><span>' + fmt(state.percent,0) + '<small>%</small></span></div><div class="dr-progress" role="progressbar" aria-label="方案处理进度" aria-valuenow="' + state.percent + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + state.percent + '%"></span></div></div>' +
       '<ol class="dr-process-list">' + state.stages.map((stage, index) => {
         const status = ['running','done','error'].includes(stage.status) ? stage.status : 'pending';
-        return '<li class="dr-stage is-' + status + (stage.tone === 'warn' ? ' has-warning' : '') + '" data-dispatch-stage="' + h(stage.id || String(index)) + '"><span class="dr-stage-mark">' + (status === 'done' ? icon('check') : status === 'error' ? icon('alert') : '<span>' + (index + 1) + '</span>') + '</span><div><div class="dr-stage-title"><strong>' + h(stage.label) + '</strong><span>' + ({pending:'待处理',running:'进行中',done:'已完成',error:'需处理'}[status]) + '</span></div>' + (stage.detail && (status === 'error' || stage.tone === 'warn') ? '<p>' + numericText(stage.detail) + '</p>' : '') + '</div></li>';
+        return '<li class="dr-stage is-' + status + (stage.tone === 'warn' ? ' has-warning' : '') + '" data-dispatch-stage="' + h(stage.id || String(index)) + '"><span class="dr-stage-mark">' + (status === 'done' ? icon('check') : status === 'error' ? icon('alert') : '<span>' + (index + 1) + '</span>') + '</span><div><div class="dr-stage-title"><strong>' + h(stage.label) + '</strong><span>' + ({pending:'待处理',running:'进行中',done:'已完成',error:'需处理'}[status]) + '</span></div>' + (solve?'<p data-solve-narration="'+h(stage.id)+'">'+numericText(stage.narration||'')+'</p>':'') + (stage.detail && (status === 'error' || stage.tone === 'warn') ? '<p>' + numericText(stage.detail) + '</p>' : '') + '</div></li>';
       }).join('') + '</ol>' +
       ((D.state.error || state.failed) ? '<div class="dr-error" role="alert">' + icon('alert') + '<p>' + h(D.state.error || D.state.progress?.error || '请处理当前提示后重新运行。') + '</p></div>' : '') +
       (result?.solver_executed_now === false ? '<div class="dr-run-kind">' + (result.result_kind === 'combination_recalculation'
@@ -217,8 +262,12 @@
     const boundaries = m.violations > 0 ? '<p class="dr-voltage-warning">' + icon('alert') + '<span>' + numericText(m.low + ' 个母线低于下限，' + m.high + ' 个母线高于上限。') + (checks.some(item => item.id === 'voltage' && item.status === 'warn') ? '当前模型采用电压软边界。' : '') + '</span></p>' : '';
     return {voltage:headline,metrics:kpis,business,adjustments:adjustmentsHTML(result),analysis,boundaries};
   }
+  function overviewFragmentsCached(result) {
+    const cache=derived(result);
+    return cache.overview || (cache.overview=overviewFragments(result));
+  }
   function overviewHTML(result) {
-    const fragments=overviewFragments(result),group=id=>revealGroup(result,id,fragments[id]);
+    const fragments=overviewFragmentsCached(result),group=id=>revealGroup(result,id,fragments[id]);
     return revealStatusHTML(result)+group('voltage')+group('metrics')+
       '<section class="dr-result-section">'+group('business')+group('adjustments')+'</section>'+
       '<section class="dr-result-analysis" aria-label="运行分析">'+group('analysis')+group('boundaries')+'</section>';
@@ -303,6 +352,7 @@
     if (!s().busy && D.executionStatus?.() === 'service-required') {
       return '<div class="dw-empty dr-result-empty dr-service-required">' + icon('bolt') + '<h3>当前条件需要重新计算</h3><p>连接 MATLAB + COPT 计算服务后，即可提交当前模型并接收新结果。</p><div class="dr-service-actions">' + button('设置计算服务','dispatch-configure-solver',true) + button('导出计算请求','dispatch-export-solver-request') + '</div></div>';
     }
+    if(solve && s().busy) return '<div class="dw-empty dr-result-empty" id="dispatch-solve-progress">'+solveProgressHTML()+'</div>';
     return '<div class="dw-empty dr-result-empty">' + icon('chart') + '<h3>' + (s().busy ? '正在形成运行方案' : solve ? '等待计算结果' : '当前任务尚无结果') + '</h3><p>' + (s().busy ? '关键指标将在方案就绪后显示。' : '完成当前方案计算后，查看电压、出力和网架状态。') + '</p>' + (!solve && !s().busy ? (s().compiled ? D.workspaceUI.nextButton('dispatch-open-solve','运行方案计算') : button('返回建模','dispatch-back-model',true)) : '') + '</div>';
   }
   function resultsHTML(result, solve) {
@@ -385,7 +435,7 @@
     svg.addEventListener('pointerup',release);svg.addEventListener('pointercancel',release);
   };
   D.legacyResultView = P.views.result;
-  D.resultUI = {metrics,calculationState,overviewHTML,deviceAdjustments,voltageHTML,generatorsHTML,periodsHTML,horizonControls,activeTab,processHTML,resultsHTML,current,present,preparePresentation,hasPresented,resetPresentation,presentationSnapshot};
+  D.resultUI = {solveProgressHTML,narrationLineHTML:numericText,metrics,calculationState,overviewHTML,deviceAdjustments,voltageHTML,generatorsHTML,periodsHTML,horizonControls,activeTab,processHTML,resultsHTML,current,present,preparePresentation,hasPresented,resetPresentation,presentationSnapshot};
   P.views.solve = () => page(true);
   P.views.result = () => page(false);
 })(window.PA);

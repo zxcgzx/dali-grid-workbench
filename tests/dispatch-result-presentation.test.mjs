@@ -46,20 +46,25 @@ test('verified result groups appear in order with reading time between complete 
   const {P,D,s,clock,result,token,started}=await timedResult();
   const original=JSON.stringify({result:s.result,compiled:s.compiled}),UI=D.resultUI;
   const output=UI.present(token);await flush();
-  assert.deepEqual([...UI.presentationSnapshot().visibleGroups],['voltage']);
+  assert.deepEqual([...UI.presentationSnapshot().visibleGroups],[]);
   assert.match(UI.overviewHTML(result),/dr-result-group is-pending/);
   assert.match(UI.overviewHTML(result),/aria-hidden="true" inert/);
-  const total=UI.presentationSnapshot().totalGroups;
-  for(let count=2;count<=total;count++){
-    assert.equal(clock.pending,1);
-    clock.advance(799);await flush();
-    assert.equal(UI.presentationSnapshot().visibleGroups.length,count-1);
-    clock.advance(1);await flush();
-    assert.equal(UI.presentationSnapshot().visibleGroups.length,count);
-    assert.equal(JSON.stringify({result:s.result,compiled:s.compiled}),original);
+  clock.advance(899);await flush();assert.deepEqual([...UI.presentationSnapshot().visibleGroups],[]);
+  let previous=new Map(),samples=0;
+  while(clock.pending){
+    clock.next();await flush();
+    const snap=UI.presentationSnapshot();
+    const visible=snap.lines.filter(row=>row.text);
+    assert.deepEqual([...snap.visibleGroups],Array.from(visible,row=>row.id),'A complete card arrives with its matching first words');
+    for(const {id,text} of visible){
+      assert.ok(text.startsWith(previous.get(id)||''));
+      if(text!==previous.get(id))samples++;
+      previous.set(id,text);
+    }
   }
   await output;P.dispatchPresentation.finish(token);
-  assert.equal(clock.now-started,4000,'The first group appears immediately and five read intervals follow');
+  assert.ok(samples>20,'Narration advances in small batches');
+  assert.ok(clock.now-started<9000);assert.equal(JSON.stringify({result:s.result,compiled:s.compiled}),original);
   assert.equal(UI.hasPresented(result),true);assert.equal(clock.pending,0);
   const html=UI.overviewHTML(result),snapshot=UI.presentationSnapshot();
   await UI.present(token);clock.advance(60000);
@@ -69,7 +74,7 @@ test('verified result groups appear in order with reading time between complete 
 
 test('stopping analysis keeps the verified result and already revealed groups, then resumes once',async()=>{
   const {P,D,clock,result,token}=await timedResult(),UI=D.resultUI;
-  const original=JSON.stringify(result),output=UI.present(token);await flush();
+  const original=JSON.stringify(result),output=UI.present(token);await flush();clock.advance(900);await flush();
   P.dispatchPresentation.cancel();await assert.rejects(output,{name:'AbortError'});
   assert.equal(clock.pending,0);assert.equal(D.currentResult(),result);assert.equal(JSON.stringify(result),original);
   assert.equal(UI.hasPresented(result),false);
@@ -85,7 +90,7 @@ test('stopping analysis keeps the verified result and already revealed groups, t
 test('public Stop cancels analysis without invalidating the result and explicit reentry finishes once',async()=>{
   const {P,D,s,clock,control,result}=await setup('BAS-LOAD'),UI=D.resultUI;
   control.reducedMotion=false;P.dispatchPresentation.configure({enabled:true});UI.resetPresentation();s.page='solve';
-  const revision=s.revision,original=JSON.stringify(result),output=D.openResults();await flush();
+  const revision=s.revision,original=JSON.stringify(result),output=D.openResults();await flush();clock.advance(900);await flush();
   assert.equal(s.page,'result');assert.equal(s.busy,true);
   assert.equal(UI.presentationSnapshot().visibleGroups.length,1);
   await assert.rejects(D.openResults(),/请等待当前操作完成/);
@@ -121,7 +126,11 @@ test('result periods each retain their own derived cache without modifying elect
   const {P,s,D}=await setup();D.setRange('4h');await D.autoDispatch(P.dispatchHorizon.archivePrompt);
   const result=D.currentResult(),original=JSON.stringify(result);assert.equal(result.periods.length,16);
   s.period=0;const first=D.resultUI.metrics(result),firstAdjustments=D.resultUI.deviceAdjustments(result);
-  s.period=15;const last=D.resultUI.metrics(result);assert.equal(last.period,result.periods[15]);assert.notEqual(first,last);
+  const firstText=D.resultUI.presentationSnapshot().lines.find(row=>row.id==='voltage').text;
+  s.period=15;const last=D.resultUI.metrics(result);
+  const lastText=D.resultUI.presentationSnapshot().lines.find(row=>row.id==='voltage').text;
+  assert.notEqual(lastText,firstText);assert.ok(lastText.includes(P.num(last.minimum,5)));
+  assert.equal(D.resultUI.hasPresented(result),true);assert.equal(last.period,result.periods[15]);assert.notEqual(first,last);
   s.period=0;assert.equal(D.resultUI.metrics(result),first);assert.equal(D.resultUI.deviceAdjustments(result),firstAdjustments);
   assert.equal(JSON.stringify(result),original);
 });

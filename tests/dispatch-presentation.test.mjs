@@ -85,7 +85,7 @@ for(const id of ['BAS-LOAD','Q1'])test(id+' manual stages remain on the current 
     if(stage==='solve')assert.equal(D.state.progress.percent,100);
     assert.equal(s.page,page);assert.equal(s.busy,false);assert.equal(D.isAutoRunning(),false);
     const elapsed = clock.now - started;
-    const range = {request:[3000,6000],model:[4500,8500],solve:[2000,3500],result:[3500,5000]}[stage];
+    const range = {request:[900,8000],model:[900,8500],solve:[900,4500],result:[900,8500]}[stage];
     assert.ok(elapsed>=range[0] && elapsed<=range[1],stage+' reading time: '+elapsed+'ms');
     assert.equal(clock.pending,0);const snapshot=clone(D.state);clock.advance(60000);await flush();
     assert.equal(s.page,page);assert.deepEqual(clone(D.state),snapshot,'Manual reading has no automatic continuation');
@@ -148,7 +148,7 @@ test('waiting for a real calculation never advances to completion or publishes i
     return fetch(url,...args);
   };
   const running=D.run();await entered.promise;await flush();
-  clock.advance(500);await flush();
+  while(clock.pending){clock.next();await flush();}
   const percent=D.state.progress.percent;assert.equal(percent,33);
   clock.advance(30000);await flush();
   assert.ok(percent<100);assert.equal(D.state.progress.percent,percent);assert.equal(D.currentResult(),null);

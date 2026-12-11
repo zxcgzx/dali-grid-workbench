@@ -22,6 +22,7 @@
   }
   function retire() {
     if (!current) return;
+    current.controller?.abort();
     for (const [id, reject] of current.frames) {
       g.clearTimeout(id);
       reject(aborted());
@@ -32,7 +33,7 @@
     if (!stages.has(stage)) throw Error('未知展示阶段。');
     retire();
     const token = Object.freeze({runId:++serial, stage});
-    current = {token, onUpdate, frames:new Map()};
+    current = {token, onUpdate, frames:new Map(),controller:typeof AbortController==='function'?new AbortController():null};
     publish(token, 'running', onUpdate);
     return token;
   }
@@ -72,6 +73,6 @@
     }
     return {enabled};
   }
-  P.dispatchPresentation = {begin, nextFrame, finish, assert, cancel, reset, configure, motionEnabled,
+  P.dispatchPresentation = {begin, nextFrame, finish, assert, cancel, reset, configure, motionEnabled, signal:token=>assert(token).controller?.signal,
     snapshot:() => ({...state}), viewSnapshot:() => state};
 })(window.PA, window);

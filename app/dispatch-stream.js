@@ -7,8 +7,9 @@
     return value;
   };
   const h = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  // Allow time to read a short phrase before appending the next one.
-  const options = {enabled:true, frameMs:280};
+  const batchMs = 64;
+  const options = {enabled:true, frameMs:batchMs};
+  const now = () => g.performance?.now?.() ?? Date.now();
   const definitionIds = new Set(['LOSS-PROXY','CURTAILMENT']);
   let sequence = 0, active = null;
   const empty = () => ({status:'idle',runId:sequence,kind:'',phase:'',label:'',sourceText:'',visibleConditions:[],currentText:'',currentCondition:null,summary:null,previewCompiled:null,visibleFormulaCount:0,visibleFormulaIds:[],displayFormulaIds:[],activeFormulaIds:[],formulaLinks:[],formulaCount:0,visibleVariableCount:0,variableCount:0,suggestedSection:'objective',sectionHint:'objective',percent:null});
@@ -49,14 +50,13 @@
   }
   function retire(run) {
     if (!run) return;
-    for (const waiting of run.pending) {g.clearTimeout(waiting.id);waiting.reject(interrupted());}
-    run.pending.clear();
+    run.cancelPlayback?.();
   }
   function start({kind='build',label='理解调度需求',sourceText='',onUpdate,presentationToken=null}={}) {
     const previous = active; active = null; retire(previous);
     const token = Object.freeze({runId:++sequence});
     state = {...empty(),runId:token.runId,status:'running',kind:String(kind),phase:'understanding',label:String(label),sourceText:String(sourceText).slice(0,40000)};
-    active = {token,onUpdate,presentationToken,pending:new Set(),revealing:false,ready:false,formulas:[],mathCache:new Map(),visibleKey:null};
+    active = {token,onUpdate,presentationToken,startedAt:now(),cancelPlayback:null,revealing:false,ready:false,formulas:[],mathCache:new Map(),visibleKey:null};
     notify(active); return token;
   }
   function setPhase(token,{id,label}={}) {
@@ -65,17 +65,71 @@
     state.phase=String(id||'understanding');state.label=String(label||'整理调度需求');state.percent=null;
     notify(active);
   }
-  function nextFrame(run,milliseconds) {
-    assert(run.token);
-    if (milliseconds <= 0) return Promise.resolve();
-    return new Promise((resolve,reject)=>{
-      const waiting={id:null,reject};
-      waiting.id=g.setTimeout(()=>{
-        run.pending.delete(waiting);
-        if(active!==run){reject(interrupted());return;}
-        resolve();
-      },milliseconds);
-      run.pending.add(waiting);
+  // A single browser frame services all narration. In hidden tabs use the
+  // timer fallback, because a browser may suspend animation frames entirely.
+  const jobs = new Set();
+  let cancelFrame = null;
+  function schedule() {
+    if (cancelFrame || !jobs.size) return;
+    const tick = () => {
+      cancelFrame = null;
+      const time = now();
+      for (const job of jobs) job.advance(time);
+      schedule();
+    };
+    if (g.requestAnimationFrame && g.cancelAnimationFrame && !g.document?.hidden) {
+      const id = g.requestAnimationFrame(tick);
+      cancelFrame = () => g.cancelAnimationFrame(id);
+    } else {
+      const wait = Math.max(1, Math.min(...Array.from(jobs, job => job.due - now())));
+      const id = g.setTimeout(tick, wait);
+      cancelFrame = () => g.clearTimeout(id);
+    }
+  }
+  function reschedule() {
+    cancelFrame?.();
+    cancelFrame = null;
+    schedule();
+  }
+  g.document?.addEventListener?.('visibilitychange', reschedule);
+  function playText(length, onCount, {signal, initialDelayMs = 0, owner} = {}) {
+    return new Promise((resolve, reject) => {
+      if (signal?.aborted) { reject(interrupted()); return; }
+      if (!length || !motionEnabled()) { onCount(length); resolve(); return; }
+      // Real dispatch narratives average 32–45 glyphs/s. For unusually large
+      // imports batch more characters so the UI does not take minutes to settle.
+      const rate = Math.max(Math.min(45, 32 + length / 18), length / 17);
+      const cadence = options.frameMs;
+      let previousTime = null, position = 0, due = now() + initialDelayMs;
+      const finish = error => {
+        jobs.delete(job);
+        if (owner) owner.cancelPlayback = null;
+        signal?.removeEventListener('abort', cancel);
+        if (!jobs.size) { cancelFrame?.(); cancelFrame = null; }
+        if (error) reject(error); else resolve();
+      };
+      const cancel = () => finish(interrupted());
+      const job = {
+        get due() { return due; },
+        advance(time) {
+          if (time < due) return;
+          try {
+            // Do not dump a backlog of text after a busy or background frame.
+            const elapsed = previousTime == null ? cadence : Math.min(time - previousTime, 2 * cadence);
+            previousTime = time;
+            position = length <= 8 ? length : Math.min(length, position + elapsed / cadence * batchMs * rate / 1000);
+            due = time + cadence;
+            const count = Math.floor(position);
+            onCount(count);
+            if (count === length) finish();
+          } catch (error) { finish(error); }
+        }
+      };
+      jobs.add(job);
+      if (owner) owner.cancelPlayback = cancel;
+      signal?.addEventListener('abort', cancel, {once:true});
+      job.advance(now());
+      schedule();
     });
   }
   function motionEnabled() {
@@ -143,13 +197,13 @@
     for(const value of lengths){starts.push(offset);offset+=value;}
     return formulas.map((formula,index)=>{
       const conditionIndex=relatedCondition(formula,rows);
-      const due=formula.id==='objective' ? .02 : formula.id==='LOSS-PROXY' ? .06 : conditionIndex>=0
-        ? .09+.68*(starts[conditionIndex]+lengths[conditionIndex]*.55)/total
+      const due=formula.id==='objective' ? 0 : formula.id==='LOSS-PROXY' ? .04 : conditionIndex>=0
+        ? (starts[conditionIndex]+lengths[conditionIndex]*.4)/total
         : .12+.72*(index+1)/Math.max(1,formulas.length);
       return {id:formula.id,index,conditionIndex,conditionId:conditionIndex>=0?rows[conditionIndex].id:null,due};
     });
   }
-  async function reveal(token,{conditions=[],compiled=null,summary=null}={}) {
+  async function reveal(token,{conditions=[],compiled=null,summary=null,localPreview=false}={}) {
     assert(token);
     const run=active;
     if(run.revealing||run.ready)throw Error('本轮建模内容已经开始输出。');
@@ -158,16 +212,12 @@
     const glyphs=rows.map(row=>Array.from(row.text)),lengths=glyphs.map(chars=>Math.max(1,chars.length));
     const total=lengths.reduce((sum,length)=>sum+length,0),plan=revealPlan(rows,formulas,lengths);
     try {
-      state.status='revealing';state.summary=freeze(clone(summary));state.previewCompiled=freeze(clone(compiled));state.formulaCount=formulas.length;state.variableCount=variables.length;
-      state.formulaLinks=freeze(plan.filter(item=>item.conditionId).map(({id,conditionId})=>({formulaId:id,conditionId})));
-      state.phase=compiled?'model':'conditions';state.label=compiled?'整理条件与对应方程':'整理已识别的调度条件';state.percent=0;
-      const textBatches = Math.ceil(total / 7) + Math.max(0, rows.length - 1);
-      // Equations share the text timeline. Denser models need more batches, even with a short request.
-      const frames = motionEnabled() ? Math.min(64, Math.max(1, textBatches,
-        Math.ceil(formulas.length * 1.5), Math.ceil(variables.length / 2))) : 1;
+      const preview=freeze(clone(compiled)), confirmedSummary=freeze(clone(summary));
+      const links=freeze(plan.filter(item=>item.conditionId).map(({id,conditionId})=>({formulaId:id,conditionId})));
+      const timelineLength=Math.max(1,total,formulas.length*3,variables.length);
       let completed=0,offset=0;
       const applyRatio=ratio=>{
-        const target=Math.min(total,Math.ceil(total*Math.min(1,ratio/(compiled ? .82 : 1))));
+        const target=Math.min(total,Math.round(total*ratio));
         while(completed<rows.length&&offset+lengths[completed]<=target){state.visibleConditions.push(rows[completed]);offset+=lengths[completed++];}
         state.currentCondition=completed<rows.length?{id:rows[completed].id,index:completed,objects:rows[completed].objects}:null;
         state.currentText=completed<rows.length?glyphs[completed].slice(0,Math.max(0,target-offset)).join(''):'';
@@ -190,18 +240,21 @@
         }else state.label=state.currentCondition?'整理条件 '+(completed+1)+' / '+rows.length:'核心条件已整理';
         state.percent=Math.round(ratio*100);
       };
-      for (let frame = 1; frame <= frames; frame++) {
-        if (frame > 1) await nextFrame(run, options.frameMs);
+      await playText(timelineLength, count => {
         assert(token);
         if (run.presentationToken) P.dispatchPresentation?.assert(run.presentationToken);
-        const ratio = frame / frames;
-        applyRatio(ratio);
-        if (frame === frames) {
+        if (state.status !== 'revealing') {
+          state.status='revealing';state.summary=confirmedSummary;state.previewCompiled=preview;
+          state.formulaCount=formulas.length;state.variableCount=variables.length;state.formulaLinks=links;
+          state.phase=compiled?'model':'conditions';
+        }
+        applyRatio(count / timelineLength);
+        if (count === timelineLength) {
           state.label = compiled ? '模型内容已生成' : '需求内容已整理';
           run.ready = true;
         }
         notify(run);
-      }
+      }, {owner:run, initialDelayMs:localPreview ? Math.max(0,900-(now()-run.startedAt)) : 0});
       return snapshot();
     } catch(error) {
       if(active===run){active=null;retire(run);state.status='cancelled';state.label='已停止生成';state.percent=null;view=null;}
@@ -210,7 +263,7 @@
   }
   function complete(token) {
     assert(token);
-    if(!active.ready||active.revealing||active.pending.size)throw Error('请等待建模内容输出完成。');
+    if(!active.ready||active.revealing||active.cancelPlayback)throw Error('请等待建模内容输出完成。');
     state.status='complete';state.phase='ready';state.label=state.previewCompiled?'模型已就绪':'需求已整理';state.percent=100;
     notify(active);return snapshot();
   }
@@ -227,12 +280,13 @@
     if(state.status==='complete')return '<div class="ds-ready" role="status"><span aria-hidden="true">✓</span>'+h(state.label)+'</div>';
     if(state.status==='cancelled')return '<div class="ds-ready is-stopped" role="status">已停止生成</div>';
     const percentage=Number.isFinite(state.percent)?'<span class="ds-progress-value" aria-label="建模内容生成进度">'+state.percent+'%</span>':'';
-    return '<div class="ds-status"><span class="ds-thinking" aria-hidden="true"><i></i><i></i><i></i></span><strong role="status" aria-live="polite">'+h(state.label)+'<span class="ds-ellipsis" aria-hidden="true">…</span></strong>'+percentage+'<button type="button" class="ds-stop" data-action="dispatch-stop" aria-label="停止生成"><span aria-hidden="true"></span>停止</button></div>'+(Number.isFinite(state.percent)?'<div class="ds-progress" role="progressbar" aria-label="建模内容生成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+state.percent+'"><span style="width:'+state.percent+'%"></span></div>':'');
+    const indicator = state.status==='running' ? '<span class="ds-thinking" aria-hidden="true"><i></i><i></i><i></i></span>' : '';
+    return '<div class="ds-status">'+indicator+'<strong role="status" aria-live="polite">'+h(state.label)+'</strong>'+percentage+'<button type="button" class="ds-stop" data-action="dispatch-stop" aria-label="停止生成"><span aria-hidden="true"></span>停止</button></div>'+(Number.isFinite(state.percent)?'<div class="ds-progress" role="progressbar" aria-label="建模内容生成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+state.percent+'"><span style="width:'+state.percent+'%"></span></div>':'');
   }
   function conditionHTML(row,index,current=false) {
     const numeric=P.dispatchNumericText||h;
     const chips=(row.objects||[]).map(object=>'<span>'+h(typeof object==='string'?object:object?.id||object?.name||'')+'</span>').join('');
-    return '<li class="ds-condition'+(current?' is-current':'')+'" data-dispatch-condition="'+h(row.id)+'"><span class="ds-condition-index">'+(index+1)+'</span><div><h4>条件 '+(index+1)+'</h4><p>'+numeric(current?state.currentText:row.text)+(current?'<span class="ds-cursor" aria-hidden="true"></span>':'')+'</p>'+(!current&&chips?'<div class="ds-object-chips">'+chips+'</div>':'')+'</div></li>';
+    return '<li class="ds-condition'+(current?' is-current':'')+'" data-dispatch-condition="'+h(row.id)+'"><span class="ds-condition-index">'+(index+1)+'</span><div><h4>条件 '+(index+1)+'</h4><p><span data-stream-text>'+numeric(current?state.currentText:row.text)+'</span>'+(current?'<span class="ds-cursor" aria-hidden="true"></span>':'')+'</p>'+(!current&&chips?'<div class="ds-object-chips">'+chips+'</div>':'')+'</div></li>';
   }
   function conversationHTML({includeComplete=false}={}) {
     if(!['running','revealing'].includes(state.status)&&!(includeComplete&&state.status==='complete'))return '';
@@ -262,5 +316,5 @@
     const visible=state.displayFormulaIds.map(id=>byId.get(id)).filter(Boolean),pending=selected.filter(formula=>!shown.has(formula.id));
     return '<div class="ds-model-grid'+(section==='objective'?' is-objective':'')+'">'+visible.map(formula=>'<article class="ds-model-card'+(formula.id==='objective'?' is-objective':'')+'" data-dispatch-formula="'+h(formula.id)+'"><h4>'+h(formula.name||'约束方程')+'</h4>'+math(formula.expression,formula.name||'模型公式')+'</article>').join('')+pending.slice(0,2).map(formula=>skeleton(formula.name||'约束方程',formula.id)).join('')+'</div>';
   }
-  P.dispatchStream=Object.freeze({start,setPhase,reveal,complete,cancel,reset,assert,snapshot,viewSnapshot,configure,statusHTML,conversationHTML,modelHTML});
+  P.dispatchStream=Object.freeze({start,setPhase,playText,reveal,complete,cancel,reset,assert,snapshot,viewSnapshot,configure,statusHTML,conversationHTML,modelHTML});
 })(window.PA,window);

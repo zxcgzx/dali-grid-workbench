@@ -55,9 +55,9 @@ test('one cancellable ticker produces at most one visible update per content bat
   const H=harness(),token=H.start(),work=H.S.reveal(token,{conditions:rows,compiled:model});
   await H.advance(8000);await work;
   const frames=H.updates.filter(item=>item.at>0),times=frames.map(item=>item.at);
-  assert.ok(frames.length>4&&frames.length<=32);
+  assert.ok(frames.length>32&&frames.length<=64);
   assert.equal(new Set(times).size,times.length,'No clock render precedes another render of the same stream frame');
-  assert.ok(times.every((value,index)=>index===0||Math.abs(value-times[index-1]-280)<.01));
+  assert.ok(times.every((value,index)=>index===0||Math.abs(value-times[index-1]-64)<.01));
   assert.equal(H.maxPending,1);H.S.complete(token);assert.equal(H.timers.size,0);
 });
 
@@ -146,10 +146,10 @@ test('a rendering exception retires the stream and timer before a clean retry',a
   assert.equal(H.S.snapshot().status,'complete');assert.equal(H.timers.size,0);
 });
 
-test('small indicators keep stable animation styles; cards and skeletons do not pulse or fade',async()=>{
+test('only the waiting indicator pulses, the streaming cursor stays steady and new cards enter once',async()=>{
   const H=harness(),token=H.start('analyze'),before=H.S.statusHTML();
   const work=H.S.reveal(token,{conditions:rows});await H.advance(100);
-  assert.match(before,/ds-thinking/);assert.doesNotMatch(H.S.conversationHTML(),/--ds-elapsed|animation-delay/);
+  assert.match(before,/ds-thinking/);assert.doesNotMatch(H.S.statusHTML(),/ds-thinking/);assert.doesNotMatch(H.S.conversationHTML(),/--ds-elapsed|animation-delay/);
   const css=fs.readFileSync(new URL('dispatch-stream.css',root),'utf8');
   assert.doesNotMatch(css,/ds-sheen|ds-breathe/);
   assert.match(css,/\.ds-conversation[^{}]+\{animation:none\}/);
@@ -163,7 +163,7 @@ test('real service latency does not change the size or cadence of the content ba
     const token=H.start('build',null,stage);
     await H.advance(delay);assert.equal(H.timers.size,0);
     const work=H.S.reveal(token,{conditions,compiled:model});
-    assert.ok(H.S.viewSnapshot().percent>0,'The first real content is visible immediately');
+    assert.ok(H.S.viewSnapshot().currentText.length>0,'The first real content is visible immediately');
     await H.advance(20000);await work;H.S.complete(token);clock.finish(stage);
     const frames=H.updates.filter(item=>item.snapshot.status==='revealing');
     assert.equal(H.timers.size,0);assert.equal(H.maxPending,1);
@@ -172,7 +172,7 @@ test('real service latency does not change the size or cadence of the content ba
   const short=await measure(0,rows);
   assert.deepEqual(await measure(21000,rows),short);
   const longer=await measure(0,rows.map(row=>({...row,text:row.text.repeat(6)})));
-  assert.ok(short.length>4 && short.at(-1)>=5000 && short.at(-1)<=8000);
+  assert.ok(short.length>4 && short.at(-1)>=2500 && short.at(-1)<=4100);
   assert.ok(longer.at(-1)>short.at(-1) && longer.at(-1)<20000);
 });
 
@@ -186,4 +186,34 @@ test('cancel during streamed content cleans pending work and prevents stale outp
   await H.S.reveal(fresh,{conditions:[{id:'fresh',text:'新的运行要求。',objects:[]}]});
   H.S.complete(fresh);clock.finish(next);
   assert.equal(H.S.snapshot().visibleConditions[0].id,'fresh');assert.equal(H.timers.size,0);
+});
+
+test('local thinking uses only the remainder of the initial interval and can be cancelled',async()=>{
+  const H=harness(),token=H.start('analyze');
+  await H.advance(420);
+  const work=H.S.reveal(token,{conditions:rows,localPreview:true});
+  await H.advance(470);
+  assert.equal(H.S.viewSnapshot().status,'running');
+  await H.advance(10);
+  assert.ok(H.S.viewSnapshot().currentText);
+  assert.doesNotMatch(H.S.statusHTML(),/ds-thinking/);
+  const stopped=assert.rejects(work,error=>error.name==='AbortError');
+  H.S.cancel();await stopped;assert.equal(H.timers.size,0);
+  const next=H.start('analyze');
+  await H.advance(2100);
+  const complete=H.S.reveal(next,{conditions:rows,localPreview:true});
+  assert.ok(H.S.viewSnapshot().currentText);
+  await H.advance(8000);await complete;H.S.complete(next);
+});
+
+test('the shared queue keeps foreground updates in small reading-sized batches and stops all pending work',async()=>{
+  const H=harness(),frames=[],other=[];
+  const a=H.S.playText(140,count=>frames.push({count,at:H.now}));
+  const b=H.S.playText(84,count=>other.push(count));
+  assert.equal(H.maxPending,1);
+  await H.advance(6000);await Promise.all([a,b]);
+  const elapsed=frames.at(-1).at/1000;
+  assert.ok(140/elapsed>=30 && 140/elapsed<=45);
+  assert.ok(frames.every((frame,i)=>i===0 || (frame.count>frames[i-1].count && frame.count-frames[i-1].count<=4)));
+  assert.equal(other.at(-1),84);assert.equal(H.timers.size,0);
 });

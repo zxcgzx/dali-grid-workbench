@@ -35,8 +35,8 @@
     return originalAPI(path, body, ...args);
   };
   const render = () => { if (P.case) P.render(); };
-  const streamRender=()=>{
-    if (P.dispatchDOM?.update?.()) return;
+  const streamRender=(change)=>{
+    if (P.dispatchDOM?.update?.(change)) return;
     const positions=['dispatch-conversation','dispatch-model-conversation','dispatch-model-math','dispatch-result-content'].map(id=>{const el=P.el(id);return el?{id,top:el.scrollTop,follow:el.clientHeight>0&&el.scrollHeight-el.scrollTop-el.clientHeight<48}:null;}).filter(Boolean);
     render();for(const position of positions){const el=P.el(position.id);if(el)el.scrollTop=position.follow?el.scrollHeight:position.top;}
   };
@@ -301,10 +301,11 @@
       const presentation=PP.begin('request');
       const token=S.start({kind:'analyze',label:'思考中 · 识别需求',sourceText:text,onUpdate:streamRender,presentationToken:presentation});
       const revision = s.revision, task = s.task.id;
-      let draft;
-      if (state.range === '4h' && H.matchesArchivePrompt(text)) draft=H.createArchiveSpec(text);
+      let draft, localPreview = false;
+      if (state.range === '4h' && H.matchesArchivePrompt(text)) {draft=H.createArchiveSpec(text);localPreview=true;}
       else {
         const prompt = resolveBusNames(inputScope(text));
+        localPreview=P.modelSettings?.current?.().id!=='external' && P.benchmark.canHandle({prompt});
         const response=await request('/api/analyze', {prompt});S.assert(token);guard(revision,task);
         draft = inheritCasePolicies(checkSpec(P.modelContract?P.modelContract.draft(response):response));
         S.assert(token);guard(revision,task);
@@ -315,7 +316,7 @@
       // Publish the checked summary once, so it can be read alongside the streamed conditions.
       render();
       S.setPhase(token,{id:'conditions',label:'整理调度条件'});
-      await S.reveal(token,{conditions:D.conditions(),summary:D.summary()});
+      await S.reveal(token,{conditions:D.conditions(),summary:D.summary(),localPreview});
       PP.finish(presentation);
       S.assert(token);guard(revision, task);
       state.pendingRequest = false; state.input = ''; state.status = 'parsed';
@@ -340,7 +341,7 @@
     const compiled = await request('/api/compile', {spec});
     S.assert(token);guard(revision, task);checkSpec(compiled.spec);
     if (!compiled.spec_hash || !Array.isArray(compiled.formulas)) throw Error('数学模型尚未完整生成。');
-    await S.reveal(token,{conditions:D.conditions(),compiled,summary:D.summary()});
+    await S.reveal(token,{conditions:D.conditions(),compiled,summary:D.summary(),localPreview:!!(spec.benchmark || H.isHorizon(spec) || extensions?.isDerived(spec))});
     PP.finish(presentation);
     S.assert(token);guard(revision, task);
     s.draft = copy(compiled.spec);
@@ -378,7 +379,7 @@
           let candidate = await extensions.derive(constraintBase, prompt);S.assert(token);guard(revision, task);
           if(H.isHorizon(base))candidate=await H.extend(candidate,'4h');S.assert(token);guard(revision,task);
           checkSpec(candidate);
-          await S.reveal(token,{conditions:activeConditions(candidate).filter(item=>item.category==='追加约束'),summary:{level:candidate.level}});S.assert(token);guard(revision,task);
+          await S.reveal(token,{conditions:activeConditions(candidate).filter(item=>item.category==='追加约束'),summary:{level:candidate.level},localPreview:true});S.assert(token);guard(revision,task);
           PP.finish(presentation);S.assert(token);guard(revision,task);
           s.draft=copy(candidate);s.prompt=s.draft.prompt;
           state.pendingConstraint = ''; state.pendingRequest = false; state.input = ''; state.status = 'parsed';S.complete(token);
@@ -402,52 +403,57 @@
       if(s.revision===revision&&error.name!=='AbortError'){state.error = error.message || '补充条件尚未应用。'; state.status = 'error'; render();}throw error;
     }
   }
-  function calculationDisplay(token) {
-    // Queue only confirmed milestones. Backend requests run independently while
-    // the reader sees each new row; actual service time counts towards spacing.
-    const now = () => window.performance?.now?.() ?? Date.now();
-    let nextAt = 0;
-    const paced = PP.motionEnabled();
+  function calculationDisplay(token, local) {
+    // The numerical work never awaits playback. Only confirmed milestones can be queued.
+    const animate = local && PP.motionEnabled();
     let pending = Promise.resolve();
-    function enqueue(update, spaceMilestones = true) {
-      if (!paced) {
-        PP.assert(token);
-        return update();
-      }
-      pending = pending.then(async () => {
-        PP.assert(token);
-        if (spaceMilestones) {
-          await PP.nextFrame(token, Math.max(0, nextAt - now()));
-          PP.assert(token);
-          nextAt = now() + 500;
-        }
-        update();
-      });
-      // Stop/error can cancel this frame while the service is still pending.
-      pending.catch(() => {});
+    function enqueue(fn) {
+      if (!animate) {PP.assert(token);return fn();}
+      pending=pending.then(()=>{PP.assert(token);return fn();});
+      pending.catch(()=>{}); // A stopped reader can be waiting for an in-flight service.
       return pending;
     }
     return {
-      milestone: (index, label, detail) => enqueue(() => progress(index, label, detail)),
-      waiting: label => enqueue(() => {
-        state.progress.label = label; s.busyText = label; streamRender();
-      }, false),
-      finish: enqueue
+      milestone(index,label,detail='') {
+        return enqueue(()=>{
+          const stage=state.progress.stages[index-1];
+          const descriptions = [
+            '已读取'+detail+'模型。',
+            '已完成模型约束和数据一致性检查。',
+            label==='计算服务已返回'?'已收到计算服务回执。':'已载入当前模型对应的运行数据。',
+            label+'。',
+            label+'。'
+          ];
+          const chars=Array.from(descriptions[index-1]);
+          if (!animate) {stage.narration=chars.join('');progress(index,label,detail);return;}
+          return S.playText(chars.length,count=>{
+            PP.assert(token);
+            const first=!stage.narration;
+            stage.narration=chars.slice(0,count).join('');
+            if(first) progress(index,label,detail);
+            else streamRender({solveStage:stage.id});
+          },{signal:PP.signal(token),initialDelayMs:index===1?900:0});
+        });
+      },
+      waiting(label) {
+        return enqueue(()=>{state.progress.label=label;s.busyText=label;streamRender();});
+      },
+      finish:enqueue
     };
   }
   async function run(owner=null, assessment=null) {
     assertMode(owner);
     if (state.pendingRequest || state.pendingConstraint) throw Error('当前补充尚未应用，不能继续使用原模型结果。');
     if (s.busy) throw Error('请等待当前操作完成。');
-    state.progress = freshProgress(); s.page = 'solve'; s.modelResult = null; s.result = null; s.resultScope = null;
+    state.progress = freshProgress(); state.progress.label='正在读取当前模型'; s.page = 'solve'; s.modelResult = null; s.result = null; s.resultScope = null;
     return operation('正在整理当前模型', async () => {
       const initialRevision = s.revision, taskId = s.task.id;
       try {
         state.status = 'running'; state.progress.stages[0].status = 'running'; render();
         if (!s.compiled) await buildModel();guard(initialRevision, taskId);state.status='running';
         const presentation = PP.begin('solve');
-        const display = calculationDisplay(presentation);
         const c = s.compiled; checkSpec(c.spec);
+        const display = calculationDisplay(presentation, H.isArchive(c.spec) || usesSavedPlan(c.spec, assessment));
         if (c.spec.R.periods !== rangeInfo().periods || !activeConditions(c.spec).every(item => item.confirmed)) throw Error('当前需求或时间范围已改变，请重新生成模型。');
         c.formulas.forEach(formula => {s.reviews[formula.id] = 'accept';}); s.confirmed = true;
         const revision = s.revision, version = s.active, hash = c.spec_hash;
