@@ -20,6 +20,13 @@ body[data-dispatch-layout="true"] .app-shell>main>footer{display:none}
 .dw-panel-body{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d5dbe3 transparent;flex:1;padding:18px}
 .dw-panel-body::-webkit-scrollbar{width:5px;height:5px}.dw-panel-body::-webkit-scrollbar-thumb{background:#d5dbe3;border-radius:4px}
 .dw-panel-footer{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:12px 18px!important;min-height:62px;background:#fff!important;border-top:1px solid #edf0f4;color:var(--dw-secondary);font-size:14px!important}
+@media screen {
+  .dw-panel-footer:has(> .dw-advance) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .dw-panel-footer > .dw-advance { grid-column: 2; }
+}
 .dw-footer-status{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;line-height:1.4;color:#75828a}
 .dw-footer-status>.dw-icon{color:#4d806a;width:17px;height:17px;flex:none}
 .dw-icon{display:block;width:20px;height:20px;flex:none}

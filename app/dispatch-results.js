@@ -216,7 +216,7 @@
         : result.source_origin === 'calculated_parameter_plan' ? '本次复核已保存的固定拓扑交流参数调整结果。'
         : result.source_origin === 'attachment_reference' ? '本次复核 File16 历史运行记录中的 COPT 代理求解及 MATPOWER 交流校核结果。'
         : '本次完成运行方案与当前模型的一致性复核。') + '</div>' : '');
-    const action = solve ? (result && state.done ? D.workspaceUI.nextButton('dispatch-open-result','查看方案结果') : D.workspaceUI.nextButton('dispatch-run','运行方案计算')) : result ? button('调整模型','dispatch-back-model') : button('返回建模','dispatch-back-model');
+    const action = solve ? '' : result ? button('调整模型','dispatch-back-model') : button('返回建模','dispatch-back-model');
     return '<section class="dw-panel dr-process-panel"><header class="dw-panel-head"><div class="dw-panel-title">' + icon('wait') + '<h3>计算过程</h3></div>' + pill(D.rangeLabel()) + '</header><div class="dw-panel-body dr-process-body">' + body + '</div><footer class="dw-panel-footer dr-panel-footer">' + (result && state.done ? '<span class="dr-ready">' + icon('check') + '方案已就绪</span>' : '<span>' + h(s().compiled ? '当前模型 ' + (s().active || '') : '尚未生成模型') + '</span>') + action + '</footer></section>';
   }
   function metricCard(label, value, unit, cls = '') {
@@ -362,7 +362,14 @@
       const ready=calculationState(result).done;
       body='<div class="dw-empty dr-result-empty dr-result-ready">' + icon(ready?'check':'chart') + '<h3>' + (ready?'运行方案已就绪':'运行结果已返回') + '</h3><p>' + (ready?(D.isAutoRunning?.()?'进入结果分析，查看关键指标与设备调整。':'点击「下一步」，查看关键指标与设备调整。'):'正在核对运行结果。') + '</p></div>';
     }
-    return '<section class="dw-panel dr-result-panel"><header class="dw-panel-head"><div class="dw-panel-title">' + icon('chart') + '<h3>' + (solve ? '关键结果' : '结果分析') + '</h3></div>' + (result ? '<div class="dr-export-actions">' + button('导出报告','export-run') + button('导出数据','export-result') + '</div>' : pill(D.rangeLabel())) + '</header>' + (solve?'':horizonControls(result)) + tabBar(result,solve) + '<div class="dw-panel-body dr-result-body is-' + h(tab) + '" id="dispatch-result-content">' + body + '</div></section>';
+    let footer = '';
+    if (solve) {
+      const next = result && calculationState(result).done
+        ? D.workspaceUI.nextButton('dispatch-open-result','查看方案结果')
+        : D.workspaceUI.nextButton('dispatch-run','运行方案计算');
+      footer = '<footer class="dw-panel-footer dr-panel-footer">' + next + '</footer>';
+    }
+    return '<section class="dw-panel dr-result-panel"><header class="dw-panel-head"><div class="dw-panel-title">' + icon('chart') + '<h3>' + (solve ? '关键结果' : '结果分析') + '</h3></div>' + (result ? '<div class="dr-export-actions">' + button('导出报告','export-run') + button('导出数据','export-result') + '</div>' : pill(D.rangeLabel())) + '</header>' + (solve?'':horizonControls(result)) + tabBar(result,solve) + '<div class="dw-panel-body dr-result-body is-' + h(tab) + '" id="dispatch-result-content">' + body + '</div>' + footer + '</section>';
   }
   function page(solve) {
     const result = current();
