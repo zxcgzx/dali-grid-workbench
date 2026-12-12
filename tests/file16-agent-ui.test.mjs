@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {deferred, harness} from '../app/tests/dynamic-harness.mjs';
 
 function setup() {
-  const env = harness({benchmark:true, dispatch:true, manualTimers:true, research:true});
+  const env = harness({benchmark:true, dispatch:true, manualTimers:true});
   const {P, nodes, scope, listeners} = env;
   const el = name => nodes.get('file16-agent-' + name);
   for (const name of ['task','run','status']) {
@@ -20,14 +20,17 @@ function setup() {
   return {...env, el, select, action};
 }
 
-test('operator workspace exposes no assessment entry, mode or report viewer', () => {
+test('assessment opens from the request panel header only, without a separate mode or navigation item', () => {
   const {P, scope, nodes} = harness({benchmark:true, dispatch:true});
   P.render();
-  assert.equal(scope.FILE16_HISTORY, undefined);
-  assert.equal(scope.FILE16_AGENT_TASKS, undefined);
-  assert.equal(P.file16PlatformTest, undefined);
-  assert.equal(Object.keys(P.actions).some(name => name.startsWith('file16-agent-')), false);
-  for (const html of [nodes.get('nav').innerHTML, P.views.request(), P.views['model-config'](), P.views.model(), P.views.scenarios()]) {
+  assert.equal(Object.keys(scope.FILE16_HISTORY.cases).length, 20);
+  assert.equal(scope.FILE16_AGENT_TASKS.length, 20);
+  assert.equal(typeof P.file16PlatformTest.start, 'function');
+  assert.equal(typeof P.actions['file16-agent-open'], 'function');
+  const home = P.views.request();
+  assert.equal((home.match(/data-action="file16-agent-open"/g) || []).length, 1);
+  assert.match(home, /dw-panel-head[^>]*>[\s\S]*?需求对话[\s\S]*?class="file16-assessment-entry" data-action="file16-agent-open" aria-haspopup="dialog">[\s\S]*?建模与求解评测<\/button>/);
+  for (const html of [nodes.get('nav').innerHTML, P.views['model-config'](), P.views.model(), P.views.scenarios()]) {
     assert.doesNotMatch(html, /file16-agent-open|批量分级校核|评测|测评|测试模式|题库|作答|参考答案/);
   }
 });

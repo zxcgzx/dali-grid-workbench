@@ -1,6 +1,6 @@
 # 运行方式智能调整平台：外部能力验证与研发归档
 
-被测对象是运行方式智能调整平台。调度人员和外部评测人员都使用工作台的自然语言输入框。晓涵 Agent 等外部调用方也可以通过浏览器中的同一业务函数提交需求。平台没有评测入口、模式开关或按调用方选择的计算分支。
+被测对象是运行方式智能调整平台。首页 **需求对话** 标题栏右上角的 **建模与求解评测** 可查看历史归档，并对所选场景生成本次报告。评测沿用工作台的自然语言需求和一键调度流程，不切换模式或按调用方选择计算分支。晓涵 Agent 等外部调用方也可以通过浏览器中的同一业务函数提交需求。
 
 ## 获取本次调度的模型与结果
 
@@ -30,7 +30,7 @@ async function dispatch(prompt) {
 
 - 20 个调度场景由 7 个基础场景和 13 个组合场景组成。研发资料保留原始编号和映射，见 `app/data/file16-agent-tasks.js`。工作台仅提供可编辑的自然语言模板。
 - `app/data/file16-history.js` 保存 `wangzhan_ceshi_20261210.tar.gz` 中 Qwen3.8-27B 的 20 个场景、30 次离线运行。最终归档为 16 个通过、2 个运行超时、2 个提交后数值校核未通过。模型、求解状态、目标值、设备决策、物理约束、报告指标及各次回放信息沿用原记录。这些不是当前网站的一次新求解。
-- 原有报告、图表和回执校核代码保留在 `app/file16-agent-ui.js`、`app/file16-agent.css`、`app/file16-platform-test.js`、`app/file16-model-check.js` 和 `app/file16-solve-check.js`。工作台不加载报告窗口、历史列表或研发运行器；组合场景继续复用原有的运行条件和线路电流校核函数。
+- 报告、图表和回执校核代码位于 `app/file16-agent-ui.js`、`app/file16-agent.css`、`app/file16-platform-test.js`、`app/file16-model-check.js` 和 `app/file16-solve-check.js`。打开窗口不会自动执行评测，历史结果与本次报告分开显示。
 - 模型校核覆盖 20 个场景。Q1、Q2 的冻结参考用于数值对照：代理目标、交流评分等字段绝对误差容限为 0.001，机组有功为 0.01 MW，支路两端有功为 0.02 MW，投退状态须一致。组合场景的条件核对不能证明全局最优性。原 MATLAB 评测器的 MPS 矩阵复验仍单独进行。
 - 研发工具离线导入 Q1、Q2 或 C01–C13 求解回执时，仍用 `evaluation_id` 校验文件归属。回执采用 `905-result.1`，需核对 `spec_hash`、`model_version`、断面、场景、`computation_id`、`executed_solver`、`solver_executed_now`、单位、设备顺序及完整状态。评分字段取自 `file16_report` 或 `periods[0].business_metrics`。该文件协议不改变工作台求解请求。
 
