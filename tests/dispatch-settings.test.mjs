@@ -17,7 +17,7 @@ const businessState=({s,P})=>JSON.stringify({case:P.case,revision:s.revision,pro
 test('model configuration defaults to the built-in provider and rejects unavailable or unsafe choices',()=>{
   const {P,storage}=setup();
   assert.equal(P.modelSettings.current().id,'builtin');
-  assert.match(P.views['model-config'](),/<input[^>]+value="test"[^>]+disabled/);
+  assert.doesNotMatch(P.views['model-config'](), /value="test"|试验模型|测试模式/);
   assert.doesNotMatch(P.views['model-config'](),/展示节奏|阅读停留|sc-pace-|presentation-config-/);
   assert.equal(P.presentationSettings,undefined);
   assert.equal(P.actions['presentation-config-save'],undefined);assert.equal(P.actions['presentation-config-reset'],undefined);

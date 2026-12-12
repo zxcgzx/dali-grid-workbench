@@ -149,6 +149,26 @@ test('result module exports panel fragments for stable incremental rendering',as
   assert.equal(UI.current(),result);
 });
 
+test('result view and exported report identify imports, archived records and external solver receipts',async()=>{
+  const {P,s,D,result,records}=await setup('Q1');
+  for(const [source,expected] of [
+    [{origin:'imported',solver_executed_now:false},'导入文件中的计算结果'],
+    [{origin:'imported',solver_executed_now:true},'导入文件中的计算结果'],
+    [{origin:'archive',solver_executed_now:false},'历史运行计划'],
+    [{origin:'external',solver_executed_now:true},'外部求解服务已返回本次求解的执行记录'],
+    [{origin:'external',solver_executed_now:false},'外部求解服务返回已有计算结果'],
+    [{origin:'external',solver_executed_now:undefined},'外部求解服务返回结果']
+  ]){
+    const returned={...result,...source};
+    s.result=returned;
+    assert.ok(D.resultUI.processHTML(returned,false).includes(expected));
+    P.actions['export-run']();
+    const html=records.downloads.at(-1).value;
+    assert.ok(html.includes(expected));
+    assert.doesNotMatch(html,/本次复核记录|本次执行方案数据与约束复核/);
+  }
+});
+
 test('the same result SVG is fitted and bound once; a replacement SVG is initialized independently',async()=>{
   const {P,scope}=await setup();let boxes=0,listeners=0;
   function graphics(){

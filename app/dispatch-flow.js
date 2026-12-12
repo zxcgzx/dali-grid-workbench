@@ -155,10 +155,10 @@
     if (s.busy) return;
     state.requestView = value; render();
   }
-  function usesSavedPlan(spec, assessment = false) {
+  function usesSavedPlan(spec) {
     if (H.isHorizon(spec)) return false;
     const task = P.benchmark.forSpec(spec);
-    if ((assessment || task?.spec?.benchmark?.kind === 'combination') && String(P.config.solver?.baseUrl || '').trim()) return false;
+    if (task?.spec?.benchmark?.kind === 'combination' && String(P.config.solver?.baseUrl || '').trim()) return false;
     return P.workflow.hasSavedPlan(task);
   }
   function executionStatus() {
@@ -212,7 +212,7 @@
     fillRequest(item.prompt, item.range);
   }
   const navigationTargets = new Map([
-    ...['首页','调度台','调度工作台','工作台','需求输入','需求对话','需求'].map(name=>[name,{page:'request'}]),
+    ...['首页','调度台','调度工作台','电力调度智能体','工作台','需求理解','需求输入','需求对话','需求'].map(name=>[name,{page:'request'}]),
     ['常用调度场景',{page:'scenarios'}],
     ['需求摘要',{page:'request',requestView:'summary'}],
     ...['大理地图','首页地图','地图'].map(name=>[name,{page:'request',requestView:'map'}]),
@@ -253,7 +253,7 @@
     if (navigateCommand(input)) return {navigation:true};
     return s.draft ? addConstraint(input) : analyze(input);
   }
-  async function autoDispatch(input, assessment = null) {
+  async function autoDispatch(input) {
     if (s.busy || isAutoRunning()) throw Error('一键调度正在进行，请等待或先停止。');
     if (navigateCommand(input)) return {navigation:true};
     const typed = String(input ?? '').trim(), text = ensureText(typed || s.prompt || state.input);
@@ -274,10 +274,8 @@
         await build(token);
         assertActive();
       }
-      assessment?.onCompiled(s.draft, s.compiled, s.active);
-      if (assessment && !String(P.config.solver?.baseUrl || '').trim()) return null;
       state.automation.step = 'solve';
-      const result = await run(token, assessment);
+      const result = await run(token);
       assertActive();
       state.automation.step = 'result';
       await openResults(token);
@@ -441,7 +439,7 @@
       finish:enqueue
     };
   }
-  async function run(owner=null, assessment=null) {
+  async function run(owner=null) {
     assertMode(owner);
     if (state.pendingRequest || state.pendingConstraint) throw Error('当前补充尚未应用，不能继续使用原模型结果。');
     if (s.busy) throw Error('请等待当前操作完成。');
@@ -453,7 +451,7 @@
         if (!s.compiled) await buildModel();guard(initialRevision, taskId);state.status='running';
         const presentation = PP.begin('solve');
         const c = s.compiled; checkSpec(c.spec);
-        const display = calculationDisplay(presentation, H.isArchive(c.spec) || usesSavedPlan(c.spec, assessment));
+        const display = calculationDisplay(presentation, H.isArchive(c.spec) || usesSavedPlan(c.spec));
         if (c.spec.R.periods !== rangeInfo().periods || !activeConditions(c.spec).every(item => item.confirmed)) throw Error('当前需求或时间范围已改变，请重新生成模型。');
         c.formulas.forEach(formula => {s.reviews[formula.id] = 'accept';}); s.confirmed = true;
         const revision = s.revision, version = s.active, hash = c.spec_hash;
@@ -474,7 +472,7 @@
           state.progress.stages[3].label='核对16时段状态';state.progress.stages[4].label='核对目标与运行边界';
           result=await H.runArchive({spec:c.spec,modelVersion:version,onProgress:event=>{guard(revision,taskId,version);if(event.index===1)display.waiting('读取4小时运行计划');else if(event.index===2)display.milestone(3,'运行数据已载入',event.detail);else if(event.index===3)display.milestone(4,'16时段状态核对完成',event.detail);else if(event.index===4)display.milestone(5,'目标与运行边界核对完成',event.detail);}});
         }
-        else if (usesSavedPlan(c.spec, assessment)) {
+        else if (usesSavedPlan(c.spec)) {
           result=await P.workflow.runVerified({onProgress});
         }
         else {
@@ -482,19 +480,8 @@
           state.progress.stages[3].label = '检查返回数据';state.progress.stages[4].label = extensions?.isDerived(c.spec) ? '核对追加约束' : '核对结果归属';
           display.waiting('等待 MATLAB + COPT 返回');
           const payload = solverRequest();
-          if (assessment) payload.evaluation_id = assessment.id;
           const upstream = await P.remote('solver', payload,'POST',requestOptions());
           guard(revision, taskId, version);
-          if (assessment && (upstream?.evaluation_id !== assessment.id || upstream?.model_version !== version ||
-              upstream?.spec_hash !== hash || upstream?.solver_executed_now !== true ||
-              ['verified','archive','imported'].includes(upstream?.origin) ||
-              upstream?.verification?.run_type === 'consistency_recheck' ||
-              ['attachment_reference','calculated_parameter_plan','calculated_combination_plan'].includes(upstream?.source_origin) ||
-              typeof upstream?.computation_id !== 'string' || !upstream.computation_id.trim())) {
-            const error = Error('求解服务回执缺少本次实算记录，或测试编号、模型版本、模型哈希不匹配。');
-            error.name = 'EvaluationReceiptError';
-            throw error;
-          }
           if (upstream.spec_hash !== hash) throw Error('计算结果与当前模型不一致。');
           if (!['optimal','feasible','verified'].includes(upstream.status) || upstream.periods?.length !== rangeInfo().periods) throw Error('计算服务未返回完整的'+rangeLabel()+'方案。');
           display.milestone(3, '计算服务已返回');
@@ -689,7 +676,7 @@
     value.dispatch={schema_version:'dispatch-workspace.1',range:state.range,requestView:state.requestView,input:state.input,pendingRequest:state.pendingRequest,pendingConstraint:state.pendingConstraint,error:state.error,messages:copy(state.messages),modelView:state.modelView,modelSection:state.modelSection};
     localStorage.setItem('platform-a-workspace-v6',JSON.stringify(value));return value;
   };
-  P.seven = () => [['request','需求输入',s.draft?.level || '自然语言输入',!!s.draft&&!state.pendingRequest],['model','动态建模',s.active || '生成模型',!!s.compiled],['solve','方案计算',currentResult()?'已完成':rangeLabel(),!!currentResult()],['result','结果分析',currentResult()?'方案已就绪':'等待结果',!!currentResult()]];
+  P.seven = () => [['request','需求输入',s.draft?.level || '自然语言调度需求',!!s.draft&&!state.pendingRequest],['model','动态建模',s.active || '生成模型',!!s.compiled],['solve','方案计算',currentResult()?'已完成':rangeLabel(),!!currentResult()],['result','结果分析',currentResult()?'方案已就绪':'等待结果',!!currentResult()]];
   const oldChooseVersion=P.chooseVersion;
   P.chooseVersion=id=>{
     if(s.busy||isAutoRunning())return;const version=s.versions.find(item=>item.id===id);if(!version)return;

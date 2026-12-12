@@ -37,18 +37,18 @@
     const title = titles.get(report.taskId) || '调度场景';
     const dialog = P.el('dialog');
     P.el('dialog-content').innerHTML = '<section id="file16-platform-report" class="file16-agent-panel">' +
-      '<div class="card-head"><h3>' + P.h(title) + ' · 校核报告</h3>' +
+      '<div class="card-head"><h3>' + P.h(title) + ' · 建模与求解评测报告</h3>' +
       '<button type="button" class="btn small" data-action="close-dialog">关闭</button></div>' +
-      '<p>' + P.h(new Date(report.startedAt).toLocaleString()) +
+      '<p>被测对象为<strong>运行方式智能调整平台 V1.0</strong>。</p><p>' + P.h(new Date(report.startedAt).toLocaleString()) +
       (report.modelVersion ? ' · 模型 ' + P.h(report.modelVersion) : '') + '</p>' +
-      section('model', '建模规格', report.model, titles) + section('solve', '本次求解结果', report.solve, titles) +
+      section('model', '需求理解与动态建模', report.model, titles) + section('solve', '方案求解与结果指标', report.solve, titles) +
       (report.receipt ? section('receipt', '外部回执数值对照', report.receipt, titles) : '') +
       (requests.has(report) && (['Q1','Q2'].includes(report.taskId) || P.file16AssessmentParts(report.taskId)) ?
         '<details><summary>使用外部求解结果</summary><p>下载本次模型请求，交给求解服务后，在本页选择返回的 JSON 文件核对数值。</p>' +
         '<div class="file16-test-actions"><button type="button" class="btn small" data-action="file16-export-request">下载本次求解请求</button>' +
         '<label>选择求解回执 <input type="file" id="file16-solver-receipt" accept=".json,application/json"></label></div></details>' : '') +
-      '<div class="file16-test-actions"><button type="button" class="btn" data-action="file16-export-report">下载校核报告</button>' +
-      '<button type="button" class="btn" data-action="file16-agent-open">返回场景选择</button></div></section>';
+      '<div class="file16-test-actions"><button type="button" class="btn" data-action="file16-export-report">下载本次能力评测报告</button>' +
+      '<button type="button" class="btn" data-action="file16-agent-open">返回建模与求解评测</button></div></section>';
     if (!dialog.open) dialog.showModal();
   }
 
@@ -59,37 +59,45 @@
     const report = {taskId:task.id, evaluationId:id, startedAt:new Date().toISOString(), prompt:task.prompt,
       model:incomplete('尚未取得本次编译模型。'), solve:incomplete('尚未取得本次计算结果。')};
     const state = P.state;
-    let compiled, cancelled = false;
+    let compiled, revision, taskId, cancelled = false;
+    const isCurrent = () => state.revision === revision && state.task.id === taskId;
     active = report;
     try {
       P.el('dialog').close();
       P.dispatch.fillRequest(task.prompt, 'single');
-      const result = await P.dispatch.autoDispatch(task.prompt, {
-        id,
-        onCompiled(draft, current, version) {
-          compiled = current;
-          report.modelVersion = version;
-          report.specHash = current.spec_hash;
+      const dispatch = P.dispatch.autoDispatch(task.prompt);
+      revision = state.revision;
+      taskId = state.task.id;
+      let result;
+      try {
+        result = await dispatch;
+      } finally {
+        // A solver failure may still leave a valid model from this dispatch.
+        if (isCurrent() && state.compiled) {
+          compiled = state.compiled;
+          report.modelVersion = state.active;
+          report.specHash = compiled.spec_hash;
+          report.model = P.file16ModelCheck(task.id, state.draft, compiled);
+          // This identifier binds a separately exported file to its research report.
           requests.set(report, {...P.dispatch.solverRequest(), evaluation_id:id});
-          report.model = P.file16ModelCheck(task.id, draft, current);
           if (task.sourceIds) report.model.scope = '本次编译将全部调度条件应用于同一断面，逐项核对模型参数、约束与方程。';
-          else if (current.spec?.benchmark) report.model.scope = '平台按场景匹配内置调度模型，逐项核对编译输出与调度需求及其约定条件。';
+          else if (compiled.spec?.benchmark) report.model.scope = '平台按场景匹配内置调度模型，逐项核对编译输出与调度需求及其约定条件。';
         }
-      });
+      }
+      if (!compiled || result !== P.dispatch.currentResult()) throw Error('调度任务已更新，无法核对此次输出。');
       report.solve = await P.file16SolveCheck(task.id, result, compiled,
-        {modelVersion:report.modelVersion, evaluationId:id});
-      if (!result && ['Q1','Q2'].includes(task.id)) report.solve.scope = '本次未连接求解服务，可在下方导入本次求解回执，或在本地服务版连接求解器后重新校核。';
+        {modelVersion:report.modelVersion});
       report.computationId = result?.computation_id || null;
     } catch (error) {
       cancelled = error.name === 'AbortError';
       const message = cancelled ? '用户已停止本次校核。' : error.message || '校核执行中断。';
       if (!compiled) report.model = incomplete(message);
-      report.solve = incomplete(message, error.name === 'EvaluationReceiptError' ? 'fail' : 'unavailable');
+      report.solve = incomplete(message);
     } finally {
       active = null;
       reports.set(task.id, report);
     }
-    if (!cancelled && (!compiled || state.compiled === compiled) && !state.busy) show(report);
+    if (!cancelled && isCurrent() && state.compiled === (compiled || null) && !state.busy) show(report);
     return report;
   }
 

@@ -58,10 +58,10 @@
         '</span><span class="file16-verdict is-' + tone + '">' + h(text) + '</span></button>');
     }
     const stats = [[rows.length,'调度场景'],[counts.pass,'通过'],[counts.timeout,'运行超时'],[counts.fail,'数值未通过']];
-    return '<section id="file16-archive-overview" class="file16-archive-overview"><h4>离线 Agent 评测结果</h4>' +
+    return '<section id="file16-archive-overview" class="file16-archive-overview"><h4>外部对照 · 晓涵 Agent 离线运行归档</h4>' +
       '<p class="file16-source">' + h(history.model) + ' · 共 ' + attempts + ' 次运行 · 来源 <span>' + h(history.archive) + '</span></p>' +
       '<dl class="file16-archive-counts">' + stats.map(([value,label])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('') + '</dl>' +
-      '<h4>按场景查看结果</h4><div class="file16-archive-list" role="group" aria-label="场景归档结论">' + rows.join('') + '</div></section>';
+      '<h4>按场景查看归档结果</h4><div class="file16-archive-list" role="group" aria-label="场景归档结论">' + rows.join('') + '</div></section>';
   }
 
   function comparisonHTML(entry) {
@@ -90,7 +90,7 @@
         (attempt.initialBatchReportedPass === false && attempt.passed ? '<p>初版批次汇总记为未通过，归档复核记为通过。</p>' : '') +
         (attempt.failedChecks.length ? '<p>未通过项：' + h(attempt.failedChecks.join('、')) + '</p>' : '') + '</li>';
     }).join('');
-    return '<details class="file16-history" open><summary>历史 Agent 校核记录（' + entry.attempts.length + ' 次）</summary>' +
+    return '<details class="file16-history" open><summary>本场景的离线运行记录（' + entry.attempts.length + ' 次）</summary>' +
       '<p>最终归档结论 · <strong>' + h(conclusion(entry).text) + '</strong></p>' + comparisonHTML(entry) +
       '<p>各批次运行记录（北京时间）</p><ol>' + rows + '</ol></details>';
   }
@@ -108,14 +108,14 @@
     const scroll = content.querySelector?.('.file16-archive-list')?.scrollTop || 0;
     content.innerHTML = '<section class="file16-agent-panel file16-assessment"><div class="card-head"><h3>建模与求解评测</h3>' +
       '<button type="button" class="btn small" data-action="close-dialog">关闭</button></div>' +
-      '<div class="file16-assessment-columns">' + archiveOverview(titles) + '<section class="file16-selected-assessment" id="file16-selected-assessment" tabindex="-1">' +
-      '<label for="file16-agent-task">选择调度场景</label><select id="file16-agent-task">' + options + '</select>' +
+      '<p>被测对象为<strong>运行方式智能调整平台 V1.0</strong>。评测人员提交的需求进入平台的日常调度流程。晓涵评测 Agent 是可选的外部评测方，其独立运行记录可用于对照。</p><div class="file16-assessment-columns">' + archiveOverview(titles) + '<section class="file16-selected-assessment" id="file16-selected-assessment" tabindex="-1">' +
+      '<label for="file16-agent-task">本次能力评测场景</label><select id="file16-agent-task">' + options + '</select>' +
       '<blockquote>' + h(selected.prompt) + '</blockquote>' +
       '<div class="file16-test-actions"><button type="button" class="btn primary file16-start-assessment" data-action="file16-agent-evaluate">开始本次评测</button>' +
       '<button type="button" class="btn" data-action="file16-agent-fill">填入需求（单断面）</button>' +
-      (P.file16PlatformTest.last(selected.id) ? '<button type="button" class="btn" data-action="file16-agent-last">查看本次会话的校核报告</button>' : '') + '</div>' +
-      '<p>本次评测检查当前工作台生成的模型，连接求解服务后可核查本次计算回执。</p>' + historyHTML(selected.id) +
-      (selected.sourceIds ? '' : '<details><summary>晓涵 Agent 独立运行</summary><div class="file16-agent-current"><p id="file16-agent-status" role="status"></p>' +
+      (P.file16PlatformTest.last(selected.id) ? '<button type="button" class="btn" data-action="file16-agent-last">查看本次会话的平台能力评测报告</button>' : '') + '</div>' +
+      '<p>开始评测后，平台识别本场景的调度需求，核对模型中的设备、参数与约束。取得本次求解回执后，可按场景核对设备决策和运行指标。</p>' + historyHTML(selected.id) +
+      (selected.sourceIds ? '' : '<details><summary>外部对照 · 晓涵 Agent 独立运行</summary><div class="file16-agent-current"><p id="file16-agent-status" role="status"></p>' +
       '<button type="button" id="file16-agent-run" class="btn" data-action="file16-agent-run">运行晓涵 Agent</button></div></details>') + '</section></div></section>';
     const list = content.querySelector?.('.file16-archive-list');
     if (list) list.scrollTop = scroll;
@@ -205,7 +205,7 @@
     const version = ++generation;
     if (window.location?.protocol !== 'file:') restoreRuns();
     open = true;
-    service = {available:false, message:'正在检查 Agent 服务。'};
+    service = {available:false, message:'正在检查晓涵 Agent 独立运行服务。'};
     renderTask();
     if (!dialog.open) dialog.showModal();
     updateStatus();
@@ -215,10 +215,10 @@
       try {
         const response = await P.api(endpoint + '/status', undefined, 10000);
         if (version !== generation) return;
-        service = {available:response?.available === true, message:response?.message || (response?.available ? '可运行所选场景的校核。' : '当前服务尚未配置 Agent。')};
+        service = {available:response?.available === true, message:response?.message || (response?.available ? '可提交所选场景供晓涵 Agent 独立运行。' : '当前服务尚未配置晓涵 Agent。')};
       } catch (error) {
         if (version !== generation) return;
-        service = {available:false, message:'此站点的 Agent 服务暂不可用。' + error.message};
+        service = {available:false, message:'晓涵 Agent 独立运行服务暂不可用。' + error.message};
       }
     }
     updateStatus();

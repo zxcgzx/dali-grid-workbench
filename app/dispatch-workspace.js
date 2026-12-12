@@ -60,7 +60,7 @@
     if (!shown.length && s.prompt && s.draft) shown.push({role: 'user', text: s.prompt});
     return shown.map((message, index) => {
       const user = message.role === 'user';
-      return '<article class="dw-message ' + (user ? 'is-user' : 'is-assistant') + (animate ? '' : ' dw-history-message') + '"' + (animate ? ' style="--dw-order:' + Math.min(index, 6) + '"' : '') + '><div class="dw-message-label"><span class="dw-message-avatar">' + (user ? icon('message') : icon('spark')) + '</span><strong>' + (user ? '调度需求' : '建模助手') + '</strong></div><p>' + numericText(message.text || '') + '</p></article>';
+      return '<article class="dw-message ' + (user ? 'is-user' : 'is-assistant') + (animate ? '' : ' dw-history-message') + '"' + (animate ? ' style="--dw-order:' + Math.min(index, 6) + '"' : '') + '><div class="dw-message-label"><span class="dw-message-avatar">' + (user ? icon('message') : icon('spark')) + '</span><strong>' + (user ? '调度需求' : '调度智能体') + '</strong></div><p>' + numericText(message.text || '') + '</p></article>';
     }).join('');
   }
   function historyHTML() {
@@ -238,7 +238,7 @@
     const sections = [['L-Bas','设备参数调整'],['L-Pro','调度运行方式']].map(([level,label]) =>
       '<section class="dw-scenario-group"><h3>'+label+' <small>'+level+'</small></h3><div class="dw-scenario-cards">'+
       cases.filter(item => item.level === level).map(scenarioCard).join('')+'</div></section>').join('');
-    return '<section class="dw-scenario-library"><header class="section-head"><div><h2>常用调度场景</h2><p>选择模板填入需求对话，可继续修改设备、参数和运行条件。</p></div></header>'+sections+'</section>';
+    return '<section class="dw-scenario-library"><header class="section-head"><div><h2>常用调度场景</h2><p>点击“使用模板”将调度需求填入输入框。可修改设备、参数和运行条件，再启动调度。</p></div></header>'+sections+'</section>';
   }
   function composerActionsHTML() {
     const busy=isBusy();
@@ -282,12 +282,10 @@
     const summary = D.summary?.() || {};
     const messages = messagesHTML({compact:!!s.draft});
     const snapshot=streamSnapshot(), streaming=snapshot.isActive;
-    const intro = '<div class="dw-intro"><span class="dw-intro-icon">' + icon('spark') + '</span><h2>用一句话，描述调度需求</h2><p>场景、设备与建模级别自动识别。</p></div>';
+    const intro = '<div class="dw-intro"><span class="dw-intro-icon">' + icon('spark') + '</span><h2>向电力调度智能体描述需求</h2><p>用自然语言说明设备和运行要求，智能体将建立模型、计算方案并分析结果。</p></div>';
     const retained = snapshot.status==='complete' && snapshot.kind==='analyze' && !!s.draft;
     const conversation = streaming || retained ? requestStreamHTML(snapshot) : '<section>'+(messages || intro)+(s.draft ? coreConditionsHTML() : '')+'</section>';
-    const assessmentEntry='<button type="button" class="file16-assessment-entry" data-action="file16-agent-open" aria-haspopup="dialog"'+
-      (isBusy()?' disabled':'')+'>'+icon('check')+'建模与求解评测</button>';
-    const left = panelHTML('需求对话', (!streaming ? historyHTML() : '') + '<div id="dispatch-request-stream">'+conversation+'</div>' + (!streaming ? examplesHTML() : ''), {icon:'message', id:'dispatch-conversation', className:'dw-conversation-panel', tools:streaming||(s.busy&&D.state.status==='analyzing') ? '<span class="dw-pill is-working">正在识别</span>' : assessmentEntry});
+    const left = panelHTML('需求对话', (!streaming ? historyHTML() : '') + '<div id="dispatch-request-stream">'+conversation+'</div>' + (!streaming ? examplesHTML() : ''), {icon:'message', id:'dispatch-conversation', className:'dw-conversation-panel', tools:streaming||(s.busy&&D.state.status==='analyzing') ? '<span class="dw-pill is-working">正在识别</span>' : ''});
     const homeView = ['map','summary'].includes(D.state.requestView) ? D.state.requestView : s.draft ? 'summary' : 'map';
     const homeTabs = '<div class="dw-home-tabs" role="group" aria-label="首页右侧视图">' + [['map','大理地图'],['summary','需求摘要']].map(([id,label])=>'<button type="button" data-dispatch-home-view="'+id+'" aria-pressed="'+(homeView===id)+'"'+(isBusy()?' disabled':'')+'>'+label+'</button>').join('') + '</div>';
     const map = homeView==='map' ? '<div class="dw-home-map" aria-label="大理州县区概览"><div class="dw-home-map-heading"><strong>大理白族自治州</strong><span>区域概览</span></div><div class="dw-home-map-canvas">'+homeMapHTML()+'</div></div>' : '';

@@ -221,7 +221,11 @@
     checks.push(exact('模型指纹', result.spec_hash, compiled?.spec_hash));
     checks.push(exact('模型版本', result.model_version, modelVersion));
     if (source === 'live' || source === 'receipt') {
-      checks.push(exact('本次测试编号', result.evaluation_id, evaluationId));
+      // A current workbench result is the accepted return of the ordinary dispatch.
+      // Separate receipts still have to match the identifier on the exported request.
+      if (source === 'receipt' || evaluationId !== undefined || result !== P.dispatch?.currentResult?.()) {
+        checks.push(exact('本次测试编号', result.evaluation_id, evaluationId));
+      }
       const runId = typeof result.computation_id === 'string' && result.computation_id.trim();
       checks.push(check('求解任务编号', runId ? 'pass' : 'unavailable', runId || '未返回', '服务生成的本次任务编号'));
       const solver = typeof result.executed_solver === 'string' && result.executed_solver.trim();

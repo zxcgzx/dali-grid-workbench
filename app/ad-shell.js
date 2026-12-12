@@ -27,7 +27,7 @@ spark:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/
 const icon=name=>'<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(shapes[name]||shapes.grid)+'</svg>';
 P.adIcon=icon;
 const primary=[
-{id:'modeling',label:'调度工作台',icon:'model',page:'request',hint:'需求与模型'},
+{id:'modeling',label:'电力调度智能体',icon:'model',page:'request',hint:'调度工作台 · 需求理解与建模'},
 {id:'scenarios',label:'常用调度场景',icon:'list',page:'scenarios',hint:'调度需求模板'},
 {id:'map',label:'结果分析',icon:'map',page:'result',tab:'benchmark',hint:'运行指标 · 电气拓扑 · 大理地图'},
 {id:'nodes',label:'节点与测点',icon:'nodes',page:'data',tab:'mapping',hint:'坐标 · 测点 · 映射'}];
@@ -45,14 +45,13 @@ const extra=[
 {id:'snapshot',label:'断面数据',icon:'nodes',page:'data',tab:'snapshot'},
 {id:'quality',label:'数据质量',icon:'check',page:'data',tab:'quality'},
 {id:'theme',label:'主题设置',icon:'sliders',page:'data',tab:'theme'},
-{id:'evaluation',label:'批量分级校核',icon:'check',page:'data',tab:'evaluation'},
 {id:'features',label:'功能清单',icon:'list',page:'data',tab:'features'},
 {id:'decomposition',label:'聚合与分解',icon:'sliders',page:'model',tab:'decomposition'}];
 const routes=[...primary,...secondary,...extra],modelingPages=new Set(['request','model','math','check','solve','model-config','system-data']);
 let auxiliaryOpen=false,collapsed=false,focused=false,mobileOpen=false,lastNavRoute=null;
 try{collapsed=localStorage.getItem('ad-sidebar-collapsed')==='true';}catch{}
 P.nav.push(['documents','使用说明','']);
-Object.assign(P.titles,{result:'运行结果',model:'智能建模',documents:'使用说明'});
+Object.assign(P.titles,{result:'运行结果',model:'动态建模',documents:'使用说明'});
 s.page='request';s.tabs.model='studio';
 function selectedRoute(){
 if(s.page==='model'&&['versions','decomposition'].includes(s.tabs.model))return s.tabs.model;
@@ -74,8 +73,8 @@ const c=P.el('ad-collapse');c.innerHTML=icon(collapsed?'expand':'collapse');c.ti
 const f=P.el('ad-focus-toggle');f.innerHTML=icon(focused?'unfocus':'focus');f.title=focused?'退出专注模式':'进入专注模式';f.setAttribute('aria-label',f.title);f.setAttribute('aria-pressed',String(focused));P.el('ad-mobile-menu').setAttribute('aria-expanded',String(mobileOpen));
 }
 function route(id){const r=routes.find(x=>x.id===id);if(!r||s.busy||P.dispatch?.isAutoRunning?.())return;mobileOpen=false;setShellState();P.go(r.page,r.tab);const d=P.el('ad-command-dialog');if(d.open)d.close();P.el('main')?.focus?.({preventScroll:true});}
-P.views.documents=function(){return '<div class="section-head"><h2>V1.0 使用说明</h2>'+P.btn('下载说明','ad-download-guide')+'</div><div class="grid two">'+P.card('完成一个调度任务','<ol class="ad-doc-list"><li>选择单断面或4小时，输入需求；也可从常用调度场景填入模板后修改。</li><li>生成动态模型，查看逐段输出的条件和数学公式；需要时停止生成或继续补充。</li><li>进入方案计算，查看进度与运行条件检查。</li><li>结果自动显示，可查看最低电压、出力、拓扑与大理地图。</li></ol><button class="btn primary" data-ad-route="modeling">开始调度任务</button>')+P.card('在线审阅','<p>通过专用审阅链接打开网站即可批注，无需邮箱登录。管理员在批注面板生成老师的审阅链接；请使用“复制审阅链接”按钮分享。</p><p>老师提交后，在“全部页面”中查看“待修改”或“全部”，点击“定位”回到对应位置。</p>')+'</div><div class="grid two mt">'+P.card('母线名称','<p>当前保留母线编号。拿到实际名称后，可在“节点与测点”导入对应表，统一用于自然语言输入和结果展示。</p>'+P.btn('母线名称对应表','dispatch-bus-names'))+P.card('计算范围与结果','<p>单断面与4小时（16时段）可按任务选择。既有单断面业务和4小时运行计划分别匹配对应数据；修改条件或范围后，需要相应的新模型与计算结果。</p><p>新的优化计算通过MATLAB + COPT计算服务完成。</p><button class="btn" data-ad-route="services">计算服务</button>')+'</div>';};
-P.actions['ad-download-guide']=()=>P.download('V1.0-工作台使用说明.md',"# 运行方式智能调整平台 V1.0\n\n## 四步流程\n需求输入 → 动态建模 → 方案计算 → 结果分析。\n\n先选择单断面或4小时（16个15分钟时段）。填写需求，或在常用调度场景中选择模板。手动调度时，依次点击当前带手指提示的“下一步”，完成需求识别、建模、计算并打开结果分析。\n\n## 动态建模\n系统显示理解需求、整理条件和生成模型等工作状态，业务条件逐段输出，完整公式成块排版。可以停止未完成的生成；停止后的模型不能直接用于计算。建模展示进度和计算服务进度分别处理。\n\n## 计算范围\n单断面使用对应业务模型。4小时运行计划保留正常方式、876号线路退出、192号机组退出三种方式各16个时段，可逐时段查看结果。单断面场景和4小时运行计划分别使用对应的设备映射、目标定义和运行记录。\n\n将单断面需求改为4小时或变更约束后，平台生成新的模型请求，需提供对应的时序数据并重新计算。\n\n## 审阅\n管理员生成独立审阅链接，用页面内复制按钮分享。老师无需邮箱登录。在批注面板选择全部页面查看意见，定位后处理并标记已解决。\n\n## 母线名称\n通过节点与测点中的母线名称对应表导入id/name或bus_id/name记录。未提供名称的母线继续显示编号；重名时输入具体编号。名称映射保存在当前浏览器。\n",'text/markdown');
+P.views.documents=function(){return '<div class="section-head"><h2>V1.0 使用说明</h2>'+P.btn('下载说明','ad-download-guide')+'</div><div class="grid two">'+P.card('完成一个调度任务','<ol class="ad-doc-list"><li>选择单断面或4小时，用自然语言向调度智能体说明需求，也可从常用调度场景填入模板后修改。</li><li>生成动态模型，查看逐段输出的条件和数学公式；需要时停止生成或继续补充。</li><li>进入方案计算，查看进度与运行条件检查。</li><li>结果自动显示，可查看最低电压、出力、拓扑与大理地图。</li></ol><button class="btn primary" data-ad-route="modeling">开始调度任务</button>')+P.card('在线审阅','<p>通过专用审阅链接打开网站即可批注，无需邮箱登录。管理员在批注面板生成审阅链接；请使用“复制审阅链接”按钮分享。</p><p>审阅人提交后，在“全部页面”中查看“待修改”或“全部”，点击“定位”回到对应位置。</p>')+'</div><div class="grid two mt">'+P.card('母线名称','<p>当前保留母线编号。拿到实际名称后，可在“节点与测点”导入对应表，统一用于自然语言输入和结果展示。</p>'+P.btn('母线名称对应表','dispatch-bus-names'))+P.card('计算范围与结果','<p>单断面与4小时（16时段）可按任务选择。既有单断面业务和4小时运行计划分别匹配对应数据；修改条件或范围后，需要相应的新模型与计算结果。</p><p>新的优化计算通过MATLAB + COPT计算服务完成。</p><button class="btn" data-ad-route="services">计算服务</button>')+'</div>';};
+P.actions['ad-download-guide']=()=>P.download('V1.0-工作台使用说明.md',"# 运行方式智能调整平台 V1.0\n\n## 四步流程\n需求输入 → 动态建模 → 方案计算 → 结果分析。\n\n先选择单断面或4小时（16个15分钟时段）。向电力调度智能体描述需求，或在常用调度场景中选择模板。手动调度时，依次点击当前带手指提示的“下一步”，完成需求识别、建模、计算并打开结果分析。\n\n## 动态建模\n系统显示理解需求、整理条件和生成模型等工作状态，业务条件逐段输出，完整公式成块排版。可以停止未完成的生成；停止后的模型不能直接用于计算。建模展示进度和计算服务进度分别处理。\n\n## 计算范围\n单断面使用对应业务模型。4小时运行计划保留正常方式、876号线路退出、192号机组退出三种方式各16个时段，可逐时段查看结果。单断面场景和4小时运行计划分别使用对应的设备映射、目标定义和运行记录。\n\n将单断面需求改为4小时或变更约束后，平台生成新的模型请求，需提供对应的时序数据并重新计算。\n\n## 审阅\n管理员生成独立审阅链接，用页面内复制按钮分享。审阅人无需邮箱登录。在批注面板选择全部页面查看意见，定位后处理并标记已解决。\n\n## 母线名称\n通过节点与测点中的母线名称对应表导入id/name或bus_id/name记录。未提供名称的母线继续显示编号；重名时输入具体编号。名称映射保存在当前浏览器。\n",'text/markdown');
 
 const baseRender=P.render;
 P.render=function(){baseRender();if(!P.case)return;renderNav();renderTask();renderSteps();const current=routes.find(r=>r.page===s.page&&(!r.tab||r.tab===s.tabs[s.page]))||routes.find(r=>r.id===selectedRoute());P.el('breadcrumb-page').textContent=current?.label||'平台概览';const operatingResult=s.page==='result'&&P.isOperatingResult?.(s.result)&&!s.benchmarkBrowseId;const showFlow=['request','model','solve','result'].includes(s.page)&&!(s.page==='model'&&['versions','decomposition'].includes(s.tabs.model));P.el('steps').hidden=!showFlow;P.el('taskbar').hidden=!(showFlow||operatingResult);document.body.dataset.adPage=s.page;document.body.dataset.adTab=s.tabs[s.page]||'';document.body.classList.toggle('ad-studio',s.page==='model'&&s.tabs.model==='studio');P.el('footer-context').textContent=s.active||'';P.el('view').querySelectorAll('.table-wrap').forEach(el=>{el.tabIndex=0;el.setAttribute('role','region');el.setAttribute('aria-label',(el.closest('.card')?.querySelector('h3')?.textContent||'数据表')+'，可滚动查看');});if(s.page==='home'){const t=P.el('view').querySelector('.section-head h2');if(t)t.textContent='运行方式智能调整平台 V1.0';}};

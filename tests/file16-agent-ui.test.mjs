@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {deferred, harness} from '../app/tests/dynamic-harness.mjs';
 
 function setup() {
-  const env = harness({benchmark:true, dispatch:true, manualTimers:true});
+  const env = harness({benchmark:true, dispatch:true, manualTimers:true, research:true});
   const {P, nodes, scope, listeners} = env;
   const el = name => nodes.get('file16-agent-' + name);
   for (const name of ['task','run','status']) {
@@ -20,6 +20,18 @@ function setup() {
   return {...env, el, select, action};
 }
 
+test('operator workspace exposes no assessment entry, mode or report viewer', () => {
+  const {P, scope, nodes} = harness({benchmark:true, dispatch:true});
+  P.render();
+  assert.equal(scope.FILE16_HISTORY, undefined);
+  assert.equal(scope.FILE16_AGENT_TASKS, undefined);
+  assert.equal(P.file16PlatformTest, undefined);
+  assert.equal(Object.keys(P.actions).some(name => name.startsWith('file16-agent-')), false);
+  for (const html of [nodes.get('nav').innerHTML, P.views.request(), P.views['model-config'](), P.views.model(), P.views.scenarios()]) {
+    assert.doesNotMatch(html, /file16-agent-open|批量分级校核|评测|测评|测试模式|题库|作答|参考答案/);
+  }
+});
+
 test('all twenty prompts enter editable single-period drafts and compile the correct model offline', async () => {
   const {P, s, action, select, scope, el, nodes, records} = setup();
   scope.location = {protocol:'file:'};
@@ -27,9 +39,8 @@ test('all twenty prompts enter editable single-period drafts and compile the cor
   assert.equal(tasks.length, 20);
   assert.equal(tasks.filter(task => !task.sourceIds).length, 7);
   assert.equal(new Set(tasks.map(task => task.id)).size, 20);
-  assert.match(P.views.request(), /data-action="file16-agent-open"[^>]*>[\s\S]*?建模与求解评测/);
-  assert.match(P.views['model-config'](), /data-action="file16-agent-open"/);
-  assert.doesNotMatch(P.views.model(), /data-action="file16-agent-open"/);
+  P.render();
+  assert.doesNotMatch(nodes.get('nav').innerHTML, /file16-agent-open|建模与求解评测/);
   const before = records.fetch.length;
   P.dispatch.setRange('4h');
   for (const task of tasks) {
@@ -40,6 +51,8 @@ test('all twenty prompts enter editable single-period drafts and compile the cor
     const html = nodes.get('dialog-content').innerHTML;
     assert.ok(html.includes(P.h(task.prompt)));
     assert.ok(html.includes('开始本次评测'));
+    assert.ok(html.includes('被测对象为<strong>运行方式智能调整平台 V1.0</strong>'));
+    assert.ok(html.includes('外部对照 · 晓涵 Agent 离线运行归档'));
     const visible = html.replace(/<[^>]*>/g, ' ');
     assert.ok(visible.includes(P.benchmark.task(task.id).title));
     assert.doesNotMatch(visible, /\b(?:Q[1-4]|C\d{2}|BAS-(?:LOAD|VOLTAGE|RATING))\b/);
@@ -64,20 +77,62 @@ test('all twenty prompts enter editable single-period drafts and compile the cor
   assert.equal(P.benchmark.match(q2.prompt.replace('428', '429')), null);
 });
 
-test('the technical check without a solver reports this model without loading or presenting a saved answer', async () => {
-  const {P, action, nodes, scope} = setup();
-  scope.location = {protocol:'file:'};
-  assert.match(P.views['model-config'](), /data-action="file16-agent-open"[^>]*>建模与求解评测<\/button>/);
-  let replays = 0;
-  P.workflow.runVerified = async () => { replays++; throw Error('不应载入历史方案'); };
-  await action('open');
-  const report = await action('evaluate');
-  assert.equal(replays, 0);
+test('research observes the same four-stage result and saved-plan provenance as an operator', async () => {
+  for (const [taskId, solverURL] of [['Q1', ''], ['Q1', 'https://solver.example.invalid'], ['C13', '']]) {
+    const operator = harness({benchmark:true, dispatch:true, manualTimers:true});
+    const research = setup();
+    const task = research.scope.FILE16_AGENT_TASKS.find(item => item.id === taskId);
+    for (const env of [operator, research]) {
+      env.P.config.solver = {baseUrl:solverURL};
+      env.P.remote = async () => { throw Error('Unexpected solver call for a saved plan'); };
+    }
+    operator.P.dispatch.fillRequest(task.prompt, 'single');
+    const expected = await operator.P.dispatch.autoDispatch(task.prompt);
+    const dispatch = research.P.dispatch.autoDispatch;
+    const calls = [];
+    research.P.dispatch.autoDispatch = (...args) => { calls.push(args); return dispatch(...args); };
+    const report = await research.P.file16PlatformTest.start(task);
+    const result = research.P.dispatch.currentResult();
+    assert.deepEqual(calls, [[task.prompt]]);
+    assert.equal(research.s.page, 'result');
+    assert.equal(report.model.status, 'pass');
+    assert.equal(report.solve.source, 'recheck');
+    assert.equal(report.solve.status, 'unavailable');
+    assert.equal(result.spec_hash, expected.spec_hash);
+    assert.equal(result.model_version, expected.model_version);
+    assert.equal(result.objective, expected.objective);
+    assert.equal(result.source_origin, expected.source_origin);
+    assert.equal(result.solver_executed_now, false);
+    assert.deepEqual(JSON.parse(JSON.stringify(result.periods)), JSON.parse(JSON.stringify(expected.periods)));
+    const html = research.nodes.get('dialog-content').innerHTML;
+    assert.match(html, /需求理解与动态建模 · 通过/);
+    assert.match(html, /方案求解与结果指标 · 未验证/);
+  }
+});
+
+test('ordinary and research submissions send the same solver request and reject the same invalid result', async () => {
+  const operator = harness({benchmark:true, dispatch:true, manualTimers:true});
+  const research = setup();
+  const task = research.scope.FILE16_AGENT_TASKS.find(item => item.id === 'C13');
+  const payloads = [];
+  for (const env of [operator, research]) {
+    env.P.config.solver = {baseUrl:'https://solver.example.invalid'};
+    env.P.remote = async (service, payload) => {
+      assert.equal(service, 'solver');
+      payloads.push(JSON.parse(JSON.stringify(payload)));
+      return {spec_hash:'stale-hash'};
+    };
+  }
+  operator.P.dispatch.fillRequest(task.prompt, 'single');
+  await assert.rejects(operator.P.dispatch.autoDispatch(task.prompt), /与当前模型不一致/);
+  const report = await research.P.file16PlatformTest.start(task);
+  assert.equal(payloads.length, 2);
+  assert.deepEqual(payloads[1], payloads[0]);
+  assert.equal(Object.hasOwn(payloads[0], 'evaluation_id'), false);
+  assert.match(report.solve.scope, /与当前模型不一致/);
   assert.equal(report.model.status, 'pass');
   assert.equal(report.solve.status, 'unavailable');
-  assert.match(report.solve.scope, /未连接求解服务/);
-  assert.match(nodes.get('dialog-content').innerHTML, /新能源大发与线路重载消除 · 校核报告/);
-  assert.equal(P.dispatch.currentResult(), null);
+  assert.equal(research.P.dispatch.currentResult(), null);
 });
 
 test('archive details identify their source and retain batch timing, disagreements and timeouts', async () => {
@@ -85,7 +140,7 @@ test('archive details identify their source and retain batch timing, disagreemen
   scope.location = {protocol:'file:'};
   await action('open');
   const content = nodes.get('dialog-content');
-  assert.match(content.innerHTML, /历史 Agent 校核记录（3 次）/);
+  assert.match(content.innerHTML, /本场景的离线运行记录（3 次）/);
   assert.ok(content.innerHTML.includes(P.h(scope.FILE16_HISTORY.archive)));
   assert.ok(content.innerHTML.includes(P.h(scope.FILE16_HISTORY.model)));
   assert.match(content.innerHTML, /初次运行 · 批次时间/);

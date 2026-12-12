@@ -125,12 +125,14 @@
   },
   {
     "module": "M8 测评模式",
+    "audience": "research",
     "name": "批量指令导入、判级准确率、异常项与报告",
     "status": "已实现",
     "page": "data"
   },
   {
     "module": "M8 测评模式",
+    "audience": "research",
     "name": "第三方测试口径和人工基准答案",
     "status": "接口预留",
     "page": "data"

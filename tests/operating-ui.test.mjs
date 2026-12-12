@@ -86,3 +86,26 @@ test('runtime navigation and main views contain no removed module or placeholder
     assert.doesNotMatch(P.views[name](),/风险协商|风险评估与协商|data-target="risk"|\bdemo\b|单断面演示模式/i);
   }
 });
+
+test('retired classification tab falls back to dispatch data and its research actions stay unbound',async()=>{
+  const {P,s,records}=harness({benchmark:true});
+  P.go('data','evaluation');
+  const markup=P.views.data();
+  assert.equal(s.tabs.data,'snapshot');
+  assert.match(markup,/905断面/);
+  assert.doesNotMatch(markup,/批量分级校核|data-tab="evaluation"|data-action="run-evaluation"/);
+  for(const action of ['eval-scenarios','import-evaluation','run-evaluation','export-evaluation']){
+    assert.equal(P.actions[action],undefined);
+    assert.equal(typeof P.classificationResearch.actions[action],'function');
+  }
+  P.go('data','features');
+  assert.doesNotMatch(P.views.data(),/测评模式|批量指令导入|人工基准答案|参考答案|业务题目/);
+  P.actions['export-features']();
+  const published=records.downloads.at(-1).value;
+  assert.ok(published.length>0);
+  assert.doesNotMatch(JSON.stringify(published),/测评模式|批量指令导入|人工基准答案|参考答案|业务题目/);
+
+  const task=P.benchmark.task('Q1');
+  const report=await P.api('/api/evaluate',{cases:[{id:task.id,prompt:task.prompt,expected_level:task.level}]});
+  assert.equal(report.rows[0].correct,true);
+});

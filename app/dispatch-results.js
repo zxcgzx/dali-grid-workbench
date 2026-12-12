@@ -211,11 +211,7 @@
         return '<li class="dr-stage is-' + status + (stage.tone === 'warn' ? ' has-warning' : '') + '" data-dispatch-stage="' + h(stage.id || String(index)) + '"><span class="dr-stage-mark">' + (status === 'done' ? icon('check') : status === 'error' ? icon('alert') : '<span>' + (index + 1) + '</span>') + '</span><div><div class="dr-stage-title"><strong>' + h(stage.label) + '</strong><span>' + ({pending:'待处理',running:'进行中',done:'已完成',error:'需处理'}[status]) + '</span></div>' + (solve?'<p data-solve-narration="'+h(stage.id)+'">'+numericText(stage.narration||'')+'</p>':'') + (stage.detail && (status === 'error' || stage.tone === 'warn') ? '<p>' + numericText(stage.detail) + '</p>' : '') + '</div></li>';
       }).join('') + '</ol>' +
       ((D.state.error || state.failed) ? '<div class="dr-error" role="alert">' + icon('alert') + '<p>' + h(D.state.error || D.state.progress?.error || '请处理当前提示后重新运行。') + '</p></div>' : '') +
-      (result?.solver_executed_now === false ? '<div class="dr-run-kind">' + (result.result_kind === 'combination_recalculation'
-        ? '当前调度方案采用 ' + h(result.solver) + ' 预先计算的固定拓扑交流可行方案，本次已复核。'
-        : result.source_origin === 'calculated_parameter_plan' ? '本次复核已保存的固定拓扑交流参数调整结果。'
-        : result.source_origin === 'attachment_reference' ? '本次复核 File16 历史运行记录中的 COPT 代理求解及 MATPOWER 交流校核结果。'
-        : '本次完成运行方案与当前模型的一致性复核。') + '</div>' : '');
+      (result ? '<div class="dr-run-kind">' + h(P.resultSourceDescription(result)) + '</div>' : '');
     const action = solve ? '' : result ? button('调整模型','dispatch-back-model') : button('返回建模','dispatch-back-model');
     return '<section class="dw-panel dr-process-panel"><header class="dw-panel-head"><div class="dw-panel-title">' + icon('wait') + '<h3>计算过程</h3></div>' + pill(D.rangeLabel()) + '</header><div class="dw-panel-body dr-process-body">' + body + '</div><footer class="dw-panel-footer dr-panel-footer">' + (result && state.done ? '<span class="dr-ready">' + icon('check') + '方案已就绪</span>' : '<span>' + h(s().compiled ? '当前模型 ' + (s().active || '') : '尚未生成模型') + '</span>') + action + '</footer></section>';
   }

@@ -65,6 +65,18 @@ test('Q1 and Q2 complete mock service outputs pass the scoped numerical comparis
   }
 });
 
+test('an ordinary current solver output needs no research identifier and a detached copy cannot claim that provenance', async t => {
+  const result = fixture('Q2');
+  delete result.evaluation_id;
+  P.dispatch = {currentResult:() => result};
+  t.after(() => { delete P.dispatch; });
+  const check = value => P.file16SolveCheck('Q2', value, compiled, {modelVersion:context.modelVersion});
+  assert.equal((await check(result)).status, 'pass');
+  assert.equal((await check(structuredClone(result))).status, 'unavailable');
+  delete result.computation_id;
+  assert.equal((await check(result)).status, 'unavailable');
+});
+
 test('the displayed archive is compared quantitatively and never passes a live solve', async () => {
   const result = fixture('Q1');
   result.origin='verified'; result.solver_executed_now=false; result.reference_status='optimal';

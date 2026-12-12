@@ -79,7 +79,23 @@ P.period=()=>P.state.result?.periods?.[P.state.period]||null;
 P.measurements=()=>{const s=P.state,p=P.period();if(s.mapState==='raw'||!p)return {vm:P.case.buses.map(x=>x.vm),pg:P.case.generators.map(x=>x.pg),pf:P.case.branches.map(x=>x.pf),qf:P.case.branches.map(x=>x.qf),pt:P.case.branches.map(x=>x.pt),qt:P.case.branches.map(x=>x.qt)};return p[s.mapState]||{};};
 P.isOpen=id=>{if(!P.state.result||P.state.mapState==='raw')return false;const p=P.period();if(P.state.mapState==='before')return p?.before?.branch_status?.[P.branchIndex[id]]===0;return p?.open_branches?.includes(id)||false;};
 P.rawOrResultLabel=()=>!P.state.result||P.state.mapState==='raw'?'原始断面':P.isOperatingResult?.(P.state.result)?'运行状态':P.state.mapState==='before'?'调整前':'调整后';
-P.originText=r=>({archive:'运行方案',imported:'导入结果',computed:'本次计算',external:'API计算结果',verified:'已验证方案'}[r?.origin]||'原始断面');
+P.originText=r=>({archive:'历史运行计划',imported:'导入文件中的计算结果',computed:'本次计算',external:'外部求解服务返回结果',verified:'已验证方案'}[r?.origin]||(r?'结果来源未记录':'原始断面'));
+P.resultSourceDescription=r=>{
+  if(r?.origin==='verified'){
+    const method=r.result_kind==='combination_recalculation'?r.solver+' 预先计算的固定拓扑交流可行方案':
+      r.source_origin==='calculated_parameter_plan'?'已保存的固定拓扑交流参数调整方案':
+      r.source_origin==='attachment_reference'?'File16 历史记录中的 COPT 代理求解及 MATPOWER 交流校核结果':'已保存的运行方案';
+    return method+'。本次执行方案数据与约束复核。';
+  }
+  if(r?.origin==='archive' && r.horizon_verification?.scope==='source_integrity_and_state_consistency'){
+    return '历史运行计划。本次核对了原计划的数据完整性与运行状态一致性。';
+  }
+  if(r?.origin==='external'){
+    if(r.solver_executed_now===true)return '外部求解服务已返回本次求解的执行记录。';
+    if(r.solver_executed_now===false)return '外部求解服务返回已有计算结果。';
+  }
+  return P.originText(r);
+};
 P.metrics=()=>{const p=P.period(),after=p?.after,before=p?.before;const vv=p?(after?.vm||null):P.case.buses.map(x=>x.vm);const abs=vv?.length?vv.reduce((a,v)=>a+Math.abs(v-1),0)/vv.length:null;const limits=P.resultVoltageLimits?.('after');const high=vv?.filter((v,i)=>v>(limits?.vmax?.[i]??P.case.buses[i].vmax)+1e-6).length;const low=vv?.filter((v,i)=>v<(limits?.vmin?.[i]??P.case.buses[i].vmin)-1e-6).length;return {voltageDeviation:abs,high,low,vmMin:vv?.length?Math.min(...vv):null,vmMax:vv?.length?Math.max(...vv):null,pg:p?(after?.pg?.reduce((a,b)=>a+b,0)??null):P.case.summary.pg_mw,pgBefore:before?.pg?.reduce((a,b)=>a+b,0)??null,n1:p?.n1_after||null};};
 P.saveWork=()=>{const s=P.state,x={schema_version:'workspace.6',data_sha256:P.case.sha256,task:s.task,prompt:s.prompt,draft:s.draft,versions:s.versions,active:s.active,coordinates:s.coordinates,audit:s.audit,reward:s.reward};localStorage.setItem('platform-a-workspace-v6',JSON.stringify(x));P.log('保存工作包');return x;};
 P.restoreWork=x=>{if(x?.schema_version!=='workspace.6'||x.data_sha256!==P.case.sha256||!Array.isArray(x.versions)||x.versions.length>100)throw Error('工作包格式或905断面版本不一致');const s=P.state;P.invalidate('恢复工作包');s.task={id:String(x.task?.id||s.task.id),name:String(x.task?.name||'905节点方式调整')};s.prompt=String(x.prompt||'');s.draft=x.draft?P.clone(x.draft):null;s.versions=P.clone(x.versions);s.active=x.active;s.result=null;s.mapState='raw';s.confirmed=false;s.compiled=null;s.coordinates={points:[],crs:null};s.audit=Array.isArray(x.audit)?x.audit.slice(0,200):[];P.log('恢复工作包','重新确认当前规格');};

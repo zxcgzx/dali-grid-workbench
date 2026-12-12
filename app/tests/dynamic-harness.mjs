@@ -113,7 +113,7 @@ function delayedResponse() {
 // Public workflow tests MUST pass dispatch:true; the portable-build suite always
 // executes every shipped script and the real initialization, without filtering.
 // sourceNames itself intentionally remains the complete production entry order.
-function harness({manualTimers = false, benchmark = false, dispatch = false, presentation = false} = {}) {
+function harness({manualTimers = false, benchmark = false, dispatch = false, presentation = false, research = false} = {}) {
   const nodes = new Map(), listeners = new Map(), storage = new Map();
   const records = {fetch: [], compile: [], toasts: [], downloads: [], render: [], initCalls: 0};
   const timers = new Map();
@@ -209,6 +209,12 @@ function harness({manualTimers = false, benchmark = false, dispatch = false, pre
     // the shell loads. Substitute I/O before that same boundary, not after it.
     if (name === 'ad-bootstrap.js') scope.PA.init = async () => { records.initCalls++; };
     vm.runInContext(sources[name], scope, {filename: name});
+  }
+  // The archived report viewer and its datasets are not part of the operator entry point.
+  if (research) {
+    for (const name of ['data/file16-agent-tasks.js', 'data/file16-history.js', 'file16-platform-test.js', 'file16-agent-ui.js']) {
+      vm.runInContext(fs.readFileSync(path.join(root, name), 'utf8'), scope, {filename: name});
+    }
   }
   const P = scope.PA, s = P.state;
   P.dispatchPresentation?.configure({enabled:presentation});
